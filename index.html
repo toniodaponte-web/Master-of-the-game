@@ -310,6 +310,39 @@ button:hover svg.i,.nav button:hover svg.i{transform:perspective(160px) rotateY(
 .ipk{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:2px 0}
 .ipk .ib{width:100%;height:54px;font-size:28px;border-radius:10px}
 .ipk .ib svg.i{width:28px;height:28px}
+#pdfsheet{display:none}
+body.printing{background:#fff!important}body.printing::before,body.printing::after{display:none!important}.pphe svg.i{width:20mm;height:20mm;stroke:#7a1c12!important;fill:none}
+@media print{
+ @page{size:A4;margin:0}
+ html,body{background:#fff!important}
+ body.printing>*:not(#pdfsheet){display:none!important}
+ body.printing #pdfsheet{display:block}
+ #pdfsheet,#pdfsheet *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none!important;filter:none!important;box-shadow:none}
+}
+#pdfsheet{position:static;color:#2a1a0a;font-family:Georgia,serif}
+.psheet{width:210mm;min-height:297mm;box-sizing:border-box;padding:11mm 12mm;background:#f6edd6;border:3mm solid #7a1c12;outline:1px solid #c0932f;outline-offset:-4.5mm}
+.phead{display:flex;align-items:center;gap:6mm;border-bottom:2px solid #7a1c12;padding-bottom:4mm}
+.pph{width:30mm;height:30mm;border-radius:50%;object-fit:cover;border:1.2mm solid #c0932f;flex:none;display:flex;align-items:center;justify-content:center;background:#e4d3a6;font-size:20mm}
+.pnm{flex:1}.pnm h1{all:unset;display:block;font:800 9mm/1.1 Cinzel,Georgia,serif;color:#7a1c12;letter-spacing:.04em;text-transform:uppercase}
+.pcl{font:600 4.5mm Cinzel,Georgia,serif;color:#6b4a14;margin-top:1.5mm}
+.pbrand{font:700 3mm Cinzel,serif;letter-spacing:.2em;color:#8a6a2a;text-align:right}.pbrand small{display:block;font-weight:400;letter-spacing:0}
+.prow{display:grid;grid-template-columns:repeat(6,1fr);gap:3mm;margin:5mm 0}
+.pb{border:.6mm solid #7a1c12;border-radius:2mm 2mm 5mm 5mm;background:#fffaf0;text-align:center;padding:2.5mm 1mm}
+.pbv{font:800 6.5mm Cinzel,serif;color:#2a1a0a}.pbl{font:600 2.6mm Cinzel,serif;text-transform:uppercase;letter-spacing:.06em;color:#7a1c12;margin-top:1mm}
+.pshield{background:#7a1c12}.pshield .pbv{color:#fff1c2}.pshield .pbl{color:#f0cf7a}
+.php .pbv{color:#9c1d12}
+.pcols{display:grid;grid-template-columns:62mm 1fr;gap:6mm}
+.ps{border:.5mm solid #c0932f;border-radius:2mm;background:#fffaf0;padding:3mm;margin-bottom:4mm}
+.pst{font:800 3.4mm Cinzel,serif;text-transform:uppercase;letter-spacing:.12em;color:#7a1c12;border-bottom:.4mm solid #c0932f;padding-bottom:1mm;margin-bottom:2mm}
+.pstats{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.pstat{border:.6mm solid #7a1c12;border-radius:3mm;text-align:center;padding:2mm 0 0;background:#f6edd6}
+.pl{font:700 2.8mm Cinzel,serif;color:#7a1c12;letter-spacing:.1em}.pm{font:800 8mm Cinzel,serif}
+.pv{font:700 3.6mm Cinzel,serif;background:#7a1c12;color:#fff1c2;border-radius:0 0 2mm 2mm;margin-top:1mm;padding:.6mm 0}
+.pt{width:100%;border-collapse:collapse;font-size:3.4mm}.pt td{border-bottom:.2mm dotted #b9a06a;padding:1.4mm 1mm;vertical-align:top}
+.pi{width:7mm}.pi svg.i{width:6mm;height:6mm;stroke:#6b4a14!important;fill:none}.pq{width:16mm;text-align:right;white-space:nowrap}
+.pd{font-size:3.3mm;line-height:1.35;color:#3a2a14}.pw{white-space:pre-wrap;min-height:14mm}
+.pfoot{margin-top:6mm;text-align:center;font:3mm Cinzel,serif;letter-spacing:.2em;color:#8a6a2a}
+@media screen{body.printing #pdfsheet{display:block;position:fixed;inset:0;z-index:999;overflow:auto;background:#fff}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -950,6 +983,38 @@ function mapTab(isGM){
   if(notes.length){box.append(h('h2',{},'Notes ('+notes.length+')'));notes.forEach(n=>box.append(h('button',{class:'card',style:'display:block;width:100%;text-align:left;min-height:0',onclick:()=>{selNote=n.id;render()}},(n.scope==='perso'?'🔒 ':'👥 ')+n.text.slice(0,80))))}
   return box}
 const pho=c=>typeof c.photo==='string'&&c.photo.startsWith('data:image/');
+/* ===== fiche de personnage imprimable / PDF (style D&D Beyond) ===== */
+function pdfSheet(c,pname){
+  const mine=S.gifts.filter(g=>g.pid===c.pid),bon=bonuses(c,mine),st=c.stats||{},inv=invOf(c,mine),eq=c.equipped||{};
+  const md=v=>{const m=Math.floor((v-10)/2);return(m>=0?'+':'')+m};
+  const hp=c.hp??0,mx=c.hpmax||1,def=(c.def??0)+(bon.def||0);
+  const box=(lab,val,cls)=>h('div',{class:'pb '+(cls||'')},h('div',{class:'pbv'},val),h('div',{class:'pbl'},lab));
+  const sec=(t,...k)=>h('div',{class:'ps'},h('div',{class:'pst'},t),...k);
+  const stat=k=>{const v=(st[k]??10)+(bon.stats[k]||0);return h('div',{class:'pstat'},h('div',{class:'pl'},k),h('div',{class:'pm'},md(v)),h('div',{class:'pv'},String(v)))};
+  const ic=e=>svgEl(iconOf(e||'🎁'));
+  const equipped=inv.filter(i=>i.kind==='equip'&&eq[i.k]),pack=inv.filter(i=>!(i.kind==='equip'&&eq[i.k]));
+  const row=i=>h('tr',{},h('td',{class:'pi'},ic(i.emoji)),h('td',{},h('b',{},i.name),i.abil?h('div',{class:'pd'},i.abil):null,i.desc?h('div',{class:'pd'},i.desc):null),h('td',{class:'pq'},'×'+i.qty),h('td',{class:'pq'},R[i.rarity]||''));
+  const tbl=a=>a.length?h('table',{class:'pt'},...a.map(row)):h('div',{class:'pd'},'—');
+  const acts=(c.acts||[]).filter(a=>a&&a.n);
+  const el=h('div',{id:'pdfsheet'},h('div',{class:'psheet'},
+    h('div',{class:'phead'},pho(c)?h('img',{src:c.photo,class:'pph'}):h('div',{class:'pph pphe'},svgEl('wizard')),
+      h('div',{class:'pnm'},h('h1',{},pname),h('div',{class:'pcl'},c.cls||'Aventurier')),
+      h('div',{class:'pbrand'},'GRIMOIRE DU MJ',h('small',{},new Date().toLocaleDateString('fr-FR')))),
+    h('div',{class:'prow'},box('Classe d’armure',String(def),'pshield'),box('Points de vie',hp+' / '+mx,'php'),box('Or',String(c.gold||0)),box('Dés de vie',(c.hd??0)+' / '+(c.hdmax??0)),box('Épuisement',String(c.exh??0)),box('Emplacements',(c.sl??0)+' / '+(c.slm??0))),
+    h('div',{class:'pcols'},
+      h('div',{class:'pc1'},sec('Caractéristiques',h('div',{class:'pstats'},...STATS.map(stat))),
+        bon.src.length?sec('Bonus actifs',...bon.src.map(x=>h('div',{class:'pd'},x))):null,
+        sec('Capacité passive',h('div',{class:'pd'},c.capP||'—')),
+        acts.length?sec('Actions',...acts.map(a=>h('div',{class:'pd'},h('b',{},a.n),a.d?' — '+a.d:''))):null),
+      h('div',{class:'pc2'},sec('Équipement porté',tbl(equipped)),sec('Inventaire',tbl(pack)),
+        sec('Histoire',h('div',{class:'pd pw'},c.story||'—')),sec('Notes',h('div',{class:'pd pw'},c.notes||'—')))),
+    h('div',{class:'pfoot'},'Fiche générée depuis le Grimoire du MJ')));
+  return el}
+function printSheet(c,pname){try{document.querySelectorAll('#pdfsheet').forEach(e=>e.remove());const el=pdfSheet(c,pname);document.body.append(el);sweepText(el);
+  const done=()=>{document.body.classList.remove('printing');el.remove();removeEventListener('afterprint',done)};
+  addEventListener('afterprint',done);document.body.classList.add('printing');const t0=document.title;document.title='Fiche - '+pname;
+  setTimeout(()=>{try{window.print()}catch(e){done();err='Impression bloquée par ce navigateur : ouvre le site dans un onglet normal.';render()}document.title=t0},150)}catch(e){err='Fiche PDF : '+e.message;render()}}
+const pdfBtn=(c,pname)=>h('button',{class:'sm',onclick:()=>printSheet(c,pname),title:'Télécharger la fiche en PDF'},'📄 Fiche PDF');
 function photoCard(c,up,bon){
   const f=h('input',{type:'file',accept:'image/*'});
   f.onchange=()=>{const file=f.files[0];if(!file)return;const fr=new FileReader();
@@ -961,7 +1026,7 @@ function photoCard(c,up,bon){
   const d=h('input',{type:'number',min:0,value:c.def??0});d.onchange=()=>up({def:Math.max(0,Math.round(+d.value||0))});
   return h('div',{class:'card row'},pho(c)?h('img',{src:c.photo,style:'width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--acc)'}):h('div',{class:'em',style:'font-size:56px;width:96px'},'🧙'),
     h('div',{class:'def'},h('div',{class:'mut'},'🛡️ DEF'),d,bon&&bon.def?h('div',{class:'mut',style:'margin-top:4px'},'total '+((c.def??0)+bon.def)+' ('+(bon.def>0?'+':'')+bon.def+')'):null),
-    h('div',{class:'g'},h('b',{},'Photo du personnage'),f,pho(c)?h('button',{class:'sm',onclick:()=>up({photo:''})},'Retirer'):null))}
+    h('div',{class:'g'},h('b',{},'Photo du personnage'),f,pdfBtn(c,(S.players.find(x=>x.id===c.pid)||{}).name||'Personnage'),pho(c)?h('button',{class:'sm',onclick:()=>up({photo:''})},'Retirer'):null))}
 function bgCard(c,up){
   const col=inp('bgc','',c.bgc||'#14100c','input','color'),f=h('input',{type:'file',accept:'image/*'});
   col.onchange=()=>up({bgc:col.value});
@@ -1230,7 +1295,7 @@ function playersTab(){
     box.append(h('div',{class:'card'},h('div',{class:'row'},h('div',{class:'g'},pho(c||{})?h('img',{src:c.photo,style:'width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px'}):null,h('b',{},'🧙 '+p.name),' ',h('button',{class:'sm',title:'Modifier ce joueur','aria-label':'Modifier ce joueur',style:'min-height:34px;padding:0 12px;font-size:20px;line-height:1;vertical-align:middle',onclick:()=>{editPid=p.id;render()}},'⋯'),h('div',{class:'mut'},c?('Joué par '+((S.names[c.id]||{}).name||'un joueur')+(c.cls?' · '+c.cls:'')+' · PV '+(c.hp??'?')+'/'+(c.hpmax??'?')+' · DEF '+(c.def??0)):'Non pris'),(()=>{const sc=S.secrets.find(z=>z.id===p.id);return sc?h('div',{},h('span',{class:'bx'},'🔑 Code perso : '+sc.code),' ',h('button',{class:'sm',title:'Nouveau code perso',onclick:()=>run(()=>db.collection('secrets').doc(p.id).set({code:newCode()}))},'🔄')):null})()),
       c?[-5,-1,1,5].map(d=>h('button',{class:'sm',onclick:()=>run(()=>db.collection('chars').doc(c.id).update({hp:Math.max(0,Math.min(c.hpmax||10,(c.hp??0)+d))}))},'❤️'+(d>0?'+':'')+d)):null,
       c?h('button',{class:'sm',onclick:()=>run(()=>db.collection('roles').doc(c.id).set({role:roleOf(c.id)==='admin'?'joueur':'admin'}))},roleOf(c.id)==='admin'?'👑 Admin':'🎲 Joueur'):null,
-      c?h('button',{class:'sm',onclick:()=>run(async()=>{await db.collection('chars').doc(c.id).delete();try{await db.collection('claims').doc(p.id).delete()}catch(e){}})},'Libérer'):null,delBtn('players',p.id)),c?capEditor(c):null))});
+      c?pdfBtn(c,p.name):null,c?h('button',{class:'sm',onclick:()=>run(async()=>{await db.collection('chars').doc(c.id).delete();try{await db.collection('claims').doc(p.id).delete()}catch(e){}})},'Libérer'):null,delBtn('players',p.id)),c?capEditor(c):null))});
   return box;
 }
 function sendTab(){
