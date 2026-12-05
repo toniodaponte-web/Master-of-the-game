@@ -306,6 +306,10 @@ button:hover svg.i,.nav button:hover svg.i{transform:perspective(160px) rotateY(
 @keyframes bob3{0%,100%{transform:perspective(200px) rotateY(-14deg)}50%{transform:perspective(200px) rotateY(14deg) translateY(-1px)}}
 .nav button.on .ic svg.i,.bx svg.i{animation:bob3 3.2s ease-in-out infinite}
 
+.ipcol{display:flex;flex-direction:column;gap:8px}
+.ipk{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:2px 0}
+.ipk .ib{width:100%;height:54px;font-size:28px;border-radius:10px}
+.ipk .ib svg.i{width:28px;height:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -850,7 +854,7 @@ function recipesTab(){const er=S.recipes.find(x=>x.id===editR);
   const rs=h('select',{},h('option',{value:'__new__'},'✨ Nouvel objet (créé ici)'),S.items.map(i=>h('option',{value:i.id},'Existant : '+i.emoji+' '+i.name)));
   const ks=h('select',{},h('option',{value:'leger'},'🪶 Craft léger (rapide)'),h('option',{value:'lourd'},'🏋️ Craft lourd (long)'));
   const rr=h('select',{},R.map((r,i)=>h('option',{value:i},r)));F.rr=rr;
-  const nb=h('div',{},h('div',{class:'grid'},inp('re','🛠️','🛠️'),inp('rn','Nom de l’objet fabriqué')),inp('rdsc','Description / effets',null,'textarea'),rr,imgField('rim'));
+  const nb=h('div',{},h('div',{class:'ipcol'},inp('re','🛠️','🛠️'),inp('rn','Nom de l’objet fabriqué')),inp('rdsc','Description / effets',null,'textarea'),rr,imgField('rim'));
   rs.onchange=()=>{nb.style.display=rs.value==='__new__'?'':'none'};
   const vs=h('select',{},h('option',{value:'*'},'👥 Tous les joueurs'),S.players.map(p=>h('option',{value:p.id},'🧙 '+p.name)));
   if(er){rs.value=er.rid;ks.value=er.kind||'leger';vs.value=er.for||'*';nb.style.display='none'}
@@ -1062,7 +1066,7 @@ function bestTab(){
   else box.append(h('button',{class:'pri',onclick:()=>run(async()=>{const es=selE.map(id=>S.enemies.find(e=>e.id===id)).filter(Boolean);if(!es.length)throw new Error('Sélectionne 1 à 4 ennemis ci-dessous.');
     await db.collection('combat').doc('state').set({active:true,cid:uid(),enemies:es.map(e=>({eid:e.id,name:e.name,emoji:e.emoji||'👹',img:e.img||'',hpmax:+e.hp||1}))});
     for(const e of es)await db.collection('enemies').doc(e.id).update({seen:true});selE=[]})},'⚔️ Lancer le combat ('+selE.length+'/4)'));
-  box.append(h('h2',{},'Créer un ennemi'),h('div',{class:'grid'},inp('ee','👹','👹'),inp('en','Nom (ex : Gobelin)')),inp('eh','Points de vie','10','input','number'),inp('ed','Description (visible des joueurs après rencontre)',null,'textarea'),imgField('eim'),
+  box.append(h('h2',{},'Créer un ennemi'),h('div',{class:'ipcol'},inp('ee','👹','👹'),inp('en','Nom (ex : Gobelin)')),inp('eh','Points de vie','10','input','number'),inp('ed','Description (visible des joueurs après rencontre)',null,'textarea'),imgField('eim'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.en.value.trim();if(!n)throw new Error('Donne un nom à l’ennemi.');await db.collection('enemies').doc(uid()).set({name:n,emoji:F.ee.value.trim()||'👹',hp:Math.max(1,+F.eh.value||1),desc:F.ed.value.trim(),img:await upImg('eim'),seen:false});flash='Ennemi ajouté ✔'})},'Ajouter au bestiaire'),h('h2',{},'Bestiaire ('+S.enemies.length+')'));
   box.append(clearAll('foe','enemies',S.enemies));
   S.enemies.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(e=>{const on=selE.includes(e.id);
@@ -1211,7 +1215,7 @@ function itemModal(){
       await db.collection('items').doc(it.id).update({name:n,emoji:f.emoji.value.trim()||'🎁',desc:f.desc.value.trim(),rarity:+rs.value,kind:ks.value,abil:f.abil.value.trim(),dur:f.dur.value.trim(),fx:fe.get()});editIid=null;flash='Objet modifié ✔'})},'💾 Enregistrer'),h('button',{onclick:close,style:'width:100%'},'Annuler')))}
 function itemsTab(){
   const sel=h('select',{},R.map((r,i)=>h('option',{value:i},r)));F.ir=sel;const fxe=fxEditor([]);const kindSel=h('select',{},h('option',{value:'conso'},'🧪 Consommable (capacité courte durée)'),h('option',{value:'equip'},'🛡️ Équipement (capacité longue durée)'));F.ik=kindSel;
-  const box=h('div',{},h('h2',{},'Créer un objet'),h('div',{class:'grid'},inp('ie','🎁','🎁'),inp('in','Nom (ex : Épée runique)')),inp('id','Description / effets',null,'textarea'),sel,kindSel,inp('iab','Capacité (ex : +2 Force, vision nocturne)'),inp('idu','Durée de l’effet (texte) : ex 1 heure'),fxe.el,imgField('iim'),
+  const box=h('div',{},h('h2',{},'Créer un objet'),h('div',{class:'ipcol'},inp('ie','🎁','🎁'),inp('in','Nom (ex : Épée runique)')),inp('id','Description / effets',null,'textarea'),sel,kindSel,inp('iab','Capacité (ex : +2 Force, vision nocturne)'),inp('idu','Durée de l’effet (texte) : ex 1 heure'),fxe.el,imgField('iim'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.in.value.trim();if(!n)throw new Error('Donne un nom à l’objet.');await db.collection('items').doc(uid()).set({name:n,emoji:F.ie.value.trim()||'🎁',desc:F.id.value.trim(),rarity:+F.ir.value,kind:F.ik.value,abil:F.iab.value.trim(),dur:F.idu.value.trim(),fx:fxe.get(),img:await upImg('iim')});flash='Objet créé ✔'})},'Ajouter au catalogue'),h('h2',{},'Catalogue ('+S.items.length+')'));
   box.append(clearAll('itm','items',S.items));
   S.items.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(i=>box.append(h('div',{class:'card row'},ico(i),h('div',{class:'g'},h('b',{},i.name),' ',h('span',{class:'tag r'+i.rarity},R[i.rarity]),' ',h('span',{class:'tag'},i.kind==='equip'?'🛡️ Équipement':'🧪 Consommable'),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',title:'Mettre aux enchères',onclick:()=>{aucPick=i.id;gtab='auc';animNext=true;render()}},'💰'),h('button',{class:'sm',title:'Modifier',onclick:()=>{editIid=i.id;render()}},'✏️'),h('button',{class:'sm',onclick:()=>{gtab='send';F._item=i.id;render()}},'Envoyer'),delBtn('items',i.id))));
