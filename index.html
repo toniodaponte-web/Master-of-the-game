@@ -2,7 +2,7 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Grimoire du MJ</title><meta name="description" content="Grimoire du MJ : outil de jeu de rôle autonome">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Almendra+SC&family=Space+Grotesk:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Cinzel:wght@600;800&family=Almendra+SC&family=Space+Grotesk:wght@500;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
 <script>(function(){if(window.Peer)return;var u=['https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js','https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js','https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js'],i=0;function l(){if(i>=u.length)return;var s=document.createElement('script');s.src=u[i++];s.onerror=l;document.head.appendChild(s)}l()})()</script>
 <style>
 :root{--bg:#14100c;--card:rgba(30,22,16,.94);--ink:#f6ecd8;--mut:#cdb897;--acc:#c9a227;--accink:#1a1208;--line:rgba(201,162,39,.38);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -128,7 +128,7 @@ button.on,button.pri{box-shadow:0 4px 0 rgba(0,0,0,.55),0 0 14px var(--acc),inse
 .bar i{background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,0) 55%),linear-gradient(90deg,#b3261e,#f0883e)}
 .modal{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.72);display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:12px}
 .mbox{background:var(--card);border:1px solid var(--acc);border-radius:14px;padding:16px;max-width:580px;width:100%;margin:auto;box-shadow:0 0 30px rgba(0,0,0,.7)}
-/* ===== v13 : archive VHS x forêt d'esprits ===== */
+/* ===== v13 : classique jdr ===== */
 :root{--bg:#0e1510;--ink:#efe6cf;--mut:#b9ad8f;--acc:#d9402b;--accink:#fff3de;--line:rgba(80,55,30,.4);--card:#efe5ca;--sp:#7fd6ff}
 h1,h2,.skt,.rtot,.def input,.new{font-family:'Almendra SC',Georgia,serif}
 button,.bx,.tabs button{font-family:'Space Grotesk',system-ui,sans-serif}
@@ -142,7 +142,6 @@ body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;bac
 .lightbg #bgfx,.lightbg::before{display:none}
 @keyframes ray{50%{opacity:.5}}
 h1{background:none;-webkit-text-fill-color:currentColor;color:var(--ink);filter:none;font-size:30px;text-shadow:0 2px 0 rgba(0,0,0,.65),0 0 22px rgba(127,214,255,.3);display:flex;align-items:center;gap:10px;transform:perspective(700px) rotateX(8deg)}
-.kj{font:700 .6em 'Noto Serif JP','Yu Mincho',serif;color:var(--acc);border:2px solid var(--acc);padding:0 6px;line-height:1.35;letter-spacing:.05em;text-shadow:none;transform:rotate(-3deg);flex:none}
 .bx{display:inline-block;border:1px solid var(--ink);padding:3px 10px;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
 h2{color:var(--ink);padding-bottom:5px;background:linear-gradient(90deg,var(--acc),transparent) bottom/100% 2px no-repeat}
 .card,.mbox{--ink:#2b2118;--mut:#6b5a42;--line:rgba(90,60,30,.35);color:#2b2118;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(150,105,60,.12) 27px 28px),linear-gradient(180deg,#f2e9cf,#e8dcbc);border:1px solid rgba(90,60,30,.5);border-radius:6px;outline:none;position:relative;box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.35)}
@@ -175,9 +174,9 @@ button:disabled{opacity:.45}
 .nav button.on small{color:#a62a18}
 @media (min-width:720px){.nav{width:240px}.nav button{width:100%;min-height:54px;justify-content:flex-start;transform:rotateY(8deg)}.nav button.on{transform:rotateY(0) translateX(8px) scale(1.03)}
  .nav .lab{flex-direction:row;gap:8px;padding:6px 8px;width:calc(100% - 56px);margin:0 0 0 8px}.nav small{font-size:13px;max-width:none;text-transform:uppercase;letter-spacing:.03em}
- .nav button::before{content:'VHS';position:absolute;right:10px;top:50%;transform:translateY(-50%);font:700 9px 'Space Grotesk',sans-serif;color:#ddd;border:1px solid #bbb;padding:1px 4px}}
-@keyframes vhs{0%{transform:translateX(0)}15%{transform:translateX(-6px) skewX(-2deg)}35%{transform:translateX(5px)}55%{transform:translateX(-2px)}100%{transform:none}}
-.anim .main{animation:vhs .32s steps(5)}
+}
+@keyframes pgin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.anim .main{animation:pgin .28s ease-out}
 
 .auc .stage{position:relative;padding:14px 8px 10px;border-radius:14px;background:radial-gradient(ellipse at 50% 0,rgba(255,226,150,.28),rgba(0,0,0,0) 60%),rgba(0,0,0,.35);border:1px solid rgba(255,220,140,.25);overflow:hidden}
 .auc .tmr{text-align:center;font:700 30px 'Space Grotesk',sans-serif;color:#ffd24a;margin-bottom:6px;font-variant-numeric:tabular-nums}.auc .tmr.hot{color:#ff6a4d;animation:float .5s infinite}.auc .tmr.over{color:#ff6a4d}
@@ -214,41 +213,7 @@ button:disabled{opacity:.45}
 .gv b{font-size:26px;color:#ffd24a}
 @keyframes strike{0%{transform:rotate(-70deg)}55%{transform:rotate(25deg)}70%{transform:rotate(-8deg)}100%{transform:rotate(0)}}
 @keyframes fadein{from{opacity:0}}
-/* ===== v22 : donjon & dragons — icônes SVG, scènes 3D, papier conservé ===== */
-:root{--bg:#15100b;--ink:#eadfc2;--mut:#b7a782;--acc:#c0932f;--accink:#1c1409;--sp:#ffb347}
-body{background:radial-gradient(120% 70% at 50% -8%,rgba(255,170,70,.15),transparent 60%),radial-gradient(100% 50% at 50% 110%,rgba(140,31,26,.22),transparent 70%),var(--bg)}
-body::before{background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .8 0 0 0 0 .7 0 0 0 0 .5 0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");opacity:.09;mix-blend-mode:overlay}
-#bgfx{display:none}
-#dng{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-#dng i{position:absolute;display:block}
-#dng .tl,#dng .tr{top:14%;width:62vmin;height:86vmin;background:radial-gradient(closest-side,rgba(255,150,50,.30),rgba(255,110,30,.10) 55%,transparent);animation:flick 2.9s infinite}
-#dng .tl{left:-26vmin}#dng .tr{right:-26vmin;animation-delay:-1.4s}
-#dng .vg{inset:0;box-shadow:inset 0 0 22vmin 4vmin rgba(0,0,0,.82)}
-@keyframes flick{0%,100%{opacity:.85}18%{opacity:1}34%{opacity:.68}52%{opacity:.96}74%{opacity:.76}}
-.lightbg #dng,.lightbg #fx{display:none}
-svg.i{width:1em;height:1em;vertical-align:-.16em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible}
-button svg.i,.bx svg.i,.tag svg.i{margin-right:.28em}
-.nav .ic svg.i{margin:0;width:1.05em;height:1.05em}
-.em svg.i{width:1em;height:1em;vertical-align:top;stroke-width:1.4}
-.card .em svg.i,.mbox .em svg.i{color:#6b4a14;filter:drop-shadow(0 2px 0 rgba(255,255,255,.35))}
-h1,h2,.skt,.rtot,.def input,.new,.nav small{font-family:'Cinzel','Almendra SC',Georgia,serif}
-h1{font-size:28px;letter-spacing:.09em;text-transform:uppercase;background:linear-gradient(180deg,#fff1c2,#e0b24a 45%,#8a5a14);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 2px 0 #2a1a05) drop-shadow(0 0 14px rgba(255,170,70,.28));display:flex;align-items:center;gap:12px;transform:perspective(700px) rotateX(8deg)}
-h1 .emb{flex:none;-webkit-text-fill-color:initial}
-h2{color:var(--acc);font-size:17px;letter-spacing:.12em;text-transform:uppercase;background:linear-gradient(90deg,var(--acc),transparent) bottom/100% 1px no-repeat}
-.orn span{color:var(--acc)}
-.bx{font-family:'Cinzel',serif;border-color:var(--acc);color:var(--acc);background:rgba(0,0,0,.28);letter-spacing:.14em}
-.tabs button{background:linear-gradient(180deg,#f2e9cf,#e0d3b0);color:#2b2118;border:1px solid rgba(90,60,30,.55);border-radius:6px 6px 0 0;text-transform:none;letter-spacing:.04em;font-family:'Cinzel',serif;font-size:13px;box-shadow:0 3px 0 rgba(0,0,0,.4)}
-.tabs button.on{background:linear-gradient(180deg,#8c2a1c,#6a1c12);color:#ffe9b0;border-color:#3a0e08}
-.nav button{background:linear-gradient(180deg,#5b3d22,#33200f 55%,#24160a);clip-path:none;border:1px solid #8c6a2a;border-radius:6px;box-shadow:0 5px 10px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,220,150,.25),inset 0 -2px 0 rgba(0,0,0,.4);color:var(--ink)}
-.nav button::after{left:6px;right:6px;top:4px;height:1px;background:rgba(255,220,150,.2)}
-.nav .lab{background:none;box-shadow:none;color:var(--ink)}
-.nav .ic{font-size:22px;color:var(--acc)}
-.nav small{color:var(--ink);font-family:'Cinzel',serif;letter-spacing:0}
-.nav button:hover{filter:brightness(1.18)}
-.nav button.on{background:linear-gradient(180deg,#8c2a1c,#541610);border-color:#f0cf7a;box-shadow:0 0 18px rgba(240,200,110,.45),0 5px 10px rgba(0,0,0,.55)}
-.nav button.on .ic,.nav button.on small{color:#ffe9b0}
-@media (min-width:720px){.nav button::before{content:'';font:0;position:absolute;right:12px;top:50%;width:9px;height:9px;padding:0;border:none;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f4dc92,#6a4a14);transform:translateY(-50%);box-shadow:0 1px 2px rgba(0,0,0,.6)}}
-.anim .main{animation:none}
+
 .ipk{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0}
 .ipk .ib{width:42px;height:42px;padding:0;font-size:22px;display:flex;align-items:center;justify-content:center}
 .ipk .ib svg.i{margin:0}.ipk .ib.on{background:var(--acc);color:#1c1409;outline:2px solid #ffe9b0}
@@ -284,27 +249,7 @@ h2{color:var(--acc);font-size:17px;letter-spacing:.12em;text-transform:uppercase
 .hm2s .gv3{animation:gvstrike 1.2s ease-in-out infinite alternate}
 .crown svg.i{color:#ffd24a;stroke-width:1.6;filter:drop-shadow(0 0 6px rgba(255,210,74,.8))}
 
-/* ===== v23 : icônes 3D métal & pierre, style manuel de jeu de rôle ===== */
-svg.i{stroke:url(#gGold);fill:rgba(255,214,120,.13);stroke-width:1.9;
- filter:drop-shadow(0 .5px 0 #8a5a14) drop-shadow(0 1px 0 #6a4210) drop-shadow(0 1.6px 0 #4a2c08) drop-shadow(0 2.2px 0 #35200a) drop-shadow(0 3px 2.5px rgba(0,0,0,.55));
- transition:transform .35s cubic-bezier(.2,1.4,.4,1);transform-style:preserve-3d}
-.card svg.i,.mbox svg.i,.tabs button:not(.on) svg.i,.em svg.i{stroke:url(#gBronze);fill:rgba(120,70,10,.1);
- filter:drop-shadow(0 .5px 0 #f6e8c0) drop-shadow(0 1px 0 #3a2208) drop-shadow(0 1.6px 0 #2a1706) drop-shadow(0 2.6px 2px rgba(40,20,0,.45))}
-.card .em svg.i,.mbox .em svg.i{color:inherit;filter:drop-shadow(0 1px 0 #f6e8c0) drop-shadow(0 2px 0 #3a2208) drop-shadow(0 3px 0 #2a1706) drop-shadow(0 5px 3px rgba(40,20,0,.5))}
-button.pri svg.i,button.pri:hover svg.i{stroke:#2a1805;fill:rgba(60,30,0,.15);filter:drop-shadow(0 1px 0 rgba(255,240,180,.75)) drop-shadow(0 2px 1px rgba(0,0,0,.35))}
-button:hover svg.i,.nav button:hover svg.i{transform:perspective(160px) rotateY(24deg) rotateX(-8deg) scale(1.12)}
-.x3l svg.i{stroke:currentColor;fill:none;filter:none;transition:none}
-/* médaillons en relief pour la navigation */
-.nav .ic{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:21px;
- background:radial-gradient(circle at 32% 26%,#6a4a26,#2a1a0a 62%,#160c04);
- box-shadow:inset 0 2px 2px rgba(255,220,150,.4),inset 0 -3px 4px rgba(0,0,0,.65),0 0 0 2px #a67c2c,0 0 0 3px #3a2408,0 4px 6px rgba(0,0,0,.6)}
-.nav button.on .ic{background:radial-gradient(circle at 32% 26%,#b34a30,#6a1c12 62%,#2a0806);box-shadow:inset 0 2px 2px rgba(255,200,150,.5),inset 0 -3px 4px rgba(0,0,0,.6),0 0 0 2px #f0cf7a,0 0 14px rgba(255,200,90,.6),0 4px 6px rgba(0,0,0,.6)}
-.nav .ic svg.i{width:20px;height:20px}
-.em{background:radial-gradient(circle at 30% 25%,#f8edcb,#d9c590);border-radius:12px;box-shadow:inset 0 2px 3px rgba(255,255,255,.7),inset 0 -3px 5px rgba(90,60,10,.35),0 0 0 1px #8a6a2a,0 3px 5px rgba(0,0,0,.35)}
-.ipk .ib{background:linear-gradient(180deg,#f2e9cf,#d6c598);border:1px solid #6a4a18;box-shadow:inset 0 1px 0 #fff8,0 3px 0 #5a3c10}
-.ipk .ib:active{transform:translateY(2px);box-shadow:0 1px 0 #5a3c10}
-@keyframes bob3{0%,100%{transform:perspective(200px) rotateY(-14deg)}50%{transform:perspective(200px) rotateY(14deg) translateY(-1px)}}
-.nav button.on .ic svg.i,.bx svg.i{animation:bob3 3.2s ease-in-out infinite}
+
 
 .ipcol{display:flex;flex-direction:column;gap:8px}
 .ipk{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px;margin:2px 0}
@@ -343,6 +288,208 @@ body.printing{background:#fff!important}body.printing::before,body.printing::aft
 .pd{font-size:3.3mm;line-height:1.35;color:#3a2a14}.pw{white-space:pre-wrap;min-height:14mm}
 .pfoot{margin-top:6mm;text-align:center;font:3mm Cinzel,serif;letter-spacing:.2em;color:#8a6a2a}
 @media screen{body.printing #pdfsheet{display:block;position:fixed;inset:0;z-index:999;overflow:auto;background:#fff}}
+.x3l svg.i{width:100%;height:100%;vertical-align:top;margin:0;stroke:currentColor;fill:none}
+h1{display:flex;align-items:center;gap:12px}.emb{flex:none}
+.afc{position:fixed;inset:0;z-index:111;pointer-events:none}
+.afv{position:fixed;inset:0;z-index:110;pointer-events:none;animation:afv 2.8s ease-in-out both}
+@keyframes afv{0%{opacity:0}15%{opacity:1}75%{opacity:1}100%{opacity:0}}
+.afv-poison{box-shadow:inset 0 0 18vmin 4vmin rgba(80,200,40,.65);background:radial-gradient(circle at 50% 100%,rgba(60,160,30,.28),transparent 70%)}
+.afv-saignement{box-shadow:inset 0 0 20vmin 5vmin rgba(170,10,10,.7);background:rgba(120,0,0,.12)}
+.afv-gel{box-shadow:inset 0 0 22vmin 6vmin rgba(170,225,255,.85);background:rgba(190,230,255,.14);backdrop-filter:saturate(.6) hue-rotate(-12deg)}
+.afv-brulure{box-shadow:inset 0 0 20vmin 5vmin rgba(255,110,20,.7);background:radial-gradient(circle at 50% 110%,rgba(255,120,20,.4),transparent 65%);animation:afvb 2.8s ease-in-out both}
+@keyframes afvb{0%{opacity:0}15%,60%{opacity:1}30%{opacity:.7}45%{opacity:1}100%{opacity:0}}
+.afv-peur{background:radial-gradient(circle at 50% 50%,transparent 15%,rgba(10,0,20,.92) 75%);box-shadow:inset 0 0 30vmin 12vmin #000;animation:afvp 3.2s ease-in-out both}
+@keyframes afvp{0%{opacity:0}20%{opacity:1}30%{opacity:.75}40%{opacity:1}55%{opacity:.8}65%{opacity:1}100%{opacity:0}}
+body.afshake #app{animation:afsh .1s 6}
+@keyframes afsh{0%,100%{transform:translate(0)}25%{transform:translate(-5px,3px)}75%{transform:translate(5px,-3px)}}
+.tag.afl{display:inline-flex;gap:4px;align-items:center;margin:2px;border:1px solid;position:relative;overflow:hidden}
+.afl-poison{background:#183a14;color:#d6ffc0;border-color:#5fc23a;animation:aglow 1.6s ease-in-out infinite;--g:#6fe040}
+.afl-saignement{background:#4a0808;color:#ffd8d0;border-color:#d02020;animation:adrip 2s ease-in infinite;--g:#e03030}
+.afl-gel{background:#12384e;color:#e4f6ff;border-color:#8ad0f0;animation:aglow 2.4s ease-in-out infinite;--g:#9fe0ff}
+.afl-brulure{background:#4a1c06;color:#ffe6c0;border-color:#ff8a2a;animation:aflame .5s steps(2) infinite;--g:#ff8a2a}
+.afl-peur{background:#1c0a2c;color:#ecd8ff;border-color:#8a4ac0;animation:ashake 2.5s ease-in-out infinite;--g:#9a5ad0}
+@keyframes aglow{0%,100%{box-shadow:0 0 2px var(--g)}50%{box-shadow:0 0 12px 2px var(--g)}}
+@keyframes adrip{0%{box-shadow:0 0 0 var(--g)}60%{box-shadow:0 4px 8px -2px var(--g)}100%{box-shadow:0 8px 6px -4px transparent}}
+@keyframes aflame{0%{box-shadow:0 -2px 8px 1px var(--g)}100%{box-shadow:0 -4px 12px 2px #ffd24a}}
+@keyframes ashake{0%,90%,100%{transform:none}92%{transform:translateX(-2px)}94%{transform:translateX(2px)}96%{transform:translateX(-1px)}}
+/* ===== v28 : interface sobre et lisible ===== */
+:root{--bg:#14170f;--ink:#ece6d4;--mut:#a9a48f;--acc:#b8892e;--accink:#17120a;--card:#f4efe0;--sp:#e0b86a;--line:rgba(60,45,20,.18)}
+html,body{background:var(--bg)}
+body{font-family:'Inter','Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.55;background:radial-gradient(90% 50% at 50% -10%,rgba(184,137,46,.10),transparent 70%),var(--bg)}
+body::before,#bgfx,#fx{display:none!important}
+#app{max-width:980px;margin:0 auto;padding:10px 14px 60px}
+h1{font:600 22px/1.2 'Cinzel',Georgia,serif;letter-spacing:.06em;text-transform:none;transform:none;filter:none;text-shadow:none;margin:8px 0 12px;gap:10px;color:var(--ink);background:none;-webkit-text-fill-color:currentColor}
+h2{font:600 13px/1.3 'Inter',system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--acc);background:none;text-shadow:none;margin:22px 0 10px;padding:0 0 8px;border-bottom:1px solid rgba(184,137,46,.35)}
+.mut{font-size:14px;color:var(--mut)}
+.card .mut,.mbox .mut{font-family:inherit;font-size:14px;line-height:1.45;color:#6d6552}
+.bx{border:1px solid rgba(236,230,212,.3);border-radius:999px;padding:3px 12px;font:600 11px 'Inter',sans-serif;letter-spacing:.1em;color:var(--ink);background:transparent}
+.cmp{font-weight:600;font-size:14px;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.topbar{margin:0 0 6px;padding:6px 0;border-bottom:1px solid rgba(236,230,212,.12)}
+.topbar .menu{background:rgba(255,255,255,.04);border:1px solid rgba(236,230,212,.12);border-radius:10px;padding:10px;margin-top:8px}
+/* cartes : papier clair, plat, sans ruban */
+.card,.mbox{background:var(--card);background-image:none;border:1px solid rgba(60,45,20,.22);border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.25),0 8px 20px -12px rgba(0,0,0,.5);padding:16px;margin:0 0 12px;transform:none!important;color:#2b2518}
+.card::before{display:none!important}
+.anim .card{animation:none}
+.anim .main{animation:pgin .25s ease-out}
+.card b{font-weight:600}
+/* boutons : plats */
+button{box-shadow:none!important;transform:none!important;border-radius:8px;border:1px solid rgba(60,45,20,.3);background:#ebe4cf;color:#2b2518;font-weight:600;font-size:14px;letter-spacing:0;min-height:40px;padding:8px 14px;transition:background .15s,border-color .15s}
+button:hover{background:#e3dac0;border-color:rgba(60,45,20,.5)}
+button.sm{min-height:34px;padding:5px 11px;font-size:13px}
+button.pri,button.on{background:var(--acc);color:var(--accink);border-color:transparent;outline:none}
+button.pri:hover{background:#c99a3c}
+.topbar button,.seg button{background:transparent;color:var(--ink);border-color:rgba(236,230,212,.25)}
+.topbar button:hover{background:rgba(255,255,255,.08)}
+.topbar button.on,.seg button.on{background:var(--acc);color:var(--accink);border-color:transparent}
+.card button:not(.pri):not(.on){color:#2b2518}
+input,select,textarea{font-size:16px;background:#fffdf5;border:1px solid rgba(60,45,20,.28);border-radius:8px;box-shadow:none;padding:9px 11px;color:#2b2518}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(184,137,46,.55);outline-offset:0;border-color:var(--acc)}
+label{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#7a725c}
+.bar{height:10px;border-radius:99px;background:rgba(0,0,0,.18);box-shadow:none}
+.bar i{border-radius:99px;background:linear-gradient(90deg,#9c2f25,#d86a3a)}
+.tag{border-radius:99px;font-size:12px}
+/* sous-pages */
+.seg{display:flex;gap:4px;margin:0 0 14px;padding:4px;background:rgba(255,255,255,.05);border:1px solid rgba(236,230,212,.12);border-radius:10px;overflow-x:auto}
+.seg button{flex:1;white-space:nowrap;border:none;border-radius:7px;min-height:36px;font-size:13px}
+/* navigation : onglets plats, défilables sur mobile, colonne sur ordinateur */
+.layout{display:flex;flex-direction:column;gap:12px}
+.nav{perspective:none;position:sticky;top:0;z-index:20;display:flex;flex-direction:row;gap:2px;width:auto;overflow-x:auto;padding:6px 0;background:var(--bg);border-bottom:1px solid rgba(236,230,212,.12);scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button{position:relative;clip-path:none;flex:none;width:auto;min-height:38px;padding:6px 12px;border:none;border-radius:8px;background:transparent;color:var(--mut);transform:none!important;filter:none!important;display:flex;align-items:center}
+.nav button::before,.nav button::after{display:none!important}
+.nav .lab{display:flex;flex-direction:row;align-items:center;gap:7px;background:none;box-shadow:none;width:auto;margin:0;padding:0}
+.nav .ic{font-size:16px;line-height:1;filter:grayscale(.3)}
+.nav small{font:500 13px 'Inter',sans-serif;max-width:none;letter-spacing:0;text-transform:none;color:inherit}
+.nav button:hover{background:rgba(255,255,255,.06);color:var(--ink)}
+.nav button.on{background:rgba(184,137,46,.18);color:#f3dfae;box-shadow:inset 0 -2px 0 var(--acc)}
+.nav button.on small{color:inherit}
+@media (min-width:860px){.layout{flex-direction:row;align-items:flex-start;gap:28px}.nav{flex-direction:column;position:sticky;top:12px;width:190px;flex:none;overflow:visible;padding:0;border:none;background:none;gap:2px}.nav button{width:100%;justify-content:flex-start;padding:9px 12px}.nav button.on{box-shadow:inset 3px 0 0 var(--acc);border-radius:6px}}
+.def{border-color:var(--acc);background:rgba(255,255,255,.35)}
+.modal{background:rgba(8,10,6,.8)}
+.mbox{max-width:600px}
+#app>.row button.sm,.main>button.sm,.main>.row>button.sm{background:transparent;color:var(--ink);border-color:rgba(236,230,212,.25)}
+#app>.row button.sm:hover,.main>button.sm:hover{background:rgba(255,255,255,.08)}
+/* ===== v29 : lanceur « Où aller ? » — verre sombre, fiches papier ===== */
+:root{--bg:#060a12;--ink:#eef0f4;--mut:#9aa6b8;--acc:#e0a24a;--accink:#1a1206;--sp:#e0a24a}
+html,body{background:var(--bg)}
+body{background:radial-gradient(60% 40% at 15% 8%,rgba(40,110,140,.35),transparent 70%),radial-gradient(50% 40% at 90% 95%,rgba(224,140,60,.22),transparent 70%),radial-gradient(80% 60% at 50% 50%,#0b1422,#05080e)}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:26px 26px;opacity:.6}
+#app{position:relative;z-index:1;max-width:1040px;padding:14px 16px 90px}
+h1{justify-content:center;font:600 26px 'Cinzel',Georgia,serif;letter-spacing:.08em;margin:6px 0 18px}
+.hubtitle{margin-top:18px}
+.mut{color:var(--mut)}
+/* barre du haut en pastilles de verre */
+.topbar{border:none;padding:0;margin:0 0 10px}
+.topbar>.row{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:999px;padding:6px 8px 6px 16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.topbar .menu{border-radius:18px}
+.topbar button{border-radius:999px}
+.layout{display:flex!important;flex-direction:column!important;gap:14px!important;align-items:stretch!important}
+.nav{position:sticky;top:8px;z-index:20;display:flex!important;flex-direction:row!important;gap:6px;width:auto!important;overflow-x:auto;padding:6px;border:1px solid rgba(255,255,255,.1)!important;border-radius:999px;background:rgba(10,16,28,.72)!important;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.nav button{flex:none;width:auto!important;border-radius:999px!important;min-height:38px;padding:6px 14px!important;color:var(--mut);justify-content:center!important}
+.nav button.on{background:rgba(224,162,74,.2)!important;color:#fff!important;box-shadow:inset 0 0 0 1px rgba(224,162,74,.7)!important}
+.nav button:hover{background:rgba(255,255,255,.09)}
+.nav small{font-size:13px}
+@media (min-width:860px){.layout{flex-direction:column!important}.nav{position:sticky;top:8px;flex-direction:row!important;width:auto!important;padding:6px!important;overflow-x:auto!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:999px;background:rgba(10,16,28,.72)!important}.nav button{width:auto!important;padding:6px 14px!important}.nav button.on{border-radius:999px!important}}
+/* accueil guidé */
+.hubh{text-align:center;margin:26px 0 18px}
+.hubt{font:700 38px/1.1 'Inter',system-ui,sans-serif;letter-spacing:-.01em;color:#fff}
+.hubq{font:600 12px 'Inter',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 4px 10px}
+.guide{border-left:4px solid var(--acc);max-width:640px;margin:0 auto 22px}
+.guide h3{font:600 19px 'Cinzel',Georgia,serif;margin:4px 0 4px;color:#1b1710}
+.guide p{margin:0 0 12px;color:#4d4636}
+.gprog{display:flex;gap:5px;margin-bottom:8px}.gprog i{flex:1;height:5px;border-radius:99px;background:rgba(60,45,20,.18)}.gprog i.on{background:var(--acc)}
+.guide.ok{border-left-color:#5aa86a}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.tiles.wide{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.tile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;min-height:132px;padding:18px 16px 14px!important;border-radius:14px!important;border:1px solid rgba(60,45,20,.25)!important;background:var(--card)!important;color:#241d10!important;overflow:hidden;cursor:pointer;transition:transform .18s,box-shadow .18s!important;box-shadow:0 1px 2px rgba(0,0,0,.3),0 10px 24px -14px rgba(0,0,0,.7)!important}
+.tile::before{content:'';position:absolute;left:0;right:0;top:0;height:6px;background:var(--tc,#c0932f)}
+.tile:hover{transform:translateY(-3px)!important;box-shadow:0 2px 4px rgba(0,0,0,.3),0 18px 30px -14px rgba(0,0,0,.8)!important;background:#fbf6e6!important}
+.tile .tic{font-size:30px;line-height:1.1;margin-bottom:6px}
+.tile b{font:600 17px 'Cinzel',Georgia,serif;color:#241d10}
+.tile small{font:400 13px/1.35 'Inter',sans-serif;color:#6d6552}
+.tcn{position:absolute;top:14px;right:12px;font:600 12px 'Inter',sans-serif;font-style:normal;background:rgba(60,45,20,.1);border-radius:99px;padding:1px 9px;color:#4d4636}
+.tile .tdel{position:absolute;top:12px;right:10px;min-height:30px;background:transparent!important;border-color:transparent!important}
+.tile.camp{min-height:110px}
+.sect{margin:0 0 6px}
+.sect>button.pri{display:block;margin:6px auto}
+.backb{background:transparent!important;color:var(--ink)!important;border-color:rgba(255,255,255,.2)!important;margin:0 0 10px;border-radius:999px!important}
+.card h3{font:600 18px 'Cinzel',Georgia,serif;margin:0 0 6px}
+#app>.card{max-width:640px;margin-left:auto;margin-right:auto}
+/* bouton d'aide */
+.helpb{position:fixed;right:18px;bottom:18px;z-index:60;width:46px;height:46px;min-height:0!important;padding:0!important;border-radius:50%!important;font:600 20px 'Inter',sans-serif;background:rgba(20,28,44,.85)!important;color:#fff!important;border:1px solid rgba(255,255,255,.18)!important;backdrop-filter:blur(8px)}
+.helpp{position:fixed;right:18px;bottom:74px;z-index:60;width:min(320px,calc(100vw - 36px));background:var(--card);color:#2b2518;border-radius:14px;padding:14px 16px;box-shadow:0 18px 40px -10px rgba(0,0,0,.7)}
+.helpp p{margin:6px 0 10px;font-size:14px;line-height:1.45}
+.modal{backdrop-filter:blur(6px)}
+@media (max-width:560px){.hubt{font-size:30px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{min-height:120px;padding:16px 12px 12px!important}}
+
+/* ===== v30 : icônes stylisées (SVG dessinés, relief métal) ===== */
+svg.i{width:1em;height:1em;vertical-align:-.16em;fill:rgba(255,214,120,.12);stroke:url(#gGold);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;overflow:visible;
+ filter:drop-shadow(0 .5px 0 #8a5a14) drop-shadow(0 1px 0 #5a3a0c) drop-shadow(0 2px 2px rgba(0,0,0,.5))}
+button svg.i,.bx svg.i,.tag svg.i{margin-right:.3em}
+.card svg.i,.mbox svg.i,.helpp svg.i{stroke:url(#gBronze);fill:rgba(120,70,10,.1);filter:drop-shadow(0 .5px 0 #fff8) drop-shadow(0 1.5px 1px rgba(60,35,5,.4))}
+button.pri svg.i{stroke:#2a1805;fill:rgba(60,30,0,.12);filter:drop-shadow(0 1px 0 rgba(255,240,180,.7))}
+.nav button svg.i,.topbar svg.i,.backb svg.i,.seg button svg.i{stroke:url(#gGold)}
+.nav .ic svg.i{width:1.15em;height:1.15em;margin:0}
+.nav button.on svg.i{filter:drop-shadow(0 0 5px rgba(255,200,110,.7))}
+.seg button.on svg.i,button.on svg.i{stroke:#2a1805;filter:none}
+/* badges des tuiles */
+.tile .tic{display:flex;align-items:center;justify-content:center;width:50px;height:50px;border-radius:14px;margin-bottom:8px;font-size:28px;background:linear-gradient(145deg,color-mix(in srgb,var(--tc,#c0932f) 78%,#fff),var(--tc,#c0932f) 55%,color-mix(in srgb,var(--tc,#c0932f) 55%,#000));box-shadow:inset 0 1px 1px rgba(255,255,255,.55),inset 0 -3px 5px rgba(0,0,0,.3),0 4px 8px -2px rgba(0,0,0,.4)}
+.tile .tic svg.i{stroke:#fff;fill:rgba(255,255,255,.14);margin:0;width:28px;height:28px;filter:drop-shadow(0 1.5px 1px rgba(0,0,0,.45))}
+.tile:hover .tic svg.i{transform:scale(1.1) rotate(-4deg)}
+.tile .tic svg.i{transition:transform .25s cubic-bezier(.2,1.5,.4,1)}
+.em svg.i{width:1em;height:1em;vertical-align:top}
+.ipk .ib svg.i{width:28px;height:28px;margin:0}
+.helpb svg.i,.hubt svg.i{stroke:#fff}
+.tdel svg.i{margin:0}
+.crown svg.i{stroke:url(#gGold)}
+
+/* ===== v31 : icônes pleines, style épique (métal doré gravé) ===== */
+svg.i{fill:url(#gGoldF);stroke:#2a1704;stroke-width:1.25;paint-order:stroke fill;
+ filter:drop-shadow(0 1px 0 #7a4a0c) drop-shadow(0 2px 0 #4a2a06) drop-shadow(0 3px 3px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(255,185,70,.35))}
+.card svg.i,.mbox svg.i,.helpp svg.i{fill:url(#gBronzeF);stroke:#24140a;filter:drop-shadow(0 1px 0 rgba(255,255,255,.55)) drop-shadow(0 2px 2px rgba(50,28,4,.45))}
+.nav button svg.i,.topbar svg.i,.backb svg.i,.seg button svg.i{fill:url(#gGoldF);stroke:#2a1704}
+button.pri svg.i,.seg button.on svg.i,button.on svg.i{fill:#2a1704;stroke:#2a1704;stroke-width:.6;filter:none}
+.tile .tic svg.i{fill:url(#gWhiteF);stroke:rgba(30,15,0,.55);stroke-width:1.2;filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+.hubt svg.i,.helpb svg.i{fill:url(#gWhiteF);stroke:#111}
+.ipk .ib svg.i,.em svg.i{stroke-width:1.15}
+.x3l svg.i{fill:none;stroke:currentColor;filter:none}
+/* icônes de simple tracé : pas de remplissage */
+.i-check,.i-plus,.i-minus,.i-x,.i-right,.i-left,.i-up,.i-down,.i-chevl,.i-undo,.i-refresh,.i-swap,.i-menu,.i-arrow,.i-search,.i-infinity,.i-snow,.i-sleep,.i-key,.i-chart,.i-bolt-line{fill:none!important;stroke:url(#gGoldF)!important;stroke-width:2.4!important;paint-order:normal}
+.card .i-check,.card .i-plus,.card .i-minus,.card .i-x,.card .i-right,.card .i-left,.card .i-up,.card .i-down,.card .i-chevl,.card .i-undo,.card .i-refresh,.card .i-swap,.card .i-menu,.card .i-arrow,.card .i-search,.card .i-infinity,.card .i-snow,.card .i-sleep,.card .i-key,.card .i-chart{stroke:url(#gBronzeF)!important}
+button.pri .i-check,button.pri .i-plus,button.pri .i-right,button.pri .i-x,button.on .i-menu{stroke:#2a1704!important}
+.tile .tic .i-plus,.tile .tic .i-key,.tile .tic .i-search,.tile .tic .i-chart,.tile .tic .i-arrow{stroke:#fff!important}
+.nav .ic svg.i,.topbar svg.i,button svg.i{stroke-width:.9;filter:drop-shadow(0 1px 0 #4a2a06) drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+.nav .ic svg.i{width:1.3em;height:1.3em}
+button svg.i{width:1.2em;height:1.2em;vertical-align:-.25em}
+.tile .tic svg.i{stroke-width:1}
+/* ===== v32 : menus en rouge ===== */
+.nav button svg.i,.topbar svg.i,.seg button svg.i,.backb svg.i{fill:url(#gRedF);stroke:#2a0806;filter:drop-shadow(0 1px 0 #3a0806) drop-shadow(0 1px 2px rgba(0,0,0,.55)) drop-shadow(0 0 4px rgba(226,69,58,.4))}
+.nav button.on{background:rgba(200,55,45,.28)!important;box-shadow:inset 0 0 0 1px rgba(236,90,78,.85)!important}
+.nav button.on svg.i{filter:drop-shadow(0 0 6px rgba(240,90,78,.8))}
+.topbar button.on,.seg button.on{background:#c8372d!important;color:#fff!important;border-color:transparent!important}
+.seg button.on svg.i,.topbar button.on svg.i{fill:#fff;stroke:#5a0f0a}
+.nav .i-menu,.topbar .i-menu,.nav .i-check,.i-plus.menu{stroke:url(#gRedF)!important}
+.topbar .i-menu{stroke:url(#gRedF)!important}
+.topbar>.row,.nav{border-color:rgba(226,69,58,.28)!important}
+.helpb{background:#b5302a!important;border-color:rgba(255,255,255,.25)!important}
+.backb{border-color:rgba(226,69,58,.5)!important}
+/* ===== v33 : accent rouge partout ===== */
+:root{--acc:#d6453a;--accink:#fff;--sp:#e2564b}
+button.pri,button.on{background:#c8372d;color:#fff;border-color:transparent}
+button.pri:hover{background:#dd4a3f}
+button.pri svg.i,button.on svg.i{fill:#fff;stroke:#5a0f0a}
+.card,.mbox{--acc:#c8372d}
+.guide{border-left-color:#c8372d}.gprog i.on{background:#c8372d}
+input:focus,select:focus,textarea:focus{outline-color:rgba(214,69,58,.55);border-color:#c8372d}
+h2{color:#e2564b;border-bottom-color:rgba(214,69,58,.4)}
+.card h2,.mbox h2{color:#a8281f}
+.def{border-color:#c8372d}
+.tile::before{background:var(--tc,#c8372d)}
+svg.i{filter:drop-shadow(0 1px 0 #5a0f0a) drop-shadow(0 2px 0 #3a0806) drop-shadow(0 3px 3px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(226,69,58,.35))}
+.card svg.i,.mbox svg.i,.helpp svg.i{filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 2px rgba(60,10,6,.45))}
+.tile .tic svg.i{filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+@media print{.topbar,.nav{display:none}}
+
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -375,7 +522,7 @@ const SHA=(()=>{const K=[],H0=[];(()=>{let n=2,c=0;while(c<64){let p=true;for(le
 const PEER_OPTIONS={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]}};
 
 {const _rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...a){return _rc.apply(this,a.filter(x=>x!=null&&x!==false))}}
-document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e2b246"/><stop offset="1" stop-color="#9a6618"/></linearGradient><linearGradient id="gBronze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#c8923a"/><stop offset=".5" stop-color="#8a5a1a"/><stop offset="1" stop-color="#4a2c08"/></linearGradient></defs></svg>');
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb8aa"/><stop offset=".45" stop-color="#e5473c"/><stop offset="1" stop-color="#8a1a14"/></linearGradient><linearGradient id="gRedF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb4a6"/><stop offset=".45" stop-color="#e2453a"/><stop offset="1" stop-color="#7c1511"/></linearGradient><linearGradient id="gGoldF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb8aa"/><stop offset=".45" stop-color="#e5473c"/><stop offset="1" stop-color="#7c1511"/></linearGradient><linearGradient id="gBronzeF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#e98a7a"/><stop offset=".5" stop-color="#b8322b"/><stop offset="1" stop-color="#5a0f0a"/></linearGradient><linearGradient id="gWhiteF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><linearGradient id="gBronze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#c8483c"/><stop offset=".5" stop-color="#8a1f19"/><stop offset="1" stop-color="#4a0c08"/></linearGradient></defs></svg>');
 /* ====== v22 : icônes SVG dessinées à la main + moteur 3D (extrusion CSS, cristaux et braises en canvas) ====== */
 const ICO={
 coin:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.2"/><path d="M12 9v6M10.2 10.6c0-1.2 3.6-1.200 3.600 0s-3.600 1.200-3.600 2.400 3.600 1.200 3.600 0"/>',
@@ -406,7 +553,7 @@ right:'<path d="M4 12h15M13 6l6 6-6 6"/>',left:'<path d="M20 12H5M11 6l-6 6 6 6"
 undo:'<path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/>',refresh:'<path d="M20 12a8 8 0 1 1-2.500-5.800M20 4v5h-5"/>',
 play:'<path d="M7 4.500l13 7.500-13 7.500z"/>',stop:'<rect x="6" y="6" width="12" height="12" rx="1"/>',
 mail:'<rect x="3" y="5.500" width="18" height="13" rx="1.500"/><path d="M3.500 7l8.500 6.500L20.500 7"/>',
-sword:'<path d="M20.500 3.500h-4.500L8.500 11 13 15.500l7.500-7.500z"/><path d="M6 13l5 5M7.500 16.500 4 20M3.500 21l1.500-3"/>',
+sword:'<path d="M21 3l-1.800 6.200-8 8-4.400-4.400 8-8z"/><path d="M4.800 13.200l6 6-1.800 1.800-6-6z"/><path d="M6.500 17.500 3.500 20.500"/><circle cx="3" cy="21" r="1.400"/>',
 dagger:'<path d="M20 4 10 14M7.500 11l5.500 5.500M9 15l-5 5"/>',
 bow:'<path d="M6 3.500c8 2.500 13 6.500 14.500 8.500-1.500 2-6.500 6-14.500 8.500M6 3.500v17M3.500 12H20M17 9.500l3.500 2.500-3.500 2.500"/>',
 arrow:'<path d="M3 21 20 4M20 4h-6M20 4v6M6 14l-3-.5M10 18l-.5 3"/>',
@@ -463,14 +610,22 @@ bat:'<path d="M12 8c-1 0-1.500-1.500-1.500-3L9 6.500C7 5 4 6 2.500 8.500 4 8.500
 spider:'<circle cx="12" cy="13" r="3.500"/><circle cx="12" cy="8.500" r="2"/><path d="M8.500 11.500 4 8M8.500 13H3M9 15l-4 4M15.500 11.500 20 8M15.500 13H21M15 15l4 4"/>',
 paw:'<circle cx="7" cy="10" r="1.800"/><circle cx="12" cy="7" r="1.800"/><circle cx="17" cy="10" r="1.800"/><path d="M12 12.500c-3 0-5.500 3-5.500 5.200 0 1.800 1.800 2.300 3 2s1.800-.5 2.500-.5 1.300.2 2.500.5 3-.4 3-2.200c0-2.200-2.500-5-5.500-5z"/>',
 snake:'<path d="M5 20c0-4 5-3 7-6s-4-3-2-6 5-3 7-3"/><circle cx="17.500" cy="5" r="1"/>',
+sun:'<circle cx="12" cy="12" r="4.200"/><path d="M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M18.700 5.300l-2.100 2.100M7.400 16.600l-2.100 2.100"/>',
+swap:'<path d="M4 8h14l-3.500-3.500M20 16H6l3.500 3.500"/>',
+menu:'<path d="M4 6.500h16M4 12h16M4 17.500h16"/>',
+file:'<path d="M6 3h8l4.500 4.500V21H6zM14 3v5h4.500M9 13h6M9 16.500h6"/>',
+blood:'<path d="M12 3.500S5.500 11 5.500 15a6.500 6.500 0 0 0 13 0c0-4-6.500-11.500-6.500-11.500z"/><path d="M9 15a3 3 0 0 0 2.500 3"/>',
+snow:'<path d="M12 2.500v19M3.800 7.250l16.400 9.500M3.800 16.750l16.400-9.500M9.500 4.500 12 7l2.500-2.500M9.500 19.500 12 17l2.500 2.500"/>',
+sleep:'<path d="M4.500 5.500h6l-6 7h6M13 11h6l-6 7.500h6"/>',
 dragon:'<path d="M3 5c4 0 6 2 8 4 1-1.500 2.500-2 4-2l-1 3c3 .5 5 2.500 6 6-2-1-4-1-6 0 .5 2-1 4-3 5 0-2-1-3-3-4-3 1-6-1-7-5 2 0 3-.5 3.500-1.500C5 9 3.500 7.500 3 5z"/>'
 };
 /* emoji → icône (les emojis restent la donnée stockée ; l'affichage est toujours une icône) */
-const EMO={'🪙':'coin','🛡':'shield','✔':'check','✅':'check','☑':'boxon','☐':'boxoff','✓':'check','🧙':'wizard','🗑':'trash','✨':'sparkle','✦':'sparkle','🌟':'star','⭐':'star','🔨':'hammer','➕':'plus','➖':'minus','⚡':'bolt','👑':'crown','🎁':'gift','🎲':'dice','👹':'ogre','👁':'eye','🙈':'eyeoff','💀':'skull','☠':'skull','🔴':'dotr','🟢':'dotg','⚪':'dotw','●':'dot','○':'ring','💾':'save','👥':'users','👤':'wizard','✏':'pencil','✕':'x','❌':'x','✖':'x','🔒':'lock','→':'right','←':'left','⬆':'up','⬇':'down','◀':'chevl','↩':'undo','↺':'refresh','🔄':'refresh','▶':'play','⏹':'stop','✉':'mail','📨':'mail','⚔':'sword','🗡':'dagger','🏹':'bow','🪓':'axe','🪄':'wand','🪖':'helmet','🥾':'boots','💍':'ringi','💎':'gem','💰':'bag','🎒':'backpack','🔑':'key','📜':'scroll','📖':'book','📚':'books','🧪':'flask','💧':'drop','🔥':'flame','🍃':'leaf','🍎':'apple','🍞':'bread','🍖':'drumstick','🪶':'feather','🦴':'bone','🔦':'torch','❤':'heart','💚':'heart','🌙':'moon','⛺':'tent','⏱':'timer','⌛':'hourglass','🏋':'weight','🛠':'tools','🗺':'map','📈':'chart','🔍':'search','🏠':'home','📋':'clip','🎨':'palette','🏆':'trophy','🙋':'hand','⚠':'warning','🔌':'plug','📂':'folder','💬':'chat','📝':'scroll','📍':'pin','🚀':'rocket','🌍':'globe','♾':'infinity','👻':'ghost','🦇':'bat','🕷':'spider','🐺':'paw','🐍':'snake','🐉':'dragon','➡':'right','🔙':'left'};
+const EMO={'🪙':'coin','🛡':'shield','✔':'check','✅':'check','☑':'boxon','☐':'boxoff','✓':'check','🧙':'sword','🗑':'trash','✨':'sparkle','✦':'sparkle','🌟':'star','⭐':'star','🔨':'hammer','➕':'plus','➖':'minus','⚡':'bolt','👑':'crown','🎁':'gift','🎲':'dice','👹':'ogre','👁':'eye','🙈':'eyeoff','💀':'skull','☠':'skull','🔴':'dotr','🟢':'dotg','⚪':'dotw','●':'dot','○':'ring','💾':'save','👥':'users','👤':'sword','✏':'pencil','✕':'x','❌':'x','✖':'x','🔒':'lock','→':'right','←':'left','⬆':'up','⬇':'down','◀':'chevl','↩':'undo','↺':'refresh','🔄':'refresh','▶':'play','⏹':'stop','✉':'mail','📨':'mail','⚔':'sword','🗡':'dagger','🏹':'bow','🪓':'axe','🪄':'wand','🪖':'helmet','🥾':'boots','💍':'ringi','💎':'gem','💰':'bag','🎒':'backpack','🔑':'key','📜':'scroll','📖':'book','📚':'books','🧪':'flask','💧':'drop','🔥':'flame','🍃':'leaf','🍎':'apple','🍞':'bread','🍖':'drumstick','🪶':'feather','🦴':'bone','🔦':'torch','❤':'heart','💚':'heart','🌙':'moon','⛺':'tent','⏱':'timer','⌛':'hourglass','🏋':'weight','🛠':'tools','🗺':'map','📈':'chart','🔍':'search','🏠':'home','📋':'clip','🎨':'palette','🏆':'trophy','🙋':'hand','⚠':'warning','🔌':'plug','📂':'folder','💬':'chat','📝':'scroll','📍':'pin','🚀':'rocket','🌍':'globe','♾':'infinity','👻':'ghost','🦇':'bat','🕷':'spider','🐺':'paw','🐍':'snake','🐉':'dragon','☀':'sun','⇄':'swap','☰':'menu','📄':'file','🩸':'blood','❄':'snow','😱':'ghost','💫':'sparkle','💤':'sleep','🥀':'leaf','⏳':'hourglass','▪':'dot','•':'dot','➡':'right','🔙':'left'};
 const ITEM_SET=['⚔️','🗡️','🏹','🪓','🪄','🛡️','🪖','🥾','💍','👑','💎','🪙','💰','🎒','🔑','📜','📖','🧪','💧','🔥','🍃','🍎','🍞','🍖','🪶','🦴','🔦','❤️','⚡','⭐','🌙','💀','🔨','🎁','⛺'];
 const ENEMY_SET=['👹','💀','👻','🦇','🕷️','🐺','🐍','🐉','🦴','🔥','⚡','💧','🌙','🗡️','🪓','👑'];
 const EMO_RX=/(?:[\u{1F000}-\u{1FAFF}]|[←-⇿⌀-⏿■-◿☀-➿⬀-⯿])️?(?:‍(?:[\u{1F000}-\u{1FAFF}]|[☀-➿])️?)*/gu;
-const iconOf=e=>{const k=String(e||'').replace(/️/g,'');return EMO[k]||EMO[[...k][0]]||'sparkle'};
+const iconKnown=e=>{const k=String(e||'').replace(/\uFE0F/g,'');return EMO[k]||EMO[[...k][0]]||null};
+const iconOf=e=>iconKnown(e)||'sparkle';
 const svgStr=(n,cls)=>'<svg class="i i-'+n+(cls?' '+cls:'')+'" viewBox="0 0 24 24" aria-hidden="true">'+(ICO[n]||ICO.sparkle)+'</svg>';
 const _tpl=document.createElement('template');
 const svgEl=n=>{_tpl.innerHTML=svgStr(n);return _tpl.content.firstChild.cloneNode(true)};
@@ -478,7 +633,7 @@ function sweepText(root){if(!root)return;const skip='script,style,textarea,optio
   const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{EMO_RX.lastIndex=0;if(!EMO_RX.test(n.nodeValue))return NodeFilter.FILTER_REJECT;const p=n.parentElement;if(p&&p.closest&&p.closest('script,style,textarea,[contenteditable]'))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT}}),L=[];
   while(w.nextNode())L.push(w.currentNode);
   for(const n of L){const p=n.parentElement,txt=n.nodeValue;if(p&&p.tagName==='OPTION'){n.nodeValue=txt.replace(EMO_RX,'').replace(/\s+/g,' ').trim();continue}
-    const f=document.createDocumentFragment();let last=0;EMO_RX.lastIndex=0;let m;while((m=EMO_RX.exec(txt))){if(m.index>last)f.append(txt.slice(last,m.index));f.append(svgEl(iconOf(m[0])));last=m.index+m[0].length}
+    const f=document.createDocumentFragment();let last=0;EMO_RX.lastIndex=0;let m;while((m=EMO_RX.exec(txt))){if(m.index>last)f.append(txt.slice(last,m.index));{const ik=iconKnown(m[0]);f.append(ik?svgEl(ik):m[0])}last=m.index+m[0].length}
     if(last<txt.length)f.append(txt.slice(last));n.replaceWith(f)}
   if(root.querySelectorAll)root.querySelectorAll('[title],[placeholder],[aria-label]').forEach(e=>{['title','placeholder','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v&&/[\u{1F000}-\u{1FAFF}←-⇿⌀-⏿■-◿☀-➿⬀-⯿]/u.test(v))e.setAttribute(a,v.replace(EMO_RX,'').replace(/\s+/g,' ').trim())})})}
 (function(){let q=new Set(),raf=0;const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='characterData'){if(m.target.parentNode)q.add(m.target.parentNode)}else m.addedNodes.forEach(n=>{q.add(n.nodeType===3?n.parentNode:n)})}
@@ -524,23 +679,28 @@ function emblem(sz){sz=sz||54;const cv=document.createElement('canvas'),d=Math.m
     const rgb=accRGB();ctx.save();ctx.shadowColor='rgba('+rgb.join(',')+',.55)';ctx.shadowBlur=cv.width*.18;drawGem(ctx,GEOM.ico,c,c,cv.width*.36,.5+Math.sin(a*.7)*.3,a,.2,rgb,1);ctx.restore();if(reduce)return})(0);
   return cv}
 /* ---------- fond : donjon éclairé à la torche + braises 3D et cristaux flottants ---------- */
-(function(){const bg=document.createElement('div');bg.id='dng';bg.innerHTML='<i class="tl"></i><i class="tr"></i><i class="vg"></i>';document.body.prepend(bg);
+(function(){const bg=document.createElement('div');bg.id='bgfx';bg.innerHTML='<i class="trk"></i><i class="r1"></i><i class="r2"></i><i class="mist"></i>';document.body.prepend(bg);
  const cv=document.createElement('canvas');cv.id='fx';document.body.prepend(cv);
- const ctx=cv.getContext('2d');let W=0,H=0,mx=0,my=0;
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const ctx=cv.getContext('2d');let W=0,H=0;const F=[],LV=[];
  const rs=()=>{W=cv.width=innerWidth;H=cv.height=innerHeight};addEventListener('resize',rs);rs();
- addEventListener('pointermove',e=>{mx=(e.clientX/W-.5);my=(e.clientY/H-.5)},{passive:true});
- const spr=(c)=>{const k=document.createElement('canvas');k.width=k.height=32;const x=k.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba('+c+',1)');g.addColorStop(.25,'rgba('+c+',.6)');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(0,0,32,32);return k};
- const SP=['255,170,70','255,120,40','255,214,130'].map(spr);
- const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
- const NE=W<600?26:46,E=[],mk=init=>({x:Math.random()*W,y:init?Math.random()*H:H+20,z:.25+Math.random()*.75,ph:Math.random()*7,v:.25+Math.random()*.6,s:SP[Math.floor(Math.random()*3)]});
- for(let i=0;i<NE;i++)E.push(mk(true));
- const CR=[{g:GEOM.oct,x:.08,y:.28,r:.09,a:[0,0,0],v:[.004,.006,.002],al:.55},{g:GEOM.ico,x:.93,y:.62,r:.1,a:[1,0,0],v:[.003,-.005,.002],al:.5},{g:GEOM.oct,x:.84,y:.12,r:.05,a:[0,1,0],v:[-.005,.004,.003],al:.5},{g:GEOM.ico,x:.05,y:.82,r:.06,a:[0,0,2],v:[.006,.003,-.004],al:.45}];
- let last=0;(function loop(t){requestAnimationFrame(loop);if(document.hidden||t-last<33)return;last=t;ctx.clearRect(0,0,W,H);if(document.body.classList.contains('lightbg'))return;
-  const rgb=accRGB();
-  for(const c of CR){if(!reduce)for(let i=0;i<3;i++)c.a[i]+=c.v[i];const R=Math.min(W,H)*c.r,px=c.x*W-mx*40*c.r*10,py=c.y*H-my*30*c.r*10+Math.sin(t/1800+c.x*9)*8;drawGem(ctx,c.g,px,py,R,c.a[0],c.a[1],c.a[2],rgb,c.al*.55,true)}
-  ctx.globalCompositeOperation='lighter';
-  for(const p of E){if(!reduce){p.ph+=.03;p.y-=p.v*(.4+p.z);p.x+=Math.sin(p.ph)*.5*p.z}if(p.y<-20){Object.assign(p,mk(false))}const r=3+p.z*10,px=p.x-mx*60*p.z;ctx.globalAlpha=(.25+.6*p.z)*(.55+.45*Math.sin(p.ph*3));ctx.drawImage(p.s,px-r,p.y-r,r*2,r*2)}
-  ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1})(0)})();
+ const mkS=c=>{const k=document.createElement('canvas');k.width=k.height=32;const x=k.getContext('2d'),g=x.createRadialGradient(16,16,0,16,16,16);g.addColorStop(0,'rgba('+c+',1)');g.addColorStop(.3,'rgba('+c+',.5)');g.addColorStop(1,'rgba('+c+',0)');x.fillStyle=g;x.fillRect(0,0,32,32);return k};
+ const SP=['255,232,140','160,240,190','127,214,255'].map(mkS);
+ const leaf=(c1,c2)=>{const k=document.createElement('canvas');k.width=k.height=24;const x=k.getContext('2d');x.translate(12,12);x.fillStyle=c1;x.beginPath();x.moveTo(-10,0);x.quadraticCurveTo(0,-9,10,0);x.quadraticCurveTo(0,9,-10,0);x.fill();x.strokeStyle=c2;x.lineWidth=1;x.beginPath();x.moveTo(-9,0);x.lineTo(9,0);x.stroke();return k};
+ const LS=[leaf('#e0782a','#7a3a10'),leaf('#c9582a','#6a2a10'),leaf('#d9a030','#7a5a10')];
+ const NF=W<600?18:30,NL=W<600?5:8;
+ const mkF=init=>({x:Math.random()*W,y:init?Math.random()*H:H*(.5+Math.random()*.5),r:3+Math.random()*6,ph:Math.random()*7,sp:.012+Math.random()*.02,dx:(Math.random()-.5)*.6,dy:-.1-Math.random()*.3,a:.5+Math.random()*.5,s:SP[Math.floor(Math.random()*3)]});
+ const mkL=init=>({x:Math.random()*W*1.2,y:init?Math.random()*H:-20,v:.6+Math.random()*1.0,sw:.5+Math.random(),ph:Math.random()*7,rot:Math.random()*6,rv:(Math.random()-.5)*.08,sz:10+Math.random()*10,s:LS[Math.floor(Math.random()*3)]});
+ for(let i=0;i<NF;i++)F.push(mkF(true));for(let i=0;i<NL;i++)LV.push(mkL(true));
+ let last=0;
+ (function loop(t){requestAnimationFrame(loop);if(document.hidden||t-last<33)return;last=t;
+  ctx.clearRect(0,0,W,H);ctx.globalCompositeOperation='lighter';
+  for(const p of F){p.ph+=p.sp*2;p.x+=p.dx+Math.sin(p.ph)*.5;p.y+=p.dy+Math.cos(p.ph*.7)*.3;if(p.y<-20||p.x<-20||p.x>W+20){Object.assign(p,mkF(false),{y:H+10})}
+   ctx.globalAlpha=p.a*Math.max(0,Math.sin(p.ph*2.2))**2;ctx.drawImage(p.s,p.x-p.r,p.y-p.r,p.r*2,p.r*2)}
+  ctx.globalCompositeOperation='source-over';
+  for(const l of LV){l.y+=l.v*1.6;l.ph+=.05;l.x+=Math.sin(l.ph)*l.sw-.4;l.rot+=l.rv*2;if(l.y>H+20){Object.assign(l,mkL(false))}
+   ctx.globalAlpha=.85;ctx.save();ctx.translate(l.x,l.y);ctx.rotate(l.rot);ctx.drawImage(l.s,-l.sz/2,-l.sz/2,l.sz,l.sz);ctx.restore()}
+  ctx.globalAlpha=1})(0)})();
 
 (function(){if(!(window.matchMedia&&matchMedia('(hover:hover) and (pointer:fine)').matches)||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
  let el=null,raf=0,mx=0,my=0;const reset=()=>{if(el){el.style.transform='';el=null}};
@@ -550,7 +710,7 @@ function emblem(sz){sz=sz||54;const cv=document.createElement('canvas'),d=Math.m
   if(!raf)raf=requestAnimationFrame(()=>{raf=0;if(!el)return;const r=el.getBoundingClientRect(),x=(mx-r.left)/r.width-.5,y=(my-r.top)/r.height-.5;el.style.transform='perspective(900px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*5).toFixed(2)+'deg)'})},{passive:true});
  document.documentElement.addEventListener('mouseleave',reset)})();
 const R=['Commun','Rare','Épique','Légendaire'],STATS=['FOR','DEX','CON','INT','SAG','CHA'];
-const PRE=[['Donjon','#15100b','#c0932f'],['Crypte','#0d1115','#6fa8c8'],['Taverne','#1e120a','#d9822b'],['Forêt sombre','#0e1510','#7aa84a'],['Forge','#1a0f0d','#e0522f'],['Glace','#0b1520','#8ad0f0'],['Parchemin','#e9dfc4','#8c2a1c']];
+const PRE=[['Forêt sombre','#0e1510','#d9402b'],['Lac gelé','#0c1418','#4fb7e6'],['Donjon rouge','#16100e','#e0522f'],['Pierre grise','#121212','#c9bfa5'],['Mousse','#141c10','#8fb04a'],['Taverne','#1b130a','#e59a2f'],['Parchemin','#e9dfc4','#9c3a22']];
 
 /* ====== Rooms protégées : le navigateur du MJ héberge la partie (WebRTC via PeerJS), accès par code + mot de passe ====== */
 const Net={mode:'local',code:'',up:false,status:'',conns:new Set(),peer:null,conn:null,rid:0,acks:{},left:false,room:null,keyPair:null};
@@ -573,6 +733,7 @@ const Local=(()=>{
   const role=u=>(get('roles')[u]||{}).role;
   const HID=['sessions','secrets','claims'];
   const visible=(uid,path,doc)=>{if(HID.includes(path))return false;if(doc==null)return true;if(path.startsWith('data/users/'))return path==='data/users/'+uid;
+    if(path==='gmnotes')return role(uid)==='admin';
     if(path==='msgs'){if(role(uid)==='admin')return true;const pid=(get('chars')[uid]||{}).pid;return !!pid&&(doc.from===pid||doc.to===pid)}return true};
   const canWrite=(uid,path,id,kind,d)=>{if(role(uid)==='admin')return !['roles','accounts','sessions','claims'].includes(path);
     if(path==='claims')return kind==='set';
@@ -586,16 +747,16 @@ const Local=(()=>{
   const snapshotFor=uid=>{const out={};allPaths().forEach(p=>{if(HID.includes(p)||(p.startsWith('data/users/')&&p!=='data/users/'+uid))return;const o=get(p),r={};for(const id in o)if(visible(uid,p,o[id]))r[id]=o[id];out[p]=r});return out};
   const bcast=(path,id,doc)=>{Net.conns.forEach(c=>{if(c.open&&c.authed&&visible(c.uid,path,doc))try{c.send({t:'d',path,id,doc})}catch(e){}})};
   const commit=async(path,id,kind,data)=>{const o=get(path),old=o[id],ap=()=>{if(kind==='delete')delete o[id];else if(kind==='set')o[id]=CL(data);else o[id]={...(old||{}),...CL(data)}},undo=()=>{if(old===undefined)delete o[id];else o[id]=old};
-    if(Net.mode==='client'){if(!Net.up||!Net.conn)throw new Error('Hors ligne : reconnexion à la room…');ap();fire(path);try{await Net.ask({t:'op',path,id,kind,data:CL(data)})}catch(e){undo();fire(path);throw e}return}
+    if(Net.mode==='client'){if(!Net.up||!Net.conn)throw new Error('Hors ligne : reconnexion à la campagne…');ap();fire(path);try{await Net.ask({t:'op',path,id,kind,data:CL(data)})}catch(e){undo();fire(path);throw e}return}
     ap();try{save(path)}catch(e){undo();throw e}fire(path);if(Net.mode==='host')bcast(path,id,o[id]===undefined?null:o[id])};
-  Net.ask=msg=>new Promise((ok,ko)=>{const rid=++Net.rid;Net.acks[rid]=r=>r.ok?ok():ko(new Error(r.msg||'Refusé par la room'));setTimeout(()=>{if(Net.acks[rid]){delete Net.acks[rid];ko(new Error('La room ne répond pas.'))}},10000);Net.conn.send({...msg,rid})});
+  Net.ask=msg=>new Promise((ok,ko)=>{const rid=++Net.rid;Net.acks[rid]=r=>r.ok?ok():ko(new Error(r.msg||'Refusé par la campagne'));setTimeout(()=>{if(Net.acks[rid]){delete Net.acks[rid];ko(new Error('La campagne ne répond pas.'))}},10000);Net.conn.send({...msg,rid})});
   const col=path=>({doc(id){return{set:d=>commit(path,id,'set',d),update:d=>commit(path,id,'update',d),delete:()=>commit(path,id,'delete'),
       get:async()=>{const d=get(path)[id];return{exists:!!d,data:()=>CL(d)}},
       onSnapshot(cb){return sub(path,()=>{const d=get(path)[id];cb({id,exists:!!d,data:()=>CL(d)})})}}},
     onSnapshot(cb){return sub(path,()=>cb(snapCol(path)))}});
   window.addEventListener('storage',e=>{if(Net.mode!=='client'&&e.key&&e.key.startsWith(P)){const p=e.key.slice(P.length);delete mem[p];fire(p)}});
   const setNs=code=>{P='gdb:'+code+':';Object.keys(mem).forEach(k=>delete mem[k])};
-  /* ---- registre des rooms de ce navigateur (mot de passe stocké uniquement sous forme de hash) ---- */
+  /* ---- registre des campagnes de ce navigateur (mot de passe stocké uniquement sous forme de hash) ---- */
   const rooms=()=>rd('g_rooms2',[]),saveRooms=l=>wr('g_rooms2',l);
   const makeRoom=async(name,pw)=>{const salt=rnd(16);return{name,salt,hash:await pbk(pw,salt),ts:Date.now()}};
   /* ---- hôte ---- */
@@ -605,6 +766,14 @@ const Local=(()=>{
     const chars=get('chars'),old=Object.keys(chars).find(k=>chars[k].pid===pid);
     if(old&&old!==uid){await commit('chars',uid,'set',chars[old]);await commit('chars',old,'delete')}
     await commit('claims',pid,'set',{uid})};
+  const doMj=async(uid,code)=>{const cf=(claimFails[uid]=(claimFails[uid]||[]).filter(t=>Date.now()-t<600000));if(cf.length>=6)throw new Error('Trop d’essais : réessaie dans quelques minutes.');
+    const sec=get('secrets').__mj;if(!sec||!code||String(code).trim().toUpperCase().replace(/[^A-Z0-9]/g,'')!==sec.code){cf.push(Date.now());throw new Error('Code MJ incorrect.')}
+    await commit('roles',uid,'set',{role:'admin'})};
+  const doMk=async(uid,d)=>{d=d||{};const name=String(d.name||'').trim().slice(0,24),cls=String(d.cls||'').trim().slice(0,40);if(!name)throw new Error('Donne un nom à ton personnage.');
+    if(get('chars')[uid])throw new Error('Tu as déjà un personnage.');if(Object.keys(get('players')).length>=60)throw new Error('Trop de personnages dans cette campagne.');
+    const pid='pl_'+uid;await commit('players',pid,'set',{name,own:uid});await commit('secrets',pid,'set',{code:newCode()});await commit('claims',pid,'set',{uid});
+    await commit('chars',uid,'set',{pid,cls,hp:10,hpmax:10,gold:0,stats:{},used:{}})};
+  const mjCode=async()=>{if(Net.mode!=='host')return '';if(!get('secrets').__mj)await commit('secrets','__mj','set',{code:newCode()+newCode()});return get('secrets').__mj.code};
   const hostMsg=async(c,m)=>{if(!m||typeof m!=='object')return;
     if(m.t==='hello'){if(typeof m.uid!=='string'||m.uid.length>80)return;c.uid=m.uid;c.nm=String(m.name||'').slice(0,24);c.tk=String(m.tk||'').slice(0,80);c.authed=false;c.nonce=rnd(16);c.send({t:'auth',nonce:c.nonce,salt:Net.room.salt});return}
     if(m.t==='proof'){if(!c.nonce||c.authed)return;const nonce=c.nonce;c.nonce=null;const now=Date.now();while(fails.length&&now-fails[0]>600000)fails.shift();
@@ -614,8 +783,10 @@ const Local=(()=>{
       const prev=get('sessions')[c.uid];if(prev&&prev.tk!==c.tk){c.send({t:'denied',msg:'Ce pseudo est déjà utilisé depuis un autre appareil. Choisis un autre pseudo, puis reprends ton personnage avec ton code perso.'});return}
       c.authed=true;if(!prev)await commit('sessions',c.uid,'set',{tk:c.tk});await commit('accounts',c.uid,'set',{name:c.nm});c.send({t:'init',data:snapshotFor(c.uid)});rr();return}
     if(!c.authed)return;
-    if(m.t==='op'){let ok=true,msg='';try{if(typeof m.path!=='string')throw new Error('Requête invalide.');if(!canWrite(c.uid,m.path,m.id,m.kind,m.data))throw new Error('Action refusée (droits insuffisants).');
-        if(m.path==='claims'&&role(c.uid)!=='admin')await doClaim(c.uid,m.id,m.data&&m.data.code);else await commit(m.path,m.id,m.kind,m.data)}catch(e){ok=false;msg=e.message}
+    if(m.t==='handover'&&role(c.uid)==='admin'){const data={};allPaths().forEach(p=>{data[p]=get(p)});c.send({t:'handoverData',room:Net.room,data});return}
+    if(m.t==='handoverDone'&&role(c.uid)==='admin'){Net.left=true;const code=Net.code;try{saveRooms(rooms().filter(x=>x.code!==code))}catch(e){}try{Net.peer.destroy()}catch(e){}try{SS.setItem('g_msg','La campagne est maintenant hébergée sur ton autre appareil. Ici, une copie de sauvegarde reste dans le navigateur.');SS.removeItem('g_prof')}catch(e){}location.reload();return}
+    if(m.t==='op'){let ok=true,msg='';try{if(typeof m.path!=='string')throw new Error('Requête invalide.');if(m.path!=='mjclaim'&&m.path!=='mkchar'&&!canWrite(c.uid,m.path,m.id,m.kind,m.data))throw new Error('Action refusée (droits insuffisants).');
+        if(m.path==='mjclaim'){await doMj(c.uid,m.data&&m.data.code);const gn=get('gmnotes');for(const id in gn)c.send({t:'d',path:'gmnotes',id,doc:gn[id]})}else if(m.path==='mkchar')await doMk(c.uid,m.data);else if(m.path==='claims'&&role(c.uid)!=='admin')await doClaim(c.uid,m.id,m.data&&m.data.code);else await commit(m.path,m.id,m.kind,m.data)}catch(e){ok=false;msg=e.message}
       c.send({t:'ack',rid:m.rid,ok,msg});if(!ok){const d=get(m.path)[m.id];c.send({t:'d',path:m.path,id:m.id,doc:d===undefined?null:d})}}};
   const startHost=async(room,uid,name,fresh)=>{Net.mode='host';Net.code=room.code;Net.room=room;Net.left=false;Net.status='Connexion…';Net.up=false;setNs(room.code);try{await commit('accounts',uid,'set',{name})}catch(e){}
     if(!await waitPeer())throw new Error('Impossible de charger PeerJS : une connexion internet est nécessaire.');
@@ -625,7 +796,7 @@ const Local=(()=>{
         pr.on('connection',c=>{Net.conns.add(c);c.on('data',m=>hostMsg(c,m));c.on('close',()=>{Net.conns.delete(c);rr()});c.on('error',()=>{})});
         pr.on('disconnected',()=>{Net.up=false;rr();try{pr.reconnect()}catch(e){}});
         pr.on('error',e=>{if(e.type==='unavailable-id'){if(fresh){try{pr.destroy()}catch(x){}return ko(Object.assign(new Error('Code déjà pris'),{type:'unavailable-id'}))}
-            if(tries++<5){Net.status='Room encore occupée, nouvelle tentative…';setTimeout(()=>{try{pr.destroy()}catch(x){}open()},3000)}else ko(new Error('Cette room est déjà ouverte ailleurs (autre onglet ou appareil).'))}
+            if(tries++<5){Net.status='Campagne encore occupée, nouvelle tentative…';setTimeout(()=>{try{pr.destroy()}catch(x){}open()},3000)}else ko(new Error('Cette campagne est déjà ouverte ailleurs (autre onglet ou appareil).'))}
           else{Net.status='Erreur réseau : '+e.type;rr();ko(new Error('Serveur de mise en relation injoignable ('+e.type+').'))}});};
       open();setTimeout(()=>ko(new Error('Le serveur de mise en relation ne répond pas.')),15000)})};
   /* ---- joueur ---- */
@@ -633,20 +804,21 @@ const Local=(()=>{
     if(!await waitPeer())throw new Error('Impossible de charger PeerJS : une connexion internet est nécessaire.');
     const tk=await sha(Local.token()+'|'+code);let first=true,done,fail;const ready=new Promise((a,b)=>{done=a;fail=b});
     const onMsg=async m=>{if(!m)return;
-      if(m.t==='auth'){try{let kk=keyPair&&keyPair.ks===m.salt?keyPair.kk:(pw?await pbk(pw,m.salt):null);if(!kk)throw new Error('Mot de passe requis.');Net.keyPair={ks:m.salt,kk};Net.conn.send({t:'proof',proof:await hmac(kk,m.nonce+'|'+uid+'|'+tk)})}catch(e){if(first)fail(e);else{Net.left=true;try{SS.setItem('g_msg','Le mot de passe de la room a changé : reconnecte-toi avec le nouveau.');SS.removeItem('g_prof')}catch(x){}location.reload()}}}
+      if(m.t==='auth'){try{let kk=keyPair&&keyPair.ks===m.salt?keyPair.kk:(pw?await pbk(pw,m.salt):null);if(!kk)throw new Error('Mot de passe requis.');Net.keyPair={ks:m.salt,kk};Net.conn.send({t:'proof',proof:await hmac(kk,m.nonce+'|'+uid+'|'+tk)})}catch(e){if(first)fail(e);else{Net.left=true;try{SS.setItem('g_msg','Le mot de passe de la campagne a changé : reconnecte-toi avec le nouveau.');SS.removeItem('g_prof')}catch(x){}location.reload()}}}
       else if(m.t==='denied'){Net.left=true;if(first)fail(new Error(m.msg));else{try{SS.setItem('g_msg',m.msg);SS.removeItem('g_prof')}catch(e){}location.reload()}}
       else if(m.t==='init'){for(const p of Object.keys(mem))if(!(p in m.data))mem[p]={};for(const p in m.data)mem[p]=m.data[p];Net.up=true;Net.status='En ligne';Object.keys(mem).forEach(fire);done();rr()}
+      else if(m.t==='handoverData'){Net.hand&&Net.hand(m)}
       else if(m.t==='d'){const o=get(m.path);if(m.doc===null)delete o[m.id];else o[m.id]=m.doc;fire(m.path)}
       else if(m.t==='ack'){const f=Net.acks[m.rid];if(f){delete Net.acks[m.rid];f(m)}}};
     const connect=()=>{try{Net.peer&&Net.peer.destroy()}catch(e){}const pr=new Peer(PEER_OPTIONS);Net.peer=pr;
       pr.on('open',()=>{const c=pr.connect('grimoire2-'+code,{reliable:true});Net.conn=c;c.on('open',()=>c.send({t:'hello',uid,name,tk}));c.on('data',onMsg);
         c.on('close',()=>{Net.up=false;Net.status='Déconnecté — reconnexion…';rr();if(!Net.left)setTimeout(connect,2500)});c.on('error',()=>{})});
-      pr.on('error',e=>{if(first)fail(new Error(e.type==='peer-unavailable'?'Room introuvable : vérifie le code, et que le MJ a bien ouvert sa room.':'Serveur de mise en relation injoignable ('+e.type+').'));else if(!Net.left)setTimeout(connect,4000)})};
-    connect();const t=setTimeout(()=>fail(new Error('La room ne répond pas (délai dépassé).')),25000);
+      pr.on('error',e=>{if(first)fail(new Error(e.type==='peer-unavailable'?'Campagne introuvable : vérifie le code, et que le MJ a bien ouvert sa campagne.':'Serveur de mise en relation injoignable ('+e.type+').'));else if(!Net.left)setTimeout(connect,4000)})};
+    connect();const t=setTimeout(()=>fail(new Error('La campagne ne répond pas (délai dépassé).')),25000);
     try{await ready}finally{clearTimeout(t)}first=false;return Net.keyPair};
   const resize=(file,max)=>new Promise((ok,ko)=>{const fr=new FileReader();fr.onerror=()=>ko(new Error('Lecture du fichier impossible.'));fr.onload=()=>{const im=new Image();im.onerror=()=>ko(new Error('Image illisible.'));im.onload=()=>{const k=Math.min(1,max/Math.max(im.width,im.height)),cv=document.createElement('canvas');cv.width=Math.max(1,Math.round(im.width*k));cv.height=Math.max(1,Math.round(im.height*k));cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);let u=cv.toDataURL('image/webp',.8);if(!u.startsWith('data:image/webp'))u=cv.toDataURL('image/png');ok(u)};im.src=fr.result};fr.readAsDataURL(file)});
   return{
-    db:{collection:col},assets:{upload:async f=>({url:await resize(f,1400)})},startHost,joinRoom,makeRoom,rooms,
+    db:{collection:col},assets:{upload:async f=>({url:await resize(f,1400)})},startHost,joinRoom,makeRoom,rooms,mjCode,
     addRoom:r=>{const l=rooms().filter(x=>x.code!==r.code);l.push(r);saveRooms(l)},
     delRoom:code=>{saveRooms(rooms().filter(x=>x.code!==code));const del=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith('gdb:'+code+':'))del.push(k)}del.forEach(k=>LS.removeItem(k))},
     async setPassword(pw){const r=await makeRoom(Net.room.name,pw);Net.room={...Net.room,salt:r.salt,hash:r.hash};const l=rooms().map(x=>x.code===Net.code?Net.room:x);saveRooms(l);Net.conns.forEach(c=>{c.authed=false;try{c.close()}catch(e){}});Net.conns.clear()},
@@ -657,7 +829,9 @@ const Local=(()=>{
     setProfile(p){try{SS.setItem('g_prof',JSON.stringify(p))}catch(e){}wr('g_last',p)},
     clearProfile(){try{SS.removeItem('g_prof')}catch(e){}},
     last:()=>rd('g_last',null),
-    exportAll(){const data={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith(P))data[k.slice(P.length)]=JSON.parse(LS.getItem(k))}return JSON.stringify({grimoire:2,data})},
+    exportAll(){const data={};for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith(P))data[k.slice(P.length)]=JSON.parse(LS.getItem(k))}return JSON.stringify({grimoire:2,room:(rooms().find(r=>r.code===Net.code)||null),data})},
+    importRoom(txt){const j=JSON.parse(txt);if(!j||!j.grimoire||!j.data)throw new Error('Fichier de sauvegarde invalide.');if(!j.room||!j.room.code)throw new Error('Ce fichier est une ancienne sauvegarde sans code de campagne : crée une campagne puis utilise Menu → Importer.');
+      const pre='gdb:'+j.room.code+':',del=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith(pre))del.push(k)}del.forEach(k=>LS.removeItem(k));for(const q in j.data)if(!['sessions','claims'].includes(q))LS.setItem(pre+q,JSON.stringify(j.data[q]));const l=rooms().filter(x=>x.code!==j.room.code);l.push(j.room);saveRooms(l);return j.room},
     importAll(txt){const j=JSON.parse(txt);if(!j||!j.grimoire||!j.data)throw new Error('Fichier de sauvegarde invalide.');const del=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k.startsWith(P))del.push(k)}del.forEach(k=>LS.removeItem(k));for(const p in j.data)if(!['sessions','claims'].includes(p))LS.setItem(P+p,JSON.stringify(j.data[p]))}
   }})();
 const isImg=s=>typeof s==='string'&&(s.startsWith('data:image/')||s.startsWith('/_blob/'));
@@ -677,44 +851,73 @@ async function runDiag(out){const L=[],add=(ok,t,d)=>{L.push(h('div',{},(ok?'✅
   await new Promise(res=>{let done=false;const end=(ok,d)=>{if(done)return;done=true;add(ok,'Serveur de mise en relation PeerJS joignable',d);res()};
     try{const ws=new WebSocket('wss://0.peerjs.com/peerjs?key=peerjs&id=diag'+Math.random().toString(36).slice(2,9)+'&token='+Math.random().toString(36).slice(2,9));
       ws.onmessage=e=>{try{if(JSON.parse(e.data).type==='OPEN'){ws.close();end(true)}}catch(x){}};ws.onerror=()=>end(false,'connexion refusée (réseau, pare-feu ou aperçu qui bloque les connexions externes)');ws.onclose=()=>end(false,'fermée sans réponse');setTimeout(()=>{end(false,'pas de réponse en 8 s');try{ws.close()}catch(x){}},8000)}catch(e){end(false,e.name+' : '+e.message)}});
-  L.push(h('div',{class:'mut'},'Si tout est ✅ mais que la room échoue, dis-moi le message exact affiché.'));out.replaceChildren(...L)}
+  L.push(h('div',{class:'mut'},'Si tout est ✅ mais que la campagne échoue, dis-moi le message exact affiché.'));out.replaceChildren(...L)}
 function pickProfile(){return new Promise(ok=>{const app=$('#app');
   const wait=t=>app.replaceChildren(h('h1',{},emblem(46),'Grimoire du MJ'),h('div',{class:'card'},t));
   const fin=p=>{Local.setProfile(p);app.replaceChildren();ok(p)};
   const fail=e=>{console.error(e);if(e&&e.name==='SecurityError')e=new Error('Le navigateur bloque cette opération (aperçu isolé ou page non sécurisée). Ouvre le fichier directement dans Chrome, Firefox ou Safari, ou publie-le sur GitHub Pages (https).');Net.left=true;try{Net.peer&&Net.peer.destroy()}catch(x){}Net.conn=null;Net.mode='local';Local.clearProfile();draw((e&&e.message?e.message:String(e))+(e&&e.name&&e.name!=='Error'?' ['+e.name+']':'')+' — utilise « 🔍 Diagnostic de connexion » ci-dessous.')};
-  const resume=async p=>{try{if(p.gm){const r=Local.rooms().find(x=>x.code===p.code);if(!r)throw new Error('Cette room n’existe plus sur cet appareil.');wait('🏠 Ouverture de la room '+r.name+'…');await Local.startHost(r,p.id,p.name,false);fin(p)}
-      else{wait('🔌 Connexion à la room '+p.code+'…');const kp=await Local.joinRoom(p.code,p.id,p.name,p.pw||'',p.ks?{ks:p.ks,kk:p.kk}:null);fin({...p,pw:undefined,ks:kp.ks,kk:kp.kk})}}catch(e){fail(e)}};
-  const draw=msg=>{let m0=msg;try{const g=SS.getItem('g_msg');if(g){m0=m0||g;SS.removeItem('g_msg')}}catch(e){}
+  const resume=async p=>{try{if(p.gm){const r=Local.rooms().find(x=>x.code===p.code);if(!r)throw new Error('Cette campagne n’existe plus sur cet appareil.');wait('🏠 Ouverture de la campagne '+r.name+'…');await Local.startHost(r,p.id,p.name,false);fin(p)}
+      else{wait('🔌 Connexion à la campagne '+p.code+'…');const kp=await Local.joinRoom(p.code,p.id,p.name,p.pw||'',p.ks?{ks:p.ks,kk:p.kk}:null);if(p.mjc)await Local.db.collection('mjclaim').doc(p.id).set({code:p.mjc});fin({...p,pw:undefined,mjc:undefined,ks:kp.ks,kk:kp.kk})}}catch(e){fail(e)}};
+  let hv=(location.hash.match(/room=/)?'join':'home'),curName='';
+  const draw=(msg,v)=>{if(v)hv=v;let m0=msg;try{const g=SS.getItem('g_msg');if(g){m0=m0||g;SS.removeItem('g_msg')}}catch(e){}
     const last=Local.last(),rooms=Local.rooms(),hs=(location.hash.match(/room=([A-Za-z0-9]+)/)||[])[1];
-    const dg=h('div',{class:'mut',style:'margin-top:6px'}),nm=h('input',{placeholder:'Ton nom (ex : Alia)',value:last?last.name:''}),cd=h('input',{placeholder:'Code de la room',value:(hs||(last&&!last.gm?last.code:'')||'').toUpperCase(),style:'text-transform:uppercase'}),pw=h('input',{type:'password',placeholder:'Mot de passe de la room'}),
-      rn=h('input',{placeholder:'Nom de la room (ex : Terres de Brume)'}),rp=h('input',{type:'password',placeholder:'Mot de passe de la room (4 caractères min.)'});
+    const dg=h('div',{class:'mut',style:'margin-top:6px'}),nm=h('input',{placeholder:'Ton nom (ex : Alia)',value:curName||(last?last.name:''),oninput:()=>{curName=nm.value}}),cd=h('input',{placeholder:'Code de la campagne',value:(hs||(last&&!last.gm?last.code:'')||'').toUpperCase(),style:'text-transform:uppercase'}),pw=h('input',{type:'password',placeholder:'Mot de passe de la campagne'}),
+      cd2=h('input',{placeholder:'Code de la campagne',style:'text-transform:uppercase'}),pw2=h('input',{type:'password',placeholder:'Mot de passe de la campagne'}),mj2=h('input',{placeholder:'Ton code MJ',style:'text-transform:uppercase'}),
+      rn=h('input',{placeholder:'Nom de la campagne (ex : Terres de Brume)'}),rp=h('input',{type:'password',placeholder:'Mot de passe de la campagne (4 caractères min.)'});
+    const impF=h('input',{type:'file',accept:'.json,application/json',style:'display:none'});
+    impF.onchange=async()=>{try{if(!impF.files[0])return;const t=await impF.files[0].text(),j=JSON.parse(t);if(j&&j.room&&rooms.some(r=>r.code===j.room.code)&&!confirm('Cette campagne existe déjà sur cet appareil. La remplacer par la sauvegarde ?'))return;const keep=nm.value,r=Local.importRoom(t);draw('Campagne « '+r.name+' » importée ✔ : ouvre-la avec « Ouvrir » (code '+r.code+', même mot de passe qu’avant).');{const e=document.querySelector('input[placeholder^="Ton nom"]');if(e&&!e.value)e.value=keep}}catch(e){draw(e.message)}};
     const name=()=>{const n=nm.value.trim();if(!n)nm.focus();return n};
     const open=r=>{const n=name();if(n)resume({id:'mj_'+slug(n),name:n,gm:true,code:r.code})};
     const create=async()=>{const n=name();if(!n)return;const r=rn.value.trim(),p=rp.value;if(!r){rn.focus();return}if(p.length<4)return draw('Mot de passe : 4 caractères minimum.');
-      wait('🏠 Création de la room…');try{let made=null;for(let i=0;i<6&&!made;i++){const room={code:newRoomCode(),...await Local.makeRoom(r,p)};try{await Local.startHost(room,'mj_'+slug(n),n,true);made=room}catch(e){if(e.type!=='unavailable-id')throw e}}
+      wait('🏠 Création de la campagne…');try{let made=null;for(let i=0;i<6&&!made;i++){const room={code:newRoomCode(),...await Local.makeRoom(r,p)};try{await Local.startHost(room,'mj_'+slug(n),n,true);made=room}catch(e){if(e.type!=='unavailable-id')throw e}}
         if(!made)throw new Error('Impossible de réserver un code, réessaie.');Local.addRoom(made);fin({id:'mj_'+slug(n),name:n,gm:true,code:made.code})}catch(e){fail(e)}};
+    const joinMj=()=>{const n=name();if(!n)return;const c=cd2.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(!c){cd2.focus();return}if(!pw2.value){pw2.focus();return}const m=mj2.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(!m){mj2.focus();return}resume({id:'u_'+slug(n)+'_'+Local.device(),name:n,gm:false,code:c,pw:pw2.value,mjc:m})};
     const join=()=>{const n=name();if(!n)return;const c=cd.value.replace(/[^A-Za-z0-9]/g,'').toUpperCase();if(!c){cd.focus();return}if(!pw.value){pw.focus();return}resume({id:'u_'+slug(n)+'_'+Local.device(),name:n,gm:false,code:c,pw:pw.value})};
-    app.replaceChildren(h('h1',{},emblem(46),'Grimoire du MJ'),m0?h('p',{class:'err'},m0):null,!STORAGE_OK?h('p',{class:'err'},'⚠️ Ton navigateur bloque le stockage local (aperçu isolé ou navigation privée) : tes rooms ne seront pas conservées après fermeture. Ouvre le fichier directement dans ton navigateur ou via GitHub Pages.'):null,
-      h('div',{class:'card'},h('label',{class:'mut'},'Ton nom'),nm),
-      h('div',{class:'card'},h('b',{},'👑 Maître du jeu'),h('p',{class:'mut'},'Tes rooms sont stockées sur cet appareil. Garde la page ouverte pendant la partie : les joueurs s’y connectent avec le code et le mot de passe que tu définis.'),
-        rooms.map(r=>h('div',{class:'row'},h('div',{class:'g'},h('b',{},r.name),' ',h('span',{class:'bx'},r.code)),h('button',{class:'sm',onclick:()=>open(r)},'▶ Ouvrir'),h('button',{class:'sm',title:'Supprimer la room et ses données',onclick:()=>{if(confirm('Supprimer la room « '+r.name+' » et toutes ses données ?')){Local.delRoom(r.code);draw()}}},'🗑'))),
-        h('b',{},'➕ Nouvelle room'),rn,eye(rp),h('button',{class:'pri',onclick:create},'👑 Créer la room')),
-      h('div',{class:'card'},h('b',{},'🧙 Joueur'),h('p',{class:'mut'},'Code et mot de passe fournis par ton MJ.'),cd,eye(pw),h('button',{class:'pri',onclick:join},'🧙 Rejoindre la room')),
-      h('div',{class:'card'},h('button',{class:'sm',onclick:()=>{dg.replaceChildren(h('div',{},'Test en cours…'));runDiag(dg)}},'🔍 Diagnostic de connexion'),dg),last&&last.code?h('button',{class:'sm',onclick:()=>resume(last)},'↩ Reprendre : '+(last.gm?'👑 ':'🧙 ')+last.name+' · '+last.code):null)};
+    const back=h('button',{class:'sm backb',onclick:()=>draw('', 'home')},'← Retour');
+    const tl=(ic,t,d,f,cls)=>h('button',{class:'tile '+(cls||''),onclick:f},h('span',{class:'tic'},ic),h('b',{},t),h('small',{},d));
+    const head=[h('h1',{class:'hubtitle'},emblem(46),'Grimoire du MJ'),m0?h('p',{class:'err'},m0):null,!STORAGE_OK?h('p',{class:'err'},'⚠️ Ton navigateur bloque le stockage local (aperçu isolé ou navigation privée) : tes campagnes ne seront pas conservées après fermeture. Ouvre le fichier directement dans ton navigateur ou via GitHub Pages.'):null];
+    const nameCard=h('div',{class:'card'},h('label',{class:'mut'},'Ton nom (celui que verront les autres)'),nm);
+    let body;
+    if(hv==='new')body=[back,h('div',{class:'card'},h('h3',{},'Nouvelle campagne'),h('p',{class:'mut'},'Choisis un nom et un mot de passe : tes joueurs en auront besoin pour te rejoindre. Le code de la campagne est généré pour toi.'),rn,eye(rp),h('button',{class:'pri',onclick:create},'Créer la campagne'))];
+    else if(hv==='join')body=[back,h('div',{class:'card'},h('h3',{},'Rejoindre une campagne'),h('p',{class:'mut'},'Le code et le mot de passe te sont donnés par ton MJ. Tu pourras ensuite créer ton personnage.'),cd,eye(pw),h('button',{class:'pri',onclick:join},'Rejoindre la campagne'))];
+    else if(hv==='mj')body=[back,h('div',{class:'card'},h('h3',{},'Reprendre ma campagne en MJ'),h('p',{class:'mut'},'Tu retrouves ta propre campagne depuis un autre appareil : code de la campagne, mot de passe et ton code MJ (bouton « Code MJ » du menu, sur l’appareil d’origine). Cet appareil doit rester ouvert, ou tu peux ensuite y transférer l’hébergement.'),cd2,eye(pw2),mj2,h('button',{class:'pri',onclick:joinMj},'Reprendre en MJ'))];
+    else if(hv==='imp')body=[back,h('div',{class:'card'},h('h3',{},'Importer une campagne'),h('p',{class:'mut'},'Choisis un fichier de sauvegarde (reçu par e-mail par exemple) : tu retrouves la campagne avec le même code et le même mot de passe.'),impF,h('button',{class:'pri',onclick:()=>impF.click()},'Choisir le fichier'))];
+    else body=[
+      rooms.length?h('div',{class:'sect'},h('div',{class:'hubq'},'Mes campagnes'),h('div',{class:'tiles wide'},rooms.map(r=>h('div',{class:'tile camp',onclick:()=>open(r),role:'button'},h('span',{class:'tic'},'📖'),h('b',{},r.name),h('small',{},'Code '+r.code+' · Ouvrir'),h('button',{class:'sm tdel',title:'Supprimer la campagne et ses données',onclick:ev=>{ev.stopPropagation();if(confirm('Supprimer la campagne « '+r.name+' » et toutes ses données ?')){Local.delRoom(r.code);draw()}}},'🗑'))))):null,
+      h('div',{class:'sect'},h('div',{class:'hubq'},rooms.length?'Ou…':'Que veux-tu faire ?'),h('div',{class:'tiles'},
+        tl('➕','Nouvelle campagne','Je suis MJ et je démarre une aventure',()=>draw('', 'new')),
+        tl('🧙','Rejoindre','J’ai un code de campagne',()=>draw('', 'join')),
+        tl('👑','Reprendre en MJ','Ma campagne, depuis un autre appareil',()=>draw('', 'mj')),
+        tl('📂','Importer','Depuis un fichier de sauvegarde',()=>draw('', 'imp')))),
+      last&&last.code?h('div',{class:'sect'},h('button',{class:'pri',onclick:()=>resume(last)},'↩ Reprendre : '+(last.gm?'👑 ':'🧙 ')+last.name+' · '+last.code)):null,
+      h('div',{class:'sect'},h('button',{class:'sm',onclick:()=>{dg.replaceChildren(h('div',{},'Test en cours…'));runDiag(dg)}},'🔍 Diagnostic de connexion'),dg)];
+    app.replaceChildren(...head,nameCard,...body)};
   const cur=Local.profile();if(cur)resume(cur);else draw()})}
-function toolbar(){const pr=Local.profile()||{name:'?'},row=h('div',{class:'row',style:'gap:6px;margin:6px 0'});
+let menuOpen=false;
+function toolbar(){const pr=Local.profile()||{name:'?'},row=h('div',{class:'row menu',style:'gap:6px;margin:6px 0'});
   const dot=Net.mode==='local'?'⚪':Net.up?'🟢':'🔴';
   row.append(h('button',{class:'sm',onclick:()=>{Net.left=true;Local.clearProfile();location.reload()}},'👤 '+pr.name+' · changer'),
     h('span',{class:'bx'},dot+' '+(Net.room?Net.room.name+' · ':'')+Net.code+(Net.mode==='host'?' · '+[...Net.conns].filter(c=>c.open&&c.authed).length+' joueur(s)':'')));
   if(Net.mode==='host'&&!Net.up&&Net.status)row.append(h('span',{class:'mut'},Net.status));
+  if(!canEd&&Net.mode==='client'&&isAdmin())row.append(h('button',{class:'sm',onclick:async()=>{if(!confirm('Transférer l’hébergement de la campagne sur CET appareil ? L’autre appareil ne sera plus l’hôte (il garde une copie de sauvegarde). Garde cette page ouverte pendant les parties.'))return;
+    try{const m=await new Promise((ok,ko)=>{Net.hand=ok;Net.conn.send({t:'handover'});setTimeout(()=>ko(new Error('L’appareil hôte ne répond pas.')),40000)});const pre='gdb:'+Net.code+':';
+      for(const k in m.data)LS.setItem(pre+k,JSON.stringify(m.data[k]));Local.addRoom(m.room);const code=Net.code,pf=Local.profile()||{};Net.conn.send({t:'handoverDone'});await new Promise(r=>setTimeout(r,800));Net.left=true;
+      Local.setProfile({id:'mj_'+slug(pf.name||'mj'),name:pf.name||'MJ',gm:true,code});location.reload()}catch(e){err=e.message;render()}}},'⇄ Héberger ici'));
   if(canEd&&Net.mode==='host'){const f=h('input',{type:'file',accept:'.json,application/json',style:'display:none'});
-    f.onchange=async()=>{try{if(!f.files[0])return;if(!confirm('Remplacer toutes les données de cette room par cette sauvegarde ?'))return;Local.importAll(await f.files[0].text());location.reload()}catch(e){err=e.message;render()}};
-    row.append(h('button',{class:'sm',onclick:()=>{const u=location.origin+location.pathname+'#room='+Net.code;try{navigator.clipboard.writeText(u);flash='Lien copié (le mot de passe est à donner séparément) : '+u}catch(e){flash='Lien : '+u}render()}},'📋 Copier le lien'),
-      h('button',{class:'sm',onclick:async()=>{const p=prompt('Nouveau mot de passe de la room (4 caractères min.). Les joueurs connectés devront se reconnecter avec ce mot de passe.');if(p===null)return;if(p.length<4){err='Mot de passe : 4 caractères minimum.';render();return}try{await Local.setPassword(p);flash='Mot de passe modifié ✔'}catch(e){err=e.message}render()}},'🔑 Mot de passe'),
-      h('button',{class:'sm',onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([Local.exportAll()],{type:'application/json'})),download:'grimoire-'+Net.code+'-'+new Date().toISOString().slice(0,10)+'.json'});document.body.append(a);a.click();a.remove()}},'💾 Exporter'),h('button',{class:'sm',onclick:()=>f.click()},'📂 Importer'),f)}
-  return row}
-const S={enemies:[],combat:[],hits:[],msgs:[],maps:[],mappieces:[],mapnotes:[],pnotes:[],recipes:[],rolls:[],world:[],items:[],players:[],gifts:[],auction:[],bids:[],chars:[],roles:[],secrets:[],names:{}};
-let db,usr,assets,myId=null,canEd=false,gtab='world',ptab='sheet',preview=false,armed=null,err='',pending=false,flash='',ready=false,seenG=null;
+    f.onchange=async()=>{try{if(!f.files[0])return;if(!confirm('Remplacer toutes les données de cette campagne par cette sauvegarde ?'))return;Local.importAll(await f.files[0].text());location.reload()}catch(e){err=e.message;render()}};
+    row.append(h('button',{class:'sm',onclick:async()=>{try{const c=await Local.mjCode();flash='Ton code MJ (personnel : il sert à reprendre ta campagne depuis un autre appareil, ne le donne à personne) : '+c}catch(e){err=e.message}render()}},'👑 Code MJ'),
+      h('button',{class:'sm',onclick:()=>{const u=location.origin+location.pathname+'#room='+Net.code;try{navigator.clipboard.writeText(u);flash='Lien copié (le mot de passe est à donner séparément) : '+u}catch(e){flash='Lien : '+u}render()}},'📋 Copier le lien'),
+      h('button',{class:'sm',onclick:async()=>{const p=prompt('Nouveau mot de passe de la campagne (4 caractères min.). Les joueurs connectés devront se reconnecter avec ce mot de passe.');if(p===null)return;if(p.length<4){err='Mot de passe : 4 caractères minimum.';render();return}try{await Local.setPassword(p);flash='Mot de passe modifié ✔'}catch(e){err=e.message}render()}},'🔑 Mot de passe'),
+      h('button',{class:'sm',onclick:()=>{const a=h('a',{href:URL.createObjectURL(new Blob([Local.exportAll()],{type:'application/json'})),download:'grimoire-'+Net.code+'-'+new Date().toISOString().slice(0,10)+'.json'});document.body.append(a);a.click();a.remove()}},'💾 Exporter'),
+      h('button',{class:'sm',onclick:async()=>{const name='grimoire-'+Net.code+'-'+new Date().toISOString().slice(0,10)+'.json',txt=Local.exportAll(),file=new File([txt],name,{type:'application/json'});
+        try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Sauvegarde Grimoire du MJ',text:'Sauvegarde de la campagne '+(Net.room?Net.room.name:'')});return}}catch(e){if(e&&e.name==='AbortError')return}
+        const a=h('a',{href:URL.createObjectURL(new Blob([txt],{type:'application/json'})),download:name});document.body.append(a);a.click();a.remove();
+        location.href='mailto:?subject='+encodeURIComponent('Sauvegarde Grimoire du MJ – '+(Net.room?Net.room.name:''))+'&body='+encodeURIComponent('Joins le fichier '+name+' (qui vient d’être téléchargé) à ce message. Sur le nouvel appareil : écran d’accueil → « Importer une campagne ». Ce fichier contient toute la campagne : ne le partage avec personne.');
+        flash='Fichier téléchargé : joins-le à l’e-mail qui vient de s’ouvrir.';render()}},'✉️ Envoyer par e-mail'),h('button',{class:'sm',onclick:()=>f.click()},'📂 Importer'),f)}
+  const dot2=Net.mode==='local'?'⚪':Net.up?'🟢':'🔴';
+  return h('div',{class:'topbar'},h('div',{class:'row',style:'justify-content:space-between;flex-wrap:nowrap'},h('span',{class:'cmp'},dot2+' '+(Net.room?Net.room.name:'Campagne')),h('button',{class:'sm'+(menuOpen?' on':''),onclick:()=>{menuOpen=!menuOpen;render()}},menuOpen?'✕ Fermer':'☰ Menu')),menuOpen?row:null)}
+const S={gmnotes:[],enemies:[],combat:[],hits:[],msgs:[],maps:[],mappieces:[],mapnotes:[],pnotes:[],recipes:[],rolls:[],world:[],items:[],players:[],gifts:[],auction:[],bids:[],chars:[],roles:[],secrets:[],names:{}};
+let db,usr,assets,myId=null,canEd=false,gtab='home',ptab='home',preview=false,armed=null,err='',pending=false,flash='',ready=false,seenG=null;
 const $=s=>document.querySelector(s),F={},uid=()=>Math.random().toString(36).slice(2,10);
 const ls={get(k){try{return LS.getItem(k)}catch(e){return null}},set(k,v){try{LS.setItem(k,v)}catch(e){}}};
 const W=()=>S.world.find(d=>d.id==='main')||{},TH=()=>S.world.find(d=>d.id==='theme')||{};
@@ -745,19 +948,52 @@ function render(){if(rq)return;rq=requestAnimationFrame(()=>{rq=0;doRender()})}
 function doRender(){
   const a=document.activeElement;
   if(dragging||(a&&a.closest('#app')&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))){pending=true;return}
-  pending=false;applyTheme();
+  pending=false;applyTheme();try{aflScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'bx'},'v23')),h('h1',{},emblem(46),W().name||'Grimoire du MJ'),h('div',{class:'orn'},h('span',{},'✦ ⚔ ✦')));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v33')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
   if(flash)app.append(h('p',{class:'card'},flash));
-  app.append(isAdmin()&&!preview?gmView():playerView());
+  app.append(isAdmin()&&!preview?gmView():playerView());app.append(helpBtn(isAdmin()&&!preview?gtab:ptab));
   if(editPid&&isAdmin()){const m=editModal();if(m)app.append(m)}
   if(editIid&&isAdmin()){const m=itemModal();if(m)app.append(m)}
 }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},60));
+const SUBS={};
+const segBar=(items,cur,set)=>h('div',{class:'seg'},items.map(([k,l])=>h('button',{class:cur===k?'on':'',onclick:()=>{set(k);flash='';render()}},l)));
+function splitBox(key,box,a,b,nList,force){const ch=[...box.children],form=ch.slice(a,b),list=ch.slice(b);let m=force||SUBS[key]||(nList?'list':'new');if(force)SUBS[key]=force;
+  const seg=segBar([['list','Liste ('+nList+')'],['new','Créer']],m,k=>SUBS[key]=k);
+  (m==='list'?form:list).forEach(n=>n.style.display='none');box.insertBefore(seg,ch[a]||null);return box}
+/*HUB*//* ===== accueil guidé (tuiles « fiches ») ===== */
+const TONE={world:'#4aa3a0',items:'#9a3a50',players:'#8a5ac0',send:'#d9822b',log:'#7a8a96',dice:'#c0453a',best:'#a8452e',msg:'#4a86c0',maps:'#5a9a5a',recipes:'#b8742e',auc:'#b0603a',notes:'#7a6ac0',look:'#9a6a8a',sheet:'#c0453a',inv:'#9a3a50',craft:'#b8742e',map:'#5a9a5a',equip:'#4a86c0',foe:'#a8452e'};
+const DESC={world:'Le nom et l’ambiance de ton univers',items:'Catalogue d’objets et d’équipements',players:'Personnages et codes des joueurs',send:'Offrir un objet à un joueur',log:'Ce qui s’est passé dans la partie',dice:'Lance les dés avec animation',best:'Ennemis, combats et afflictions',msg:'Écrire aux joueurs',maps:'Cartes et pions',recipes:'Recettes de crafting',auc:'Mettre un objet aux enchères',notes:'Ton déroulé de campagne (privé)',look:'Apparence de ton site',
+  sheet:'Ta fiche de personnage',inv:'Tes objets et consommables',craft:'Fabriquer de nouveaux objets',map:'Les cartes de la campagne',equip:'Ce que tu portes',foe:'Le combat en cours',/*log joueur*/};
+function hubSteps(gm,c){const e=[];
+  if(gm){const nconn=Net.mode==='host'?[...Net.conns].filter(x=>x.open&&x.authed).length:0;
+    e.push({t:'Décris ton univers',d:'Donne un nom et une ambiance à ta campagne.',ok:!!W().name,k:'world',b:'Ouvrir l’univers'});
+    e.push({t:'Crée tes premiers objets',d:'Épées, potions, trésors… ils pourront être offerts ou mis aux enchères.',ok:S.items.length>0,k:'items',b:'Créer un objet'});
+    e.push({t:'Prépare des personnages',d:'Crée-les toi-même ou laisse les joueurs créer les leurs en rejoignant.',ok:S.players.length>0,k:'players',b:'Voir les joueurs'});
+    e.push({t:'Invite tes joueurs',d:'Donne-leur le code et le mot de passe de la campagne.',ok:nconn>0||S.players.length>0&&S.chars.length>0,k:'@invite',b:'Voir le code'});
+  }else{
+    e.push({t:'Complète ta fiche',d:'Classe, caractéristiques et points de vie.',ok:!!(c.cls||Object.keys(c.stats||{}).length),k:'sheet',b:'Ouvrir ma fiche',sub:'fi'});
+    e.push({t:'Ajoute une photo',d:'Elle apparaîtra dans les enchères et le combat.',ok:pho(c),k:'sheet',b:'Ajouter une photo',sub:'ap'});
+    e.push({t:'Découvre ton inventaire',d:'Tout ce que le MJ t’a donné.',ok:ls.get('vis_inv')==='1',k:'inv',b:'Voir mes objets'});}
+  return e}
+function homeHub(tabs,set,gm,c){
+  const go=(k,sub)=>{if(sub)SUBS.sheet=sub;if(k==='inv')ls.set('vis_inv','1');set(k);flash='';animNext=true;render();window.scrollTo(0,0)};
+  const cnt=k=>gm?({items:S.items.length,players:S.players.length,best:S.enemies.length,recipes:S.recipes.length,maps:S.maps.length,notes:S.gmnotes.length}[k]):null;
+  const steps=hubSteps(gm,c),nxt=steps.find(s=>!s.ok),done=steps.filter(s=>s.ok).length;
+  const tile=([k,l])=>{const i=l.indexOf(' '),ic=i>0?l.slice(0,i):l,tx=i>0?l.slice(i+1):l,n=cnt(k);
+    return h('button',{class:'tile',style:'--tc:'+(TONE[k]||'#c0932f'),onclick:()=>go(k)},h('span',{class:'tic'},ic),h('b',{},tx),h('small',{},DESC[k]||(k==='log'&&!gm?'Cadeaux reçus':'')),n!=null?h('i',{class:'tcn'},String(n)):null)};
+  const guide=nxt?h('div',{class:'card guide'},h('div',{class:'gprog'},steps.map(s=>h('i',{class:s.ok?'on':''}))),h('div',{class:'mut'},'Étape '+(steps.indexOf(nxt)+1)+' sur '+steps.length),h('h3',{},nxt.t),h('p',{},nxt.d),
+      nxt.k==='@invite'?h('div',{},h('div',{class:'bx',style:'display:inline-block;margin:6px 0'},'Code : '+Net.code),h('div',{},h('button',{class:'pri',onclick:()=>{const u=location.origin+location.pathname+'#room='+Net.code;try{navigator.clipboard.writeText(u);flash='Lien copié ✔ — donne aussi le mot de passe, séparément.'}catch(e){flash='Lien : '+u}render()}},'Copier le lien d’invitation'))):h('button',{class:'pri',onclick:()=>go(nxt.k,nxt.sub)},nxt.b+' →')):
+    h('div',{class:'card guide ok'},h('h3',{},gm?'Ta campagne est prête':'Tu es prêt à jouer'),h('p',{},gm?'Choisis une page ci-dessous, ou lance un combat, une enchère ou un jet de dés.':'Choisis une page ci-dessous. Le MJ te donnera les instructions.'));
+  return h('div',{class:'hub'},h('div',{class:'hubh'},h('div',{class:'hubt'},'Où aller ?'),h('div',{class:'mut'},gm?(W().name||'Ta campagne'):'Choisis une page')),guide,h('div',{class:'tiles'},tabs.filter(t=>t[0]!=='home').map(tile)))}
+const HELP={home:'Voici toutes les pages disponibles. Suis l’étape proposée en haut pour avancer pas à pas.',world:'Donne un nom et une description à ton univers : tes joueurs les verront.',items:'Crée des objets (onglet « Créer ») puis retrouve-les dans « Liste ». Tu peux les offrir ou les mettre aux enchères.',players:'Ajoute des personnages et donne leur code perso aux joueurs. Les joueurs peuvent aussi créer le leur.',send:'Choisis un objet et un joueur, puis envoie.',best:'Crée des ennemis, lance un combat et applique des afflictions.',notes:'Écris le déroulé de ta campagne : seuls les MJ le voient.',sheet:'Ta fiche est répartie en 4 pages : Aperçu, Fiche, Capacités, Apparence.',inv:'Utilise tes consommables et équipe tes objets depuis ici.',auc:'Les enchères se jouent avec l’or de ta fiche.',look:'Change les couleurs et le fond du site.'};
+let helpOpen=false;
+function helpBtn(cur){return h('div',{},h('button',{class:'helpb',title:'Aide',onclick:()=>{helpOpen=!helpOpen;render()}},helpOpen?'×':'?'),helpOpen?h('div',{class:'helpp'},h('b',{},'Besoin d’aide ?'),h('p',{},HELP[cur]||'Utilise la barre du haut pour changer de page, ou reviens à l’accueil pour voir toutes les pages.'),h('button',{class:'sm',onclick:()=>{helpOpen=false;(isAdmin()&&!preview?gtab='home':ptab='home');render()}},'← Retour à l’accueil')):null)}
 const navBar=(tabs,cur,set)=>h('nav',{class:'nav'},tabs.map(([k,l])=>{const i=l.indexOf(' '),ic=i>0?l.slice(0,i):l,tx=i>0?l.slice(i+1):'';return h('button',{class:cur===k?'on':'',title:tx,onclick:()=>{set(k);flash='';animNext=true;render();window.scrollTo(0,0)}},h('div',{class:'lab'},h('span',{class:'ic'},ic),h('small',{},tx)))}));
 const tabBar=(tabs,cur,set)=>h('div',{class:'tabs'},tabs.map(([k,l])=>h('button',{class:cur===k?'on':'',onclick:()=>{set(k);flash='';animNext=true;render()}},l)));
 function clearAll(key,col,list,after){if(!isAdmin()||!list.length)return null;const k='ca'+key;return h('button',{class:'sm',onclick:()=>{if(armed!==k){armed=k;render();return}armed=null;run(async()=>{for(const x of list.slice())await db.collection(col).doc(x.id).delete();if(after)await after()})}},armed===k?'Confirmer : tout supprimer ('+list.length+') ?':'🗑 Tout supprimer ('+list.length+')')}
@@ -903,9 +1139,9 @@ function recipesTab(){const er=S.recipes.find(x=>x.id===editR);
       let rid=rs.value;
       if(rid==='__new__'){const n=F.rn.value.trim();if(!n)throw new Error('Donne un nom à l’objet fabriqué.');rid=uid();await db.collection('items').doc(rid).set({name:n,emoji:F.re.value.trim()||'🛠️',desc:F.rdsc.value.trim(),rarity:+F.rr.value,img:await upImg('rim')})}
       await db.collection('recipes').doc(editR||uid()).set({rid,rq:Math.max(1,+rq.value||1),kind:ks.value,for:vs.value,ing:l});flash=editR?'Recette modifiée ✔':'Recette ajoutée ✔';editR=null;ingSel=[{iid:'',q:1}];pickSlot=null})},er?'💾 Enregistrer les modifications':'Ajouter la recette'),er?h('button',{onclick:()=>{editR=null;ingSel=[{iid:'',q:1}];render()}},'Annuler la modification'):null,h('h2',{},'Recettes ('+S.recipes.length+')'));
-  box.append(clearAll('rec','recipes',S.recipes));
+  const nR=box.children.length;box.append(clearAll('rec','recipes',S.recipes));
   S.recipes.forEach(r=>box.append(h('div',{class:'card row'},h('div',{class:'g'},h('b',{},iname(r.rid)+' ×'+r.rq),' ',kindTag(r),h('div',{class:'mut'},(r.ing||[]).map(x=>iname(x.iid)+' ×'+x.q).join(' + '))),h('button',{class:'sm',onclick:()=>{editR=r.id;ingSel=(r.ing||[]).map(x=>({...x}));pickSlot=null;render();window.scrollTo(0,0)}},'✏️'),delBtn('recipes',r.id))));
-  return box}
+  return splitBox('rec',box,0,nR,S.recipes.length,er?'new':null)}
 
 let hitSeen=null,tgt=null,atkStyle='coup',selE=[],editR=null,curMap=null,selPiece=null,selNote=null,noteMode=false,notePos=null,noteScope='perso',dragging=false;const MV={x:20,y:20,k:.4};
 function applyView(vp){vp.firstChild.style.transform='translate('+MV.x+'px,'+MV.y+'px) scale('+MV.k+')';vp.querySelectorAll('.pin').forEach(q=>q.style.transform='scale('+1/MV.k+') translate(-50%,-100%)')}
@@ -997,14 +1233,14 @@ function pdfSheet(c,pname){
   const tbl=a=>a.length?h('table',{class:'pt'},...a.map(row)):h('div',{class:'pd'},'—');
   const acts=(c.acts||[]).filter(a=>a&&a.n);
   const el=h('div',{id:'pdfsheet'},h('div',{class:'psheet'},
-    h('div',{class:'phead'},pho(c)?h('img',{src:c.photo,class:'pph'}):h('div',{class:'pph pphe'},svgEl('wizard')),
+    h('div',{class:'phead'},pho(c)?h('img',{src:c.photo,class:'pph'}):h('div',{class:'pph pphe'},svgEl('sword')),
       h('div',{class:'pnm'},h('h1',{},pname),h('div',{class:'pcl'},c.cls||'Aventurier')),
       h('div',{class:'pbrand'},'GRIMOIRE DU MJ',h('small',{},new Date().toLocaleDateString('fr-FR')))),
     h('div',{class:'prow'},box('Classe d’armure',String(def),'pshield'),box('Points de vie',hp+' / '+mx,'php'),box('Or',String(c.gold||0)),box('Dés de vie',(c.hd??0)+' / '+(c.hdmax??0)),box('Épuisement',String(c.exh??0)),box('Emplacements',(c.sl??0)+' / '+(c.slm??0))),
     h('div',{class:'pcols'},
       h('div',{class:'pc1'},sec('Caractéristiques',h('div',{class:'pstats'},...STATS.map(stat))),
         bon.src.length?sec('Bonus actifs',...bon.src.map(x=>h('div',{class:'pd'},x))):null,
-        sec('Capacité passive',h('div',{class:'pd'},c.capP||'—')),
+        sec('Capacité passive',h('div',{class:'pd'},c.capP||'—')),((c.afl||[]).length||itemAfl(c,mine).length)?sec('Afflictions',...[...(c.afl||[]),...itemAfl(c,mine)].map(a=>h('div',{class:'pd'},a.ic+' '+a.n+(a.dmg?' −'+a.dmg+'/tour':'')+(a.r?' · '+a.r+' tours':'')+(a.src?' ('+a.src+')':'')))):null,
         acts.length?sec('Actions',...acts.map(a=>h('div',{class:'pd'},h('b',{},a.n),a.d?' — '+a.d:''))):null),
       h('div',{class:'pc2'},sec('Équipement porté',tbl(equipped)),sec('Inventaire',tbl(pack)),
         sec('Histoire',h('div',{class:'pd pw'},c.story||'—')),sec('Notes',h('div',{class:'pd pw'},c.notes||'—')))),
@@ -1071,6 +1307,59 @@ function foeWheel(cb){
   const go=d=>{wheelA=lim(-(Math.round(-wheelA/step)+d)*step);apply(true)};
   wheelA=lim(wheelA);apply(false);
   return h('div',{},stage,label,n>1?h('div',{class:'row',style:'justify-content:center;gap:16px'},h('button',{onclick:()=>go(-1)},'◀'),h('button',{onclick:()=>go(1)},'▶')):null)}
+/* ===== afflictions (joueur / ennemi / objet) ===== */
+/*AFX*//* ===== animations d'afflictions (canvas 3D : poison, saignement, gel, brûlure, peur) ===== */
+const AFX={poison:1,saignement:1,gel:1,brulure:1,peur:1};
+function aflFx(k){if(!AFX[k]||(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches))return;
+  const W=innerWidth,H=innerHeight,D=Math.min(2,devicePixelRatio||1),cv=document.createElement('canvas');cv.className='afc';cv.width=W;cv.height=H;
+  const vg=document.createElement('div');vg.className='afv afv-'+k;document.body.append(vg,cv);const x=cv.getContext('2d'),R=(a,b)=>a+Math.random()*(b-a),T=k==='peur'?3200:2800,t0=performance.now();
+  const spr=(c,r)=>{const g=x.createRadialGradient(0,0,0,0,0,r);g.addColorStop(0,'rgba('+c+',1)');g.addColorStop(.4,'rgba('+c+',.55)');g.addColorStop(1,'rgba('+c+',0)');return g};
+  let P=[],spawn=null,draw;
+  if(k==='poison'){P=Array.from({length:70},()=>({x:R(0,W),y:R(H*.3,H+80),vy:R(1.2,3.6),r:R(5,22),ph:R(0,7),z:R(.4,1)}));
+    draw=(t,a)=>{x.globalCompositeOperation='lighter';for(let i=0;i<5;i++){x.save();x.translate(W*(.1+i*.2)+Math.sin(t/900+i)*40,H*(.82-.05*i));x.fillStyle=spr('70,190,40',W*.35);x.globalAlpha=a*.35;x.fillRect(-W,-H,W*2,H*2);x.restore()}
+      x.globalCompositeOperation='source-over';for(const p of P){p.y-=p.vy*p.z;p.ph+=.06;const px=p.x+Math.sin(p.ph)*14,r=p.r*p.z;x.globalAlpha=a*.85;x.fillStyle='rgba(110,230,70,.22)';x.strokeStyle='rgba(180,255,120,.9)';x.lineWidth=2;x.beginPath();x.arc(px,p.y,r,0,7);x.fill();x.stroke();x.fillStyle='rgba(255,255,255,.7)';x.beginPath();x.arc(px-r*.35,p.y-r*.35,r*.2,0,7);x.fill()}}}
+  else if(k==='saignement'){const claws=[[.2,.1,.5,.9],[.38,.05,.68,.85],[.56,.12,.86,.92]];P=Array.from({length:40},()=>({x:R(0,W),y:R(-H*.6,0),v:R(2,6),l:R(30,120),w:R(3,8),d:R(300,1200)}));
+    draw=(t,a)=>{const e=Math.min(1,(t)/420);x.lineCap='round';claws.forEach((c,i)=>{const q=Math.min(1,Math.max(0,(t-i*90)/300));if(q<=0)return;const ax=c[0]*W,ay=c[1]*H,bx=ax+(c[2]*W-ax)*q,by=ay+(c[3]*H-ay)*q;x.globalAlpha=a;const g=x.createLinearGradient(ax,ay,bx,by);g.addColorStop(0,'rgba(120,0,0,0)');g.addColorStop(.3,'#b30d0d');g.addColorStop(1,'#ff3b30');x.strokeStyle=g;x.lineWidth=W*.022*(1-.3*i/3);x.beginPath();x.moveTo(ax,ay);x.lineTo(bx,by);x.stroke()});
+      x.globalAlpha=a;for(const p of P){if(t<p.d*.5)continue;p.v+=.12;p.y+=p.v;const g=x.createLinearGradient(p.x,p.y-p.l,p.x,p.y);g.addColorStop(0,'rgba(150,10,10,0)');g.addColorStop(1,'#d01818');x.strokeStyle=g;x.lineWidth=p.w;x.beginPath();x.moveTo(p.x,p.y-p.l);x.lineTo(p.x,p.y);x.stroke();x.fillStyle='#e02020';x.beginPath();x.arc(p.x,p.y,p.w*.8,0,7);x.fill()}}}
+  else if(k==='gel'){P=Array.from({length:16},(_,i)=>{const side=i%4,u=R(.05,.95);return{x:side===0?R(0,.12)*W:side===1?R(.88,1)*W:u*W,y:side===2?R(0,.1)*H:side===3?R(.9,1)*H:u*H,r:R(.05,.14)*Math.min(W,H),a:[R(0,6),R(0,6),R(0,6)],v:[R(-.02,.02),R(-.03,.03),R(-.02,.02)],d:R(0,700)}});
+    const SN=Array.from({length:60},()=>({x:R(0,W),y:R(-H,0),v:R(1,3),s:R(1.5,4),ph:R(0,7)}));
+    draw=(t,a)=>{for(const p of P){const q=Math.min(1,Math.max(0,(t-p.d)/500)),e=1-Math.pow(1-q,3);for(let i=0;i<3;i++)p.a[i]+=p.v[i];if(e>0)drawGem(x,GEOM.oct,p.x,p.y,p.r*e,p.a[0],p.a[1],p.a[2],[150,215,255],a*Math.min(1,e*1.4),false)}
+      x.globalAlpha=a;x.fillStyle='#e8f6ff';for(const s of SN){s.y+=s.v;s.ph+=.05;x.beginPath();x.arc(s.x+Math.sin(s.ph)*10,s.y,s.s,0,7);x.fill()}}}
+  else if(k==='brulure'){spawn=()=>{for(let i=0;i<6;i++)P.push({x:R(-.05,1.05)*W,y:H+10,vx:R(-.8,.8),vy:R(-9,-3.5),r:R(30,90),l:R(900,1700),b:performance.now(),c:Math.random()<.5?'255,120,30':Math.random()<.5?'255,70,20':'255,200,70'})};
+    draw=(t,a)=>{if(t<1700)spawn();x.globalCompositeOperation='lighter';for(const p of P){const age=performance.now()-p.b,q=age/p.l;if(q>1)continue;p.x+=p.vx+Math.sin(age/160+p.r)*.8;p.y+=p.vy*(1-q*.6);const r=p.r*(1-q*.7);x.save();x.translate(p.x,p.y);x.globalAlpha=a*(1-q)*.5;x.fillStyle=spr(p.c,r);x.fillRect(-r,-r,r*2,r*2);x.restore()}x.globalCompositeOperation='source-over'}}
+  else{const E=Array.from({length:7},()=>({x:R(.1,.9)*W,y:R(.15,.85)*H,s:R(14,36),d:R(200,1500),l:R(900,1500)}));const TD=Array.from({length:8},(_,i)=>({a:i/8*6.283,ph:R(0,7)}));
+    document.body.classList.add('afshake');setTimeout(()=>document.body.classList.remove('afshake'),600);
+    draw=(t,a)=>{x.strokeStyle='rgba(30,0,40,.85)';x.lineWidth=18;x.lineCap='round';const g=Math.min(1,t/900);for(const d of TD){x.globalAlpha=a*.8;x.beginPath();const sx=W/2+Math.cos(d.a)*W,sy=H/2+Math.sin(d.a)*H;x.moveTo(sx,sy);for(let s=1;s<=14;s++){const u=s/14,px=sx+(W/2-sx)*u*.62*g+Math.sin(u*9+d.ph+t/300)*20,py=sy+(H/2-sy)*u*.62*g+Math.cos(u*8+d.ph+t/300)*20;x.lineTo(px,py)}x.stroke()}
+      for(const e of E){const q=(t-e.d)/e.l;if(q<0||q>1)continue;const o=Math.sin(q*Math.PI),blink=q>.45&&q<.52?.1:1;x.globalAlpha=a*o;for(const sx of[-1,1]){const ex=e.x+sx*e.s*.9;x.save();x.translate(ex,e.y);x.fillStyle=spr('255,40,40',e.s*1.6);x.globalCompositeOperation='lighter';x.fillRect(-e.s*2,-e.s*2,e.s*4,e.s*4);x.globalCompositeOperation='source-over';x.fillStyle='#ffe9d0';x.beginPath();x.ellipse(0,0,e.s*.55,e.s*.3*blink,sx*.25,0,7);x.fill();x.fillStyle='#000';x.fillRect(-e.s*.06,-e.s*.3*blink,e.s*.12,e.s*.6*blink);x.restore()}}}}
+  (function f(now){const t=now-t0,a=Math.max(0,Math.min(1,t<250?t/250:t>T-700?(T-t)/700:1));x.clearRect(0,0,W,H);x.globalAlpha=1;draw(t,a);if(t<T)requestAnimationFrame(f);else{cv.remove();vg.remove()}})(t0)}
+let aflPrev=null,aflT0=0;
+function aflScan(){const now=performance.now();if(!aflT0)aflT0=now;const cur={};S.chars.forEach(c=>{if(isAdmin()||c.id===myId)cur['c'+c.id]=(c.afl||[]).map(a=>a.k)});const cb=CB();
+  if(cb&&cb.active&&cb.enemies)cb.enemies.forEach((e,i)=>{cur['e'+cb.cid+'_'+i]=(e.afl||[]).map(a=>a.k)});
+  if(aflPrev&&now-aflT0>2500){const add=new Set();for(const id in cur){const cnt={};(aflPrev[id]||[]).forEach(k=>cnt[k]=(cnt[k]||0)+1);cur[id].forEach(k=>{if(cnt[k]>0)cnt[k]--;else add.add(k)})}
+    [...add].filter(k=>AFX[k]).slice(0,2).forEach((k,i)=>setTimeout(()=>aflFx(k),i*1100))}
+  aflPrev=cur}
+const AFL=[['poison','Poison','🧪'],['brulure','Brûlure','🔥'],['saignement','Saignement','🩸'],['gel','Gel','❄️'],['paralysie','Paralysie','⚡'],['peur','Peur','😱'],['etourdi','Étourdissement','💫'],['malediction','Malédiction','💀'],['sommeil','Sommeil','💤'],['cecite','Cécité','🙈'],['faiblesse','Faiblesse','🥀'],['custom','Autre…','☠️']];
+const aflDef=k=>AFL.find(a=>a[0]===k)||AFL[0];
+const aflTag=(a,rm)=>h('span',{class:'tag afl afl-'+(a.k||''),style:AFX[a.k]?'':'background:#5a1a3a;color:#ffe6f4;border-color:#c0508a'},a.ic+' '+a.n+(a.dmg?' −'+a.dmg+'/tour':'')+(a.r?' · '+a.r+' tour'+(a.r>1?'s':''):''),a.src?h('i',{style:'opacity:.7'},' ('+a.src+')'):null,rm?h('button',{class:'sm',style:'padding:0 6px;margin-left:4px',onclick:rm,title:'Retirer'},'✕'):null);
+function aflPicker(uid,onAdd){
+  const sel=h('select',{},AFL.map(a=>h('option',{value:a[0]},a[2]+' '+a[1]))),nm=h('input',{type:'text',placeholder:'Nom de l’affliction',style:'display:none'}),
+    dm=h('input',{type:'number',min:0,placeholder:'Dégâts / tour',style:'width:110px'}),rd=h('input',{type:'number',min:0,placeholder:'Tours (0 = ∞)',style:'width:110px'});
+  sel.onchange=()=>nm.style.display=sel.value==='custom'?'':'none';
+  return h('div',{class:'row',style:'gap:6px;margin-top:6px;flex-wrap:wrap'},sel,nm,dm,rd,h('button',{class:'sm',onclick:()=>{const d=aflDef(sel.value),n=sel.value==='custom'?(nm.value.trim()||'Affliction'):d[1];onAdd({k:sel.value,n,ic:d[2],dmg:Math.max(0,Math.round(+dm.value||0)),r:Math.max(0,Math.round(+rd.value||0))});nm.value=dm.value=rd.value=''}},'➕ Infliger'))}
+const itemAfl=(c,mine)=>{const eq=c.equipped||{},o=[];invOf(c,mine).filter(i=>i.kind==='equip'&&eq[i.k]).forEach(i=>(i.fx||[]).filter(e=>e.t==='afl').forEach(e=>{const d=aflDef(e.k);o.push({n:e.n||d[1],ic:d[2],dmg:e.v||0,r:0,src:i.name})}));return o};
+function aflCard(c,mine,edit){const l=(c.afl||[]),it=itemAfl(c,mine);
+  if(!edit&&!l.length&&!it.length)return null;
+  const up=nl=>run(()=>db.collection('chars').doc(c.id).update({afl:nl}));
+  return h('div',{class:'card'},h('b',{},'☠️ Afflictions'),h('div',{},l.length||it.length?[...l.map((a,i)=>aflTag(a,edit?()=>up(l.filter((_,j)=>j!==i)):null)),...it.map(a=>aflTag(a))]:h('span',{class:'mut'},'Aucune.')),edit?aflPicker(c.id,a=>up([...l,a])):null)}
+function aflTurn(){return run(async()=>{
+  for(const c of S.chars){const l=c.afl||[];if(!l.length)continue;const d=l.reduce((s,a)=>s+(a.dmg||0),0);const nl2=l.map(a=>a.r>1?{...a,r:a.r-1}:a.r===1?null:a).filter(Boolean);await db.collection('chars').doc(c.id).update({afl:nl2,hp:Math.max(0,(c.hp??0)-d)})}
+  const cb=CB();if(cb.active){const es=cb.enemies.map(e=>({...e}));let ch=false;
+    for(let i=0;i<es.length;i++){const l=es[i].afl||[];if(!l.length)continue;const d=l.reduce((s,a)=>s+(a.dmg||0),0);if(d>0&&hpOf(cb,i)>0)await db.collection('hits').doc(uid()).set({cid:cb.cid,ei:i,dmg:d,by:'Affliction',k:'affl',ts:Date.now()});es[i].afl=l.map(a=>a.r>1?{...a,r:a.r-1}:a.r===1?null:a).filter(Boolean);ch=true}
+    if(ch)await db.collection('combat').doc('state').update({enemies:es})}
+  flash='Tour suivant : afflictions appliquées ✔'})}
+function aflEnemy(cb,i){const e=cb.enemies[i],l=e.afl||[];
+  const up=nl=>run(()=>db.collection('combat').doc('state').update({enemies:cb.enemies.map((x,j)=>j===i?{...x,afl:nl}:x)}));
+  return h('div',{style:'margin-top:8px'},h('div',{},l.map((a,k)=>aflTag(a,()=>up(l.filter((_,j)=>j!==k))))),aflPicker('e'+i,a=>up([...l,a])))}
 function dmgRow(cb,i){
   const di=inp('dmg'+i,'Dégâts',(F['dmg'+i]&&F['dmg'+i].value)||'5','input','number');di.min=1;
   const hit=(k,sg)=>run(async()=>{const v=Math.max(1,Math.round(+di.value||0));await db.collection('hits').doc(uid()).set({cid:cb.cid,ei:i,dmg:sg*v,by:'MJ',k,ts:Date.now()})});
@@ -1126,18 +1415,18 @@ function bestTab(){
   if(cb.active){box.append(h('h2',{},'⚔️ Combat en cours'));
     cb.enemies.forEach((e,i)=>{const hp=hpOf(cb,i),pc=Math.max(0,Math.min(100,hp/e.hpmax*100));
       box.append(h('div',{class:'card'},h('div',{class:'row'},ico(e),h('div',{class:'g'},h('b',{},e.name+(hp<=0?' 💀':'')),h('div',{class:'mut'},'PV '+Math.max(0,hp)+' / '+e.hpmax))),h('div',{class:'bar'},h('i',{style:'width:'+pc+'%'})),
-        dmgRow(cb,i)))});
-    box.append(h('button',{class:'pri',onclick:()=>run(()=>db.collection('combat').doc('state').update({active:false}))},'⏹ Arrêter le combat'))}
+        dmgRow(cb,i),aflEnemy(cb,i)))});
+    box.append(h('button',{class:'pri',onclick:aflTurn},'⏳ Tour suivant (afflictions)'),h('button',{class:'pri',onclick:()=>run(()=>db.collection('combat').doc('state').update({active:false}))},'⏹ Arrêter le combat'))}
   else box.append(h('button',{class:'pri',onclick:()=>run(async()=>{const es=selE.map(id=>S.enemies.find(e=>e.id===id)).filter(Boolean);if(!es.length)throw new Error('Sélectionne 1 à 4 ennemis ci-dessous.');
     await db.collection('combat').doc('state').set({active:true,cid:uid(),enemies:es.map(e=>({eid:e.id,name:e.name,emoji:e.emoji||'👹',img:e.img||'',hpmax:+e.hp||1}))});
     for(const e of es)await db.collection('enemies').doc(e.id).update({seen:true});selE=[]})},'⚔️ Lancer le combat ('+selE.length+'/4)'));
-  box.append(h('h2',{},'Créer un ennemi'),h('div',{class:'ipcol'},inp('ee','👹','👹'),inp('en','Nom (ex : Gobelin)')),inp('eh','Points de vie','10','input','number'),inp('ed','Description (visible des joueurs après rencontre)',null,'textarea'),imgField('eim'),
+  const nB0=box.children.length;box.append(h('h2',{},'Créer un ennemi'),h('div',{class:'ipcol'},inp('ee','👹','👹'),inp('en','Nom (ex : Gobelin)')),inp('eh','Points de vie','10','input','number'),inp('ed','Description (visible des joueurs après rencontre)',null,'textarea'),imgField('eim'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.en.value.trim();if(!n)throw new Error('Donne un nom à l’ennemi.');await db.collection('enemies').doc(uid()).set({name:n,emoji:F.ee.value.trim()||'👹',hp:Math.max(1,+F.eh.value||1),desc:F.ed.value.trim(),img:await upImg('eim'),seen:false});flash='Ennemi ajouté ✔'})},'Ajouter au bestiaire'),h('h2',{},'Bestiaire ('+S.enemies.length+')'));
-  box.append(clearAll('foe','enemies',S.enemies));
+  const nB1=box.children.length;box.append(clearAll('foe','enemies',S.enemies));
   S.enemies.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(e=>{const on=selE.includes(e.id);
     box.append(h('div',{class:'card row'},ico(e),h('div',{class:'g'},h('b',{},e.name),' ',e.seen?h('span',{class:'tag'},'rencontré'):null,h('div',{class:'mut'},'PV '+e.hp+(e.desc?' · '+e.desc:''))),
       h('button',{class:'sm'+(on?' on':''),onclick:()=>{if(on)selE=selE.filter(z=>z!==e.id);else if(selE.length<4)selE.push(e.id);else{err='Maximum 4 ennemis en même temps.'}render()}},on?'☑ Choisi':'☐ Choisir'),delBtn('enemies',e.id)))});
-  return box}
+  return splitBox('foe',box,nB0,nB1,S.enemies.length)}
 function actsEditor(c){
   const base=c.acts||(c.capA?[{n:c.capA,max:1,left:1}]:[]),list=[],box=h('div');
   const addRow=a=>{const n=h('input',{placeholder:'Nom de la capacité active'}),m=h('input',{type:'number',min:0,placeholder:'Max'});n.value=a.n||'';m.value=a.max??1;
@@ -1232,25 +1521,35 @@ function aucTab(gm,c){
       await db.collection('bids').doc(a.aid+'_'+myId).set({aid:a.aid,pid:c.pid,uid:myId,name:(S.players.find(p=>p.id===c.pid)||{}).name||'?',amt:v,ts:Date.now()})})},'🙋 Miser')));
   return box}
 function gmView(){
-  const T=[['world','🌍 Univers'],['items','🎒 Objets'],['players','🧙 Joueurs'],['send','📨 Envoyer'],['log','📜 Journal'],['dice','🎲 Dés'],['best','👹 Bestiaire'],['msg','✉️ Messages'],['maps','🗺️ Cartes'],['recipes','🔨 Recettes'],['auc','💰 Enchères'+(AU().active?' 🔴':'')],['look','🎨 Modifier']];
-  return h('div',{class:'layout'},navBar(T,gtab,k=>gtab=k),h('div',{class:'main'},{world:worldTab,items:itemsTab,players:playersTab,send:sendTab,log:logTab,look:lookTab,best:bestTab,msg:()=>msgTab(null),maps:()=>mapTab(true),recipes:recipesTab,auc:()=>aucTab(true),dice:()=>diceTab('MJ')}[gtab]()));
+  const T=[['home','🏠 Accueil'],['world','🌍 Univers'],['items','🎒 Objets'],['players','🧙 Joueurs'],['send','📨 Envoyer'],['log','📜 Journal'],['dice','🎲 Dés'],['best','👹 Bestiaire'],['msg','✉️ Messages'],['maps','🗺️ Cartes'],['recipes','🔨 Recettes'],['auc','💰 Enchères'+(AU().active?' 🔴':'')],['notes','📝 Notes'],['look','🎨 Modifier']];
+  return h('div',{class:'layout'},navBar(T,gtab,k=>gtab=k),h('div',{class:'main'},{home:()=>homeHub(T,k=>gtab=k,true),world:worldTab,notes:notesTab,items:itemsTab,players:playersTab,send:sendTab,log:logTab,look:lookTab,best:bestTab,msg:()=>msgTab(null),maps:()=>mapTab(true),recipes:recipesTab,auc:()=>aucTab(true),dice:()=>diceTab('MJ')}[gtab]()));
 }
+function notesTab(){
+  const l=S.gmnotes.slice().sort((a,b)=>(a.ord??a.ts??0)-(b.ord??b.ts??0));
+  const add=()=>run(async()=>{const id=uid();await db.collection('gmnotes').doc(id).set({title:'Chapitre '+(l.length+1),text:'',ts:Date.now(),ord:Date.now()});flash=''});
+  const box=h('div',{},h('p',{class:'mut'},'Journal de campagne réservé au MJ : le déroulé, les intrigues, les PNJ… Les joueurs ne voient jamais ces notes.'),h('button',{class:'pri',onclick:add},'+ Nouveau chapitre'));
+  if(!l.length)box.append(h('p',{class:'mut',style:'margin-top:14px'},'Aucune note pour le moment.'));
+  l.forEach(n=>{const t=inp('gt_'+n.id,'Titre',n.title||''),x=inp('gx_'+n.id,'Écris le déroulé, les événements, les secrets…',n.text||'','textarea');x.style.minHeight='180px';x.style.lineHeight='1.5';
+    const save=()=>run(async()=>{await db.collection('gmnotes').doc(n.id).update({title:F['gt_'+n.id].value.trim()||'Sans titre',text:F['gx_'+n.id].value,ts:Date.now()});flash='Note enregistrée ✔'});
+    t.onchange=x.onchange=()=>{db.collection('gmnotes').doc(n.id).update({title:t.value.trim()||'Sans titre',text:x.value,ts:Date.now()}).catch(e=>{err=e.message;render()})};
+    box.append(h('div',{class:'card'},t,x,h('div',{class:'row',style:'margin-top:8px'},h('span',{class:'mut g'},n.ts?'Modifié le '+new Date(n.ts).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''),h('button',{class:'sm',onclick:save},'Enregistrer'),delBtn('gmnotes',n.id))))});
+  return box}
 function worldTab(){
   return h('div',{},h('p',{class:'mut'},'Nom et description visibles par tous les joueurs.'),inp('wn','Nom de l’univers',W().name),inp('wd','Description, ambiance, lore…',W().desc,'textarea'),
     h('button',{class:'pri',onclick:()=>run(async()=>{await db.collection('world').doc('main').set({name:F.wn.value.trim(),desc:F.wd.value.trim()});flash='Univers enregistré ✔'})},'Enregistrer'));
 }
-const FXT={heal:'❤️ Soin (+PV)',dmg:'☠️ Dégâts (−PV)',def:'🛡️ DEF (bonus ou malus)',stat:'📈 Stat (bonus ou malus)',charge:'⚡ Recharge des capacités actives',hd:'🎲 Dés de vie (+DV)'};
-const fxText=fx=>(fx||[]).map(e=>e.t==='heal'?'❤️ +'+e.v+' PV':e.t==='dmg'?'☠️ −'+e.v+' PV':e.t==='def'?'🛡️ '+(e.v>0?'+':'')+e.v+' DEF':e.t==='stat'?'📈 '+(e.v>0?'+':'')+e.v+' '+e.s:e.t==='charge'?'⚡ +'+e.v+' utilisation(s)':e.t==='hd'?'🎲 +'+e.v+' DV':'').filter(Boolean).join(' · ');
+const FXT={heal:'❤️ Soin (+PV)',dmg:'☠️ Dégâts (−PV)',def:'🛡️ DEF (bonus ou malus)',stat:'📈 Stat (bonus ou malus)',charge:'⚡ Recharge des capacités actives',hd:'🎲 Dés de vie (+DV)',afl:'☠️ Affliction'};
+const fxText=fx=>(fx||[]).map(e=>e.t==='heal'?'❤️ +'+e.v+' PV':e.t==='dmg'?'☠️ −'+e.v+' PV':e.t==='def'?'🛡️ '+(e.v>0?'+':'')+e.v+' DEF':e.t==='stat'?'📈 '+(e.v>0?'+':'')+e.v+' '+e.s:e.t==='charge'?'⚡ +'+e.v+' utilisation(s)':e.t==='hd'?'🎲 +'+e.v+' DV':e.t==='afl'?'☠️ '+(e.n||aflDef(e.k)[1])+(e.v?' −'+e.v+'/tour':''):'').filter(Boolean).join(' · ');
 const modText=m=>Object.keys(m||{}).map(k=>(k==='def'?'DEF':k)+' '+(m[k]>0?'+':'')+m[k]).join(', ');
 function fxEditor(fx0){
   const list=[],box=h('div');
-  const addRow=e=>{const t=h('select',{},Object.keys(FXT).map(k=>h('option',{value:k},FXT[k]))),st=h('select',{},STATS.map(k=>h('option',{value:k},k))),v=h('input',{type:'number',placeholder:'Valeur'});
-    t.value=e.t||'heal';st.value=e.s||'FOR';v.value=e.v??'';const sync=()=>{st.style.display=t.value==='stat'?'':'none'};t.onchange=sync;sync();
-    const row={t,st,v},el=h('div',{class:'card',style:'margin:6px 0;padding:10px'},t,st,h('div',{class:'row'},h('div',{style:'flex:1;min-width:100px'},v),h('button',{class:'sm',onclick:()=>{list.splice(list.indexOf(row),1);el.remove()}},'🗑')));
+  const addRow=e=>{const t=h('select',{},Object.keys(FXT).map(k=>h('option',{value:k},FXT[k]))),st=h('select',{},STATS.map(k=>h('option',{value:k},k))),v=h('input',{type:'number',placeholder:'Valeur'}),ak=h('select',{},AFL.filter(a=>a[0]!=='custom').map(a=>h('option',{value:a[0]},a[2]+' '+a[1])));
+    t.value=e.t||'heal';st.value=e.s||'FOR';v.value=e.v??'';ak.value=e.k||'poison';const sync=()=>{st.style.display=t.value==='stat'?'':'none';ak.style.display=t.value==='afl'?'':'none';v.placeholder=t.value==='afl'?'Dégâts par tour (0 = aucun)':'Valeur'};t.onchange=sync;sync();
+    const row={t,st,v,ak},el=h('div',{class:'card',style:'margin:6px 0;padding:10px'},t,st,ak,h('div',{class:'row'},h('div',{style:'flex:1;min-width:100px'},v),h('button',{class:'sm',onclick:()=>{list.splice(list.indexOf(row),1);el.remove()}},'🗑')));
     list.push(row);box.append(el)};
   (fx0||[]).forEach(addRow);
-  return{el:h('div',{},h('b',{},'✨ Effets automatiques'),h('div',{class:'mut'},'Consommable : appliqué à l’utilisation (DEF et stats jusqu’au repos long). Équipement : DEF et stats actifs tant qu’il est équipé.'),box,h('button',{class:'sm',onclick:()=>addRow({t:'heal',v:5})},'➕ Ajouter un effet')),
-    get:()=>list.map(r=>{const e={t:r.t.value,v:Math.round(+r.v.value||0)};if(e.t==='stat')e.s=r.st.value;if(['heal','dmg','charge','hd'].includes(e.t))e.v=Math.abs(e.v);return e}).filter(e=>e.v!==0)}}
+  return{el:h('div',{},h('b',{},'✨ Effets automatiques'),h('div',{class:'mut'},'Consommable : appliqué à l’utilisation (DEF et stats jusqu’au repos long). Équipement : DEF et stats actifs tant qu’il est équipé. Affliction : infligée à l’utilisation, ou active tant que l’objet est équipé.'),box,h('button',{class:'sm',onclick:()=>addRow({t:'heal',v:5})},'➕ Ajouter un effet')),
+    get:()=>list.map(r=>{const e={t:r.t.value,v:Math.round(+r.v.value||0)};if(e.t==='stat')e.s=r.st.value;if(e.t==='afl'){e.k=r.ak.value;e.v=Math.abs(e.v);e.n=aflDef(e.k)[1]}if(['heal','dmg','charge','hd'].includes(e.t))e.v=Math.abs(e.v);return e}).filter(e=>e.t==='afl'||e.v!==0)}}
 function bonuses(c,mine){const b={def:0,stats:{},src:[]};const add=(m,n)=>{for(const k in m){if(k==='def')b.def+=m[k];else b.stats[k]=(b.stats[k]||0)+m[k]}b.src.push(n+' : '+modText(m))};
   const eq=c.equipped||{};
   invOf(c,mine).filter(i=>i.kind==='equip'&&eq[i.k]).forEach(i=>{const m={};(i.fx||[]).forEach(e=>{if(e.t==='def')m.def=(m.def||0)+e.v;else if(e.t==='stat')m[e.s]=(m[e.s]||0)+e.v});if(Object.keys(m).length)add(m,i.name)});
@@ -1262,6 +1561,7 @@ function useItem(c,i,up){
     else if(e.t==='dmg'){hp=Math.max(0,hp-e.v);msg.push('−'+e.v+' PV')}
     else if(e.t==='hd'){const cur=upd.hd??(c.hd||0);upd.hd=c.hdmax>0?Math.min(c.hdmax,cur+e.v):cur+e.v;msg.push('+'+e.v+' DV')}
     else if(e.t==='charge'&&(upd.acts||c.acts)){upd.acts=(upd.acts||c.acts).map(a=>a.max>0?{...a,left:Math.min(a.max,(a.left??a.max)+e.v)}:a);msg.push('capacités rechargées')}
+    else if(e.t==='afl'){const d=aflDef(e.k);upd.afl=[...(upd.afl||c.afl||[]),{k:e.k,n:e.n||d[1],ic:d[2],dmg:e.v||0,r:0}];msg.push(d[2]+' '+(e.n||d[1]))}
     else if(e.t==='def'){mod.def=(mod.def||0)+e.v;msg.push((e.v>0?'+':'')+e.v+' DEF')}
     else if(e.t==='stat'){mod[e.s]=(mod[e.s]||0)+e.v;msg.push((e.v>0?'+':'')+e.v+' '+e.s)}});
   if(hp!==(c.hp??0))upd.hp=hp;
@@ -1282,20 +1582,20 @@ function itemsTab(){
   const sel=h('select',{},R.map((r,i)=>h('option',{value:i},r)));F.ir=sel;const fxe=fxEditor([]);const kindSel=h('select',{},h('option',{value:'conso'},'🧪 Consommable (capacité courte durée)'),h('option',{value:'equip'},'🛡️ Équipement (capacité longue durée)'));F.ik=kindSel;
   const box=h('div',{},h('h2',{},'Créer un objet'),h('div',{class:'ipcol'},inp('ie','🎁','🎁'),inp('in','Nom (ex : Épée runique)')),inp('id','Description / effets',null,'textarea'),sel,kindSel,inp('iab','Capacité (ex : +2 Force, vision nocturne)'),inp('idu','Durée de l’effet (texte) : ex 1 heure'),fxe.el,imgField('iim'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.in.value.trim();if(!n)throw new Error('Donne un nom à l’objet.');await db.collection('items').doc(uid()).set({name:n,emoji:F.ie.value.trim()||'🎁',desc:F.id.value.trim(),rarity:+F.ir.value,kind:F.ik.value,abil:F.iab.value.trim(),dur:F.idu.value.trim(),fx:fxe.get(),img:await upImg('iim')});flash='Objet créé ✔'})},'Ajouter au catalogue'),h('h2',{},'Catalogue ('+S.items.length+')'));
-  box.append(clearAll('itm','items',S.items));
+  const nF=box.children.length;box.append(clearAll('itm','items',S.items));
   S.items.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(i=>box.append(h('div',{class:'card row'},ico(i),h('div',{class:'g'},h('b',{},i.name),' ',h('span',{class:'tag r'+i.rarity},R[i.rarity]),' ',h('span',{class:'tag'},i.kind==='equip'?'🛡️ Équipement':'🧪 Consommable'),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',title:'Mettre aux enchères',onclick:()=>{aucPick=i.id;gtab='auc';animNext=true;render()}},'💰'),h('button',{class:'sm',title:'Modifier',onclick:()=>{editIid=i.id;render()}},'✏️'),h('button',{class:'sm',onclick:()=>{gtab='send';F._item=i.id;render()}},'Envoyer'),delBtn('items',i.id))));
-  return box;
+  return splitBox('itm',box,0,nF,S.items.length);
 }
 function playersTab(){
   const box=h('div',{},restBtn(),h('h2',{},'Ajouter un personnage'),inp('pn','Nom du personnage'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.pn.value.trim();if(!n)throw new Error('Donne un nom.');const pid=uid();await db.collection('players').doc(pid).set({name:n});await db.collection('secrets').doc(pid).set({code:newCode()})})},'Ajouter'),
-    h('p',{class:'mut'},'Donne à chaque joueur le code de la room, le mot de passe, puis le code perso de son personnage (affiché sur sa carte) : seul lui pourra le prendre.'),h('h2',{},'Personnages ('+S.players.length+')'));
+    h('p',{class:'mut'},'Donne à chaque joueur le code de la campagne, le mot de passe, puis le code perso de son personnage (affiché sur sa carte) : seul lui pourra le prendre.'),h('h2',{},'Personnages ('+S.players.length+')'));
   box.append(clearAll('ply','players',S.players,async()=>{for(const c of S.chars.slice())await db.collection('chars').doc(c.id).delete();for(const p of S.players.slice()){try{await db.collection('claims').doc(p.id).delete();await db.collection('secrets').doc(p.id).delete()}catch(e){}}}));
   S.players.forEach(p=>{const c=S.chars.find(x=>x.pid===p.id);
     box.append(h('div',{class:'card'},h('div',{class:'row'},h('div',{class:'g'},pho(c||{})?h('img',{src:c.photo,style:'width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px'}):null,h('b',{},'🧙 '+p.name),' ',h('button',{class:'sm',title:'Modifier ce joueur','aria-label':'Modifier ce joueur',style:'min-height:34px;padding:0 12px;font-size:20px;line-height:1;vertical-align:middle',onclick:()=>{editPid=p.id;render()}},'⋯'),h('div',{class:'mut'},c?('Joué par '+((S.names[c.id]||{}).name||'un joueur')+(c.cls?' · '+c.cls:'')+' · PV '+(c.hp??'?')+'/'+(c.hpmax??'?')+' · DEF '+(c.def??0)):'Non pris'),(()=>{const sc=S.secrets.find(z=>z.id===p.id);return sc?h('div',{},h('span',{class:'bx'},'🔑 Code perso : '+sc.code),' ',h('button',{class:'sm',title:'Nouveau code perso',onclick:()=>run(()=>db.collection('secrets').doc(p.id).set({code:newCode()}))},'🔄')):null})()),
       c?[-5,-1,1,5].map(d=>h('button',{class:'sm',onclick:()=>run(()=>db.collection('chars').doc(c.id).update({hp:Math.max(0,Math.min(c.hpmax||10,(c.hp??0)+d))}))},'❤️'+(d>0?'+':'')+d)):null,
       c?h('button',{class:'sm',onclick:()=>run(()=>db.collection('roles').doc(c.id).set({role:roleOf(c.id)==='admin'?'joueur':'admin'}))},roleOf(c.id)==='admin'?'👑 Admin':'🎲 Joueur'):null,
-      c?pdfBtn(c,p.name):null,c?h('button',{class:'sm',onclick:()=>run(async()=>{await db.collection('chars').doc(c.id).delete();try{await db.collection('claims').doc(p.id).delete()}catch(e){}})},'Libérer'):null,delBtn('players',p.id)),c?capEditor(c):null))});
+      c?pdfBtn(c,p.name):null,c?h('button',{class:'sm',onclick:()=>run(async()=>{await db.collection('chars').doc(c.id).delete();try{await db.collection('claims').doc(p.id).delete()}catch(e){}})},'Libérer'):null,delBtn('players',p.id)),c?capEditor(c):null,c?aflCard(c,S.gifts.filter(g=>g.pid===c.pid),true):null))});
   return box;
 }
 function sendTab(){
@@ -1337,27 +1637,32 @@ function playerView(){
     box.append(h('h2',{},'Qui es-tu ?'));
     const free=S.players.slice();
     if(!free.length)box.append(h('p',{class:'mut'},'Aucun personnage libre. Demande au MJ d’en créer un.'));
-    if(free.length)box.append(h('p',{class:'mut'},'Choisis ton personnage et entre le code perso donné par le MJ (il te permet aussi de reprendre ton personnage depuis un autre appareil).'),inp('pcode','Code perso (ex : K7QD2M)','','input'));
+    box.append(h('div',{class:'card'},h('b',{},'✨ Créer mon personnage'),h('p',{class:'mut'},'Crée ton propre personnage : tu pourras ensuite remplir sa fiche (caractéristiques, histoire, photo).'),inp('mkn','Nom du personnage'),inp('mkc','Classe / race (ex : Elfe magicien)'),
+      h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.mkn.value.trim();if(!n)throw new Error('Donne un nom à ton personnage.');await db.collection('mkchar').doc(myId).set({name:n,cls:F.mkc.value.trim()});flash='Personnage créé ✔'})},'Créer et jouer')));
+    if(free.length)box.append(h('p',{class:'mut'},'Ou reprends un personnage créé par le MJ : choisis-le et entre le code perso donné par le MJ (il te permet aussi de reprendre ton personnage depuis un autre appareil).'),inp('pcode','Code perso (ex : K7QD2M)','','input'));
     free.forEach(p=>box.append(h('button',{class:'card',style:'display:block;width:100%;text-align:left',onclick:()=>run(async()=>{const code=(F.pcode.value||'').trim().toUpperCase();if(!code)throw new Error('Entre ton code perso.');
       await db.collection('claims').doc(p.id).set({uid:myId,code});
       if(!S.chars.some(x=>x.id===myId&&x.pid===p.id))await db.collection('chars').doc(myId).set({pid:p.id,hp:10,hpmax:10,gold:0,stats:{},used:{}})})},'🧙 '+p.name+(S.chars.some(x=>x.pid===p.id)?' — reprendre ce personnage (déjà pris : code perso requis)':' — prendre ce personnage'))));
     return box;
   }
   const seen=+ls.get('seen_'+me.id)||0,mine=S.gifts.filter(g=>g.pid===me.id).sort((a,b)=>b.ts-a.ts),nw=mine.filter(g=>g.ts>seen);
-  box.append(h('h2',{},'🧙 '+me.name));const NAV=[['sheet','📋 Fiche'],['inv','🎒 Inventaire'],['log','📜 Réceptions'+(nw.length?' ('+nw.length+')':'')],['dice','🎲 Dés'],['craft','🔨 Crafting'],['map','🗺️ Cartes'],['auc','💰 Enchères'+(AU().active?' 🔴':'')],['equip','🛡️ Équipement'],['foe','⚔️ Ennemi'+(CB().active?' 🔴':'')],['best','📖 Bestiaire'],['msg','✉️ Messages'+(S.msgs.filter(m=>m.to===me.id&&m.ts>(+ls.get('seenm_'+me.id)||0)).length?' 🔴':'')]];
+  box.append(h('h2',{},'🧙 '+me.name));const NAV=[['home','🏠 Accueil'],['sheet','📋 Fiche'],['inv','🎒 Inventaire'],['log','📜 Réceptions'+(nw.length?' ('+nw.length+')':'')],['dice','🎲 Dés'],['craft','🔨 Crafting'],['map','🗺️ Cartes'],['auc','💰 Enchères'+(AU().active?' 🔴':'')],['equip','🛡️ Équipement'],['foe','⚔️ Ennemi'+(CB().active?' 🔴':'')],['best','📖 Bestiaire'],['msg','✉️ Messages'+(S.msgs.filter(m=>m.to===me.id&&m.ts>(+ls.get('seenm_'+me.id)||0)).length?' 🔴':'')]];
   if(nw.length)box.append(h('div',{class:'card'},'🎁 '+nw.length+' nouveau(x) cadeau(x) !',h('div',{},h('button',{class:'sm',onclick:()=>{ls.set('seen_'+me.id,Date.now());render()}},'Marquer comme vu'))));
   const up=o=>run(()=>db.collection('chars').doc(myId).update(o));
-  if(ptab==='sheet'){const bon=bonuses(c,mine);box.append(photoCard(c,up,bon));
-    const st=c.stats||{},hp=c.hp??0,mx=c.hpmax||1;
+  if(ptab==='home')box.append(homeHub(NAV,k=>ptab=k,false,c));else if(ptab==='sheet'){const bon=bonuses(c,mine);    const st=c.stats||{},hp=c.hp??0,mx=c.hpmax||1;
     const hb=(l,d)=>h('button',{class:'sm',onclick:()=>up({hp:Math.max(0,Math.min(mx,hp+d))})},l);
-    box.append(h('div',{class:'card'},h('b',{id:'hplbl'},'❤️ Points de vie : '+hp+' / '+mx),h('div',{class:'bar'},h('i',{id:'hpbar',style:'width:'+Math.max(0,Math.min(100,hp/mx*100))+'%'})),h('div',{class:'row',style:'margin-top:8px'},hb('−5',-5),hb('−1',-1),hb('+1',1),hb('+5',5))),
-      h('h2',{},'Fiche'),h('label',{class:'mut'},'Classe / race'),inp('cc','Ex : Elfe magicien',c.cls||''),
+    const hpCard=h('div',{class:'card'},h('b',{id:'hplbl'},'❤️ Points de vie : '+hp+' / '+mx),h('div',{class:'bar'},h('i',{id:'hpbar',style:'width:'+Math.max(0,Math.min(100,hp/mx*100))+'%'})),h('div',{class:'row',style:'margin-top:8px'},hb('−5',-5),hb('−1',-1),hb('+1',1),hb('+5',5)));
+    const fiche=[h('h2',{},'Fiche'),h('label',{class:'mut'},'Classe / race'),inp('cc','Ex : Elfe magicien',c.cls||''),
       h('div',{class:'st'},h('div',{},h('label',{},'PV actuels'),inp('ch','',hp,'input','number')),h('div',{},h('label',{},'PV max'),inp('cm','',mx,'input','number')),h('div',{},h('label',{},'🪙 Or'),inp('cg','',c.gold||0,'input','number'))),
       h('div',{class:'st'},STATS.map(s=>h('div',{},h('label',{},s),inp('s'+s,'',st[s]??'','input','number')))),
       h('label',{class:'mut'},'Notes'),inp('cn','Notes personnelles',c.notes||'','textarea'),h('label',{class:'mut'},'Histoire'),inp('cs','Histoire du personnage',c.story||'','textarea'),
-      h('button',{class:'pri',onclick:()=>{const s={};STATS.forEach(k=>{if(F['s'+k].value!=='')s[k]=+F['s'+k].value});const m=Math.max(1,+F.cm.value||1);up({cls:F.cc.value.trim(),hpmax:m,hp:Math.max(0,Math.min(m,+F.ch.value||0)),gold:+F.cg.value||0,stats:s,notes:F.cn.value,story:F.cs.value});flash='Fiche enregistrée ✔'}},'Enregistrer la fiche'));
-    const live=()=>{const m=Math.max(1,+F.cm.value||1),v=Math.max(0,Math.min(m,+F.ch.value||0));$('#hplbl').textContent='\u2764\ufe0f Points de vie : '+v+' / '+m;$('#hpbar').style.width=(v/m*100)+'%'};
-    F.cm.oninput=F.ch.oninput=live;box.append(...[bonCard(c,bon),extraCards(c,mine,up),bgCard(c,up)].filter(Boolean));F.cm.onchange=F.ch.onchange=()=>{live();const m=Math.max(1,+F.cm.value||1);up({hpmax:m,hp:Math.max(0,Math.min(m,+F.ch.value||0))})};
+      h('button',{class:'pri',onclick:()=>{const s={};STATS.forEach(k=>{if(F['s'+k].value!=='')s[k]=+F['s'+k].value});const m=Math.max(1,+F.cm.value||1);up({cls:F.cc.value.trim(),hpmax:m,hp:Math.max(0,Math.min(m,+F.ch.value||0)),gold:+F.cg.value||0,stats:s,notes:F.cn.value,story:F.cs.value});flash='Fiche enregistrée ✔'}},'Enregistrer la fiche')];
+    const live=()=>{const m=Math.max(1,+F.cm.value||1),v=Math.max(0,Math.min(m,+F.ch.value||0));if($('#hplbl'))$('#hplbl').textContent='\u2764\ufe0f Points de vie : '+v+' / '+m;if($('#hpbar'))$('#hpbar').style.width=(v/m*100)+'%'};
+    const sv=SUBS.sheet||'ap';box.append(segBar([['ap','Aperçu'],['fi','Fiche'],['ca','Capacités'],['lk','Apparence']],sv,k=>SUBS.sheet=k));
+    if(sv==='ap')box.append(photoCard(c,up,bon),hpCard);
+    else if(sv==='fi'){box.append(...fiche);F.cm.oninput=F.ch.oninput=live;F.cm.onchange=F.ch.onchange=()=>{live();const m=Math.max(1,+F.cm.value||1);up({hpmax:m,hp:Math.max(0,Math.min(m,+F.ch.value||0))})}}
+    else if(sv==='ca')box.append(...[bonCard(c,bon),aflCard(c,mine,false),extraCards(c,mine,up)].filter(Boolean));
+    else box.append(bgCard(c,up),h('div',{class:'card'},h('b',{},'Fiche PDF'),h('p',{class:'mut'},'Télécharge ta fiche de personnage au format PDF.'),pdfBtn(c,me.name)));
   }else if(ptab==='inv'){
     const used=c.used||{},eq=c.equipped||{},list=invOf(c,mine).filter(i=>!(i.kind==='equip'&&eq[i.k]));
     const dec=i=>({used:{...used,[i.k]:(used[i.k]||0)+1}});
@@ -1377,6 +1682,7 @@ function playerView(){
     if(!cb.active)box.append(h('p',{class:'mut'},'Aucun combat en cours.'));
     else{const alive=cb.enemies.some((e,k)=>hpOf(cb,k)>0);
       if(!alive)box.append(h('div',{class:'card'},'🏆 Victoire ! Tous les ennemis sont vaincus.'));
+      cb.enemies.forEach((e,k)=>{if((e.afl||[]).length)box.append(h('div',{class:'card'},h('b',{},e.name+' : '),e.afl.map(a=>aflTag(a))))});
       box.append(foeWheel(cb),cb.enemies.length>1?h('p',{class:'mut',style:'text-align:center'},'Glisse ou utilise les flèches pour faire tourner la roue.'):null)}
   }else if(ptab==='best'){
     const l=S.enemies.filter(e=>e.seen);box.append(h('h2',{},'📖 Bestiaire'));if(!l.length)box.append(h('p',{class:'mut'},'Tu n’as encore rencontré aucun ennemi.'));
@@ -1397,8 +1703,8 @@ function playerView(){
   try{const pf=await pickProfile();usr={profiles:async x=>{const n=Local.names(),o={};x.forEach(k=>{if(n[k])o[k]={name:n[k]}});return o}};canEd=!!pf.gm;myId=pf.id;db=Local.db;assets=Local.assets}catch(e){}
   render();if(!db)return;
   sub('world');sub('rolls');sub('recipes');sub('maps');sub('mappieces');sub('mapnotes');sub('enemies');sub('combat');sub('msgs');
-  sub('hits',()=>{const ids=new Set(S.hits.map(x=>x.id));if(hitSeen)S.hits.filter(x=>!hitSeen.has(x.id)&&x.dmg>0&&Date.now()-x.ts<10000&&x.cid===CB().cid).forEach(hitAnim);hitSeen=ids});
-  try{if(myId)db.collection('data/users/'+myId).onSnapshot(sn=>{S.pnotes=sn.docs.filter(d=>d.id.startsWith('pn_')).map(d=>({id:d.id,...d.data()}));snapRender()},()=>{})}catch(e){}sub('items');sub('players');sub('roles');
+  sub('hits',()=>{const ids=new Set(S.hits.map(x=>x.id));if(hitSeen)S.hits.filter(x=>!hitSeen.has(x.id)&&x.dmg>0&&x.k!=='affl'&&Date.now()-x.ts<10000&&x.cid===CB().cid).forEach(hitAnim);hitSeen=ids});
+  try{if(myId)db.collection('data/users/'+myId).onSnapshot(sn=>{S.pnotes=sn.docs.filter(d=>d.id.startsWith('pn_')).map(d=>({id:d.id,...d.data()}));snapRender()},()=>{})}catch(e){}sub('items');sub('players');sub('roles');sub('gmnotes');
   const refNames=()=>{const ids=S.chars.map(c=>c.id);if(usr&&ids.length)usr.profiles(ids).then(p=>{S.names=p;snapRender()}).catch(()=>{})};sub('accounts',refNames);if(canEd)sub('secrets');
   sub('chars',()=>{checkDeath();refNames()});
   sub('auction',aucWatch);sub('bids');
