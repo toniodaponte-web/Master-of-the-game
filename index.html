@@ -478,7 +478,6 @@ button svg.i{width:1.2em;height:1.2em;vertical-align:-.25em}
 button.pri,button.on{background:#c8372d;color:#fff;border-color:transparent}
 button.pri:hover{background:#dd4a3f}
 button.pri svg.i,button.on svg.i{fill:#fff;stroke:#5a0f0a}
-.card,.mbox{--acc:#c8372d}
 .guide{border-left-color:#c8372d}.gprog i.on{background:#c8372d}
 input:focus,select:focus,textarea:focus{outline-color:rgba(214,69,58,.55);border-color:#c8372d}
 h2{color:#e2564b;border-bottom-color:rgba(214,69,58,.4)}
@@ -488,6 +487,38 @@ h2{color:#e2564b;border-bottom-color:rgba(214,69,58,.4)}
 svg.i{filter:drop-shadow(0 1px 0 #5a0f0a) drop-shadow(0 2px 0 #3a0806) drop-shadow(0 3px 3px rgba(0,0,0,.55)) drop-shadow(0 0 5px rgba(226,69,58,.35))}
 .card svg.i,.mbox svg.i,.helpp svg.i{filter:drop-shadow(0 1px 0 rgba(255,255,255,.5)) drop-shadow(0 2px 2px rgba(60,10,6,.45))}
 .tile .tic svg.i{filter:drop-shadow(0 2px 1px rgba(0,0,0,.45))}
+/* ===== v34 : thèmes pilotés par les variables (--bg, --acc, --ink) + barre du haut lisible ===== */
+body{background:radial-gradient(60% 40% at 15% 8%,color-mix(in srgb,var(--acc) 20%,transparent),transparent 70%),radial-gradient(50% 40% at 90% 95%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 70%),var(--bg)}
+body::after{background-image:radial-gradient(color-mix(in srgb,var(--ink) 14%,transparent) 1px,transparent 1px)}
+.hubt{color:var(--ink)}
+h1{color:var(--ink)}
+h2{color:color-mix(in srgb,var(--acc) 80%,var(--ink));border-bottom-color:color-mix(in srgb,var(--acc) 40%,transparent)}
+.bx{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.topbar>.row,.nav{background:color-mix(in srgb,var(--bg) 82%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 35%,transparent)!important}
+.topbar .menu{background:color-mix(in srgb,var(--ink) 6%,transparent);border-color:color-mix(in srgb,var(--ink) 15%,transparent)}
+.topbar button,.seg button,.backb{color:var(--ink)!important;border-color:color-mix(in srgb,var(--ink) 28%,transparent)!important}
+.nav button{color:var(--ink)!important;opacity:.82}
+.nav button:hover{opacity:1;background:color-mix(in srgb,var(--ink) 10%,transparent)!important}
+.nav button.on{opacity:1;background:color-mix(in srgb,var(--acc) 30%,transparent)!important;box-shadow:inset 0 0 0 1px var(--acc)!important}
+.nav small{font-weight:600;font-size:13px}
+.topbar button.on,.seg button.on{background:var(--acc)!important;color:var(--accink)!important;border-color:transparent!important}
+button.pri,button.on{background:var(--acc);color:var(--accink)}
+button.pri:hover{background:color-mix(in srgb,var(--acc) 85%,#fff)}
+button.pri svg.i,button.on svg.i{fill:var(--accink);stroke:color-mix(in srgb,var(--acc) 40%,#000)}
+.guide{border-left-color:var(--acc)}.gprog i.on{background:var(--acc)}
+.helpb{background:var(--acc)!important;color:var(--accink)!important}
+input:focus,select:focus,textarea:focus{outline-color:color-mix(in srgb,var(--acc) 55%,transparent);border-color:var(--acc)}
+.def{border-color:var(--acc)}
+.card h2,.mbox h2{color:color-mix(in srgb,var(--acc) 75%,#000)}
+/* icônes de la barre du haut : claires et contrastées */
+.nav button svg.i,.topbar svg.i,.seg button svg.i,.backb svg.i,#app>.row svg.i{fill:url(#gLight)!important;stroke:#1a0b08!important;stroke-width:1.1!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))!important}
+.nav .ic svg.i{width:1.4em!important;height:1.4em!important}
+.nav button.on svg.i{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--acc) 80%,transparent))!important}
+.topbar button.on svg.i,.seg button.on svg.i{fill:var(--accink)!important;stroke:#000!important;stroke-width:.5!important}
+.nav .i-menu,.topbar .i-menu{fill:none!important;stroke:var(--ink)!important;stroke-width:2.2!important}
+svg.i{filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--acc) 40%,#000)) drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 35%,transparent))}
+.lightbg body::after{opacity:.25}
+.nav svg.i.i-menu,.nav svg.i.i-left,.nav svg.i.i-right,.nav svg.i.i-up,.nav svg.i.i-down,.nav svg.i.i-plus,.nav svg.i.i-minus,.nav svg.i.i-x,.nav svg.i.i-check,.nav svg.i.i-undo,.nav svg.i.i-refresh,.nav svg.i.i-swap,.nav svg.i.i-chevl,.nav svg.i.i-search,.nav svg.i.i-arrow,.topbar svg.i.i-menu,.topbar svg.i.i-left,.topbar svg.i.i-right,.topbar svg.i.i-up,.topbar svg.i.i-down,.topbar svg.i.i-plus,.topbar svg.i.i-minus,.topbar svg.i.i-x,.topbar svg.i.i-check,.topbar svg.i.i-undo,.topbar svg.i.i-refresh,.topbar svg.i.i-swap,.topbar svg.i.i-chevl,.topbar svg.i.i-search,.topbar svg.i.i-arrow,.seg svg.i.i-menu,.seg svg.i.i-left,.seg svg.i.i-right,.seg svg.i.i-up,.seg svg.i.i-down,.seg svg.i.i-plus,.seg svg.i.i-minus,.seg svg.i.i-x,.seg svg.i.i-check,.seg svg.i.i-undo,.seg svg.i.i-refresh,.seg svg.i.i-swap,.seg svg.i.i-chevl,.seg svg.i.i-search,.seg svg.i.i-arrow,.backb svg.i.i-menu,.backb svg.i.i-left,.backb svg.i.i-right,.backb svg.i.i-up,.backb svg.i.i-down,.backb svg.i.i-plus,.backb svg.i.i-minus,.backb svg.i.i-x,.backb svg.i.i-check,.backb svg.i.i-undo,.backb svg.i.i-refresh,.backb svg.i.i-swap,.backb svg.i.i-chevl,.backb svg.i.i-search,.backb svg.i.i-arrow,#app>.row svg.i.i-menu,#app>.row svg.i.i-left,#app>.row svg.i.i-right,#app>.row svg.i.i-up,#app>.row svg.i.i-down,#app>.row svg.i.i-plus,#app>.row svg.i.i-minus,#app>.row svg.i.i-x,#app>.row svg.i.i-check,#app>.row svg.i.i-undo,#app>.row svg.i.i-refresh,#app>.row svg.i.i-swap,#app>.row svg.i.i-chevl,#app>.row svg.i.i-search,#app>.row svg.i.i-arrow{fill:none!important;stroke:var(--ink)!important;stroke-width:2.3!important;filter:none!important}
 @media print{.topbar,.nav{display:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -522,7 +553,7 @@ const SHA=(()=>{const K=[],H0=[];(()=>{let n=2,c=0;while(c<64){let p=true;for(le
 const PEER_OPTIONS={debug:0,config:{iceServers:[{urls:'stun:stun.l.google.com:19302'},{urls:'stun:stun1.l.google.com:19302'},{urls:['turn:openrelay.metered.ca:80','turn:openrelay.metered.ca:443','turn:openrelay.metered.ca:443?transport=tcp'],username:'openrelayproject',credential:'openrelayproject'}]}};
 
 {const _rc=Element.prototype.replaceChildren;Element.prototype.replaceChildren=function(...a){return _rc.apply(this,a.filter(x=>x!=null&&x!==false))}}
-document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb8aa"/><stop offset=".45" stop-color="#e5473c"/><stop offset="1" stop-color="#8a1a14"/></linearGradient><linearGradient id="gRedF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb4a6"/><stop offset=".45" stop-color="#e2453a"/><stop offset="1" stop-color="#7c1511"/></linearGradient><linearGradient id="gGoldF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffb8aa"/><stop offset=".45" stop-color="#e5473c"/><stop offset="1" stop-color="#7c1511"/></linearGradient><linearGradient id="gBronzeF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#e98a7a"/><stop offset=".5" stop-color="#b8322b"/><stop offset="1" stop-color="#5a0f0a"/></linearGradient><linearGradient id="gWhiteF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><linearGradient id="gBronze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#c8483c"/><stop offset=".5" stop-color="#8a1f19"/><stop offset="1" stop-color="#4a0c08"/></linearGradient></defs></svg>');
+document.body.insertAdjacentHTML('afterbegin','<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="gGold" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 38%,#fff)"/><stop offset=".45" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 45%,#000)"/></linearGradient><linearGradient id="gRedF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 38%,#fff)"/><stop offset=".45" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 45%,#000)"/></linearGradient><linearGradient id="gGoldF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 38%,#fff)"/><stop offset=".45" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 45%,#000)"/></linearGradient><linearGradient id="gBronzeF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 38%,#fff)"/><stop offset=".45" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 45%,#000)"/></linearGradient><linearGradient id="gLight" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:#fff"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 30%,#fff)"/></linearGradient><linearGradient id="gWhiteF" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ffd98a"/></linearGradient><linearGradient id="gBronze" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="24"><stop offset="0" style="stop-color:color-mix(in srgb,var(--acc) 38%,#fff)"/><stop offset=".45" style="stop-color:var(--acc)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--acc) 45%,#000)"/></linearGradient></defs></svg>');
 /* ====== v22 : icônes SVG dessinées à la main + moteur 3D (extrusion CSS, cristaux et braises en canvas) ====== */
 const ICO={
 coin:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.2"/><path d="M12 9v6M10.2 10.6c0-1.2 3.6-1.200 3.600 0s-3.600 1.200-3.600 2.400 3.600 1.200 3.600 0"/>',
@@ -951,7 +982,7 @@ function doRender(){
   pending=false;applyTheme();try{aflScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v33')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v34')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
@@ -1638,7 +1669,7 @@ function playerView(){
     const free=S.players.slice();
     if(!free.length)box.append(h('p',{class:'mut'},'Aucun personnage libre. Demande au MJ d’en créer un.'));
     box.append(h('div',{class:'card'},h('b',{},'✨ Créer mon personnage'),h('p',{class:'mut'},'Crée ton propre personnage : tu pourras ensuite remplir sa fiche (caractéristiques, histoire, photo).'),inp('mkn','Nom du personnage'),inp('mkc','Classe / race (ex : Elfe magicien)'),
-      h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.mkn.value.trim();if(!n)throw new Error('Donne un nom à ton personnage.');await db.collection('mkchar').doc(myId).set({name:n,cls:F.mkc.value.trim()});flash='Personnage créé ✔'})},'Créer et jouer')));
+      h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.mkn.value.trim();if(!n)throw new Error('Donne un nom à ton personnage.');await db.collection('mkchar').doc(myId).set({name:n,cls:F.mkc.value.trim()});flash='Personnage créé ✔';ptab='sheet';SUBS.sheet='ap';animNext=true})},'Créer et jouer')));
     if(free.length)box.append(h('p',{class:'mut'},'Ou reprends un personnage créé par le MJ : choisis-le et entre le code perso donné par le MJ (il te permet aussi de reprendre ton personnage depuis un autre appareil).'),inp('pcode','Code perso (ex : K7QD2M)','','input'));
     free.forEach(p=>box.append(h('button',{class:'card',style:'display:block;width:100%;text-align:left',onclick:()=>run(async()=>{const code=(F.pcode.value||'').trim().toUpperCase();if(!code)throw new Error('Entre ton code perso.');
       await db.collection('claims').doc(p.id).set({uid:myId,code});
