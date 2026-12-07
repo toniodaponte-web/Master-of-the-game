@@ -519,6 +519,67 @@ input:focus,select:focus,textarea:focus{outline-color:color-mix(in srgb,var(--ac
 svg.i{filter:drop-shadow(0 1px 0 color-mix(in srgb,var(--acc) 40%,#000)) drop-shadow(0 2px 2px rgba(0,0,0,.5)) drop-shadow(0 0 5px color-mix(in srgb,var(--acc) 35%,transparent))}
 .lightbg body::after{opacity:.25}
 .nav svg.i.i-menu,.nav svg.i.i-left,.nav svg.i.i-right,.nav svg.i.i-up,.nav svg.i.i-down,.nav svg.i.i-plus,.nav svg.i.i-minus,.nav svg.i.i-x,.nav svg.i.i-check,.nav svg.i.i-undo,.nav svg.i.i-refresh,.nav svg.i.i-swap,.nav svg.i.i-chevl,.nav svg.i.i-search,.nav svg.i.i-arrow,.topbar svg.i.i-menu,.topbar svg.i.i-left,.topbar svg.i.i-right,.topbar svg.i.i-up,.topbar svg.i.i-down,.topbar svg.i.i-plus,.topbar svg.i.i-minus,.topbar svg.i.i-x,.topbar svg.i.i-check,.topbar svg.i.i-undo,.topbar svg.i.i-refresh,.topbar svg.i.i-swap,.topbar svg.i.i-chevl,.topbar svg.i.i-search,.topbar svg.i.i-arrow,.seg svg.i.i-menu,.seg svg.i.i-left,.seg svg.i.i-right,.seg svg.i.i-up,.seg svg.i.i-down,.seg svg.i.i-plus,.seg svg.i.i-minus,.seg svg.i.i-x,.seg svg.i.i-check,.seg svg.i.i-undo,.seg svg.i.i-refresh,.seg svg.i.i-swap,.seg svg.i.i-chevl,.seg svg.i.i-search,.seg svg.i.i-arrow,.backb svg.i.i-menu,.backb svg.i.i-left,.backb svg.i.i-right,.backb svg.i.i-up,.backb svg.i.i-down,.backb svg.i.i-plus,.backb svg.i.i-minus,.backb svg.i.i-x,.backb svg.i.i-check,.backb svg.i.i-undo,.backb svg.i.i-refresh,.backb svg.i.i-swap,.backb svg.i.i-chevl,.backb svg.i.i-search,.backb svg.i.i-arrow,#app>.row svg.i.i-menu,#app>.row svg.i.i-left,#app>.row svg.i.i-right,#app>.row svg.i.i-up,#app>.row svg.i.i-down,#app>.row svg.i.i-plus,#app>.row svg.i.i-minus,#app>.row svg.i.i-x,#app>.row svg.i.i-check,#app>.row svg.i.i-undo,#app>.row svg.i.i-refresh,#app>.row svg.i.i-swap,#app>.row svg.i.i-chevl,#app>.row svg.i.i-search,#app>.row svg.i.i-arrow{fill:none!important;stroke:var(--ink)!important;stroke-width:2.3!important;filter:none!important}
+
+/* v35 : barre d'onglets en grille propre, sans défilement */
+.nav,.layout>.nav{position:static!important;display:grid!important;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px!important;width:auto!important;max-height:none!important;overflow:visible!important;padding:8px!important;border-radius:18px!important;margin-bottom:12px}
+.nav button,.layout>.nav button{display:flex!important;width:auto!important;min-height:0!important;padding:8px 4px 7px!important;border-radius:12px!important;justify-content:center!important;align-items:center;background:color-mix(in srgb,var(--ink) 5%,transparent);border:1px solid color-mix(in srgb,var(--ink) 12%,transparent)!important;transform:none!important;box-shadow:none!important}
+.nav button .lab{display:flex!important;flex-direction:column!important;align-items:center!important;gap:4px!important;width:100%}
+.nav button .ic{display:flex;align-items:center;justify-content:center;width:30px;height:30px}
+.nav button .ic svg.i{width:26px!important;height:26px!important}
+.nav button small{display:block!important;font-size:11px!important;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink)!important;opacity:.9}
+.nav button.on{background:color-mix(in srgb,var(--acc) 30%,transparent)!important;border-color:var(--acc)!important;box-shadow:0 0 0 1px var(--acc) inset!important}
+.nav button.on small{opacity:1;font-weight:700}
+@media (min-width:720px){.nav,.layout>.nav{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}.nav button small{font-size:12px!important}}
+
+/* v35 : afflictions animées sur l'image */
+.emw{position:relative;display:inline-block;flex:none;border-radius:12px;overflow:hidden;line-height:0;isolation:isolate}
+.afo{position:absolute;inset:0;pointer-events:none;z-index:2}
+.afo-l{position:absolute;inset:0;overflow:hidden}
+.afo s{position:absolute;display:block;text-decoration:none}
+.afmini{padding:2px 6px!important;min-height:0!important;display:inline-flex;align-items:center;gap:2px;border-radius:999px!important}
+.afmini svg.i{width:16px!important;height:16px!important}
+/* poison */
+.wa-poison .em{animation:wpo 2.4s ease-in-out infinite}
+@keyframes wpo{0%,100%{filter:hue-rotate(60deg) saturate(1.2) brightness(.95)}50%{filter:hue-rotate(80deg) saturate(1.6) brightness(1.1)}}
+.afo-poison{background:radial-gradient(circle at 50% 110%,rgba(90,220,50,.55),transparent 70%)}
+.afo-poison .b{left:calc(8% + var(--i)*15%);bottom:-12%;width:22%;aspect-ratio:1;border-radius:50%;border:2px solid rgba(190,255,130,.9);background:rgba(120,230,70,.3);animation:bub calc(1.6s + var(--i)*.35s) ease-in infinite;animation-delay:calc(var(--i)*-.5s)}
+@keyframes bub{0%{transform:translateY(0) scale(.4);opacity:0}15%{opacity:1}100%{transform:translateY(-480%) scale(1);opacity:0}}
+/* saignement */
+.afo-saignement{box-shadow:inset 0 0 14px 2px rgba(180,10,10,.75);animation:bpul 1.4s ease-in-out infinite}
+@keyframes bpul{50%{box-shadow:inset 0 0 22px 6px rgba(200,10,10,.95)}}
+.afo-saignement .d{top:-20%;left:calc(10% + var(--i)*18%);width:9%;height:28%;border-radius:50% 50% 50% 50%/30% 30% 70% 70%;background:linear-gradient(#a00808,#e02020);animation:drp calc(1.1s + var(--i)*.22s) cubic-bezier(.5,0,1,1) infinite;animation-delay:calc(var(--i)*-.4s)}
+@keyframes drp{0%{transform:translateY(0);opacity:0}10%{opacity:1}100%{transform:translateY(420%);opacity:.9}}
+/* gel */
+.wa-gel .em{filter:saturate(.5) hue-rotate(160deg) brightness(1.15) contrast(.95)}
+.afo-gel{background:linear-gradient(160deg,rgba(210,240,255,.45),rgba(120,190,235,.3) 50%,rgba(220,245,255,.5));box-shadow:inset 0 0 0 2px rgba(220,245,255,.9),inset 0 0 14px 4px rgba(160,220,255,.85)}
+.afo-gel .fr{inset:0;background:repeating-linear-gradient(60deg,transparent 0 9px,rgba(255,255,255,.35) 9px 10px),repeating-linear-gradient(-60deg,transparent 0 9px,rgba(255,255,255,.25) 9px 10px);opacity:.8;animation:frz 3s ease-in-out infinite}
+@keyframes frz{50%{opacity:.35}}
+.afo-gel .gl{width:14%;aspect-ratio:1;left:calc(8% + var(--i)*24%);top:calc(12% + var(--i)*20%);background:radial-gradient(#fff,rgba(255,255,255,0) 70%);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:gli 1.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.45s)}
+@keyframes gli{0%,100%{transform:scale(0) rotate(0);opacity:0}50%{transform:scale(1.5) rotate(90deg);opacity:1}}
+/* brûlure */
+.wa-brulure .em{animation:wbr .5s steps(2) infinite}
+@keyframes wbr{50%{filter:brightness(1.25) sepia(.4) saturate(1.5)}}
+.afo-brulure .fl{left:-10%;right:-10%;bottom:-8%;height:75%;background:radial-gradient(ellipse at 50% 100%,#ffe27a 0,#ff9a22 28%,#e03a10 55%,transparent 75%);mix-blend-mode:screen;transform-origin:50% 100%;animation:flk .45s ease-in-out infinite alternate}
+@keyframes flk{0%{transform:scaleY(.8) scaleX(1);opacity:.75}100%{transform:scaleY(1.15) scaleX(.92);opacity:1}}
+.afo-brulure .em2{bottom:0;left:calc(8% + var(--i)*15%);width:6%;aspect-ratio:1;border-radius:50%;background:#ffc440;box-shadow:0 0 6px 2px #ff7a1a;animation:emb calc(1s + var(--i)*.2s) ease-out infinite;animation-delay:calc(var(--i)*-.3s)}
+@keyframes emb{0%{transform:translate(0,0);opacity:1}100%{transform:translate(calc(var(--i) * 4px - 10px),-420%);opacity:0}}
+/* peur */
+.wa-peur .em{animation:wpe 2.4s ease-in-out infinite}
+@keyframes wpe{0%,86%,100%{transform:none;filter:brightness(.55) saturate(.6)}88%{transform:translate(-3px,1px) scale(1.05)}90%{transform:translate(3px,-1px) scale(1.05)}92%{transform:translate(-2px,0)}}
+.afo-peur .vg{inset:0;background:radial-gradient(circle,transparent 25%,rgba(15,0,30,.9) 85%)}
+.afo-peur .ey{top:42%;left:28%;width:16%;height:9%;border-radius:50%;background:#ffefd8;box-shadow:0 0 8px 3px rgba(255,40,40,.9);animation:eyb 2.4s infinite}
+.afo-peur .ey.r{left:56%}
+.afo-peur .ey::after{content:'';position:absolute;left:46%;top:10%;width:8%;height:80%;background:#000}
+@keyframes eyb{0%,40%,50%,100%{transform:scaleY(1);opacity:1}45%{transform:scaleY(.1)}}
+@media (prefers-reduced-motion:reduce){.afo *,.afo,.emw .em{animation:none!important}}
+.emw .em{width:68px!important;height:68px!important;font-size:34px!important;margin:0!important}.emw .em svg.i{width:46px!important;height:46px!important}
+
+.emw.soft .afo{opacity:.7}
+.emw.soft.wa-poison .em,.emw.soft.wa-gel .em,.emw.soft.wa-peur .em{filter:none;animation:none}
+.emw.soft.wa-brulure .em{animation:none}
+.emw.soft .em{width:auto!important;height:auto!important;font-size:inherit!important}
+.emw.avw{border-radius:50%}
+.emw.avw .pph,.emw.avw .av{display:block}.emw.avw .afo{border-radius:50%}
 @media print{.topbar,.nav{display:none}}
 
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -982,7 +1043,7 @@ function doRender(){
   pending=false;applyTheme();try{aflScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v34')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v35')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
@@ -1119,6 +1180,14 @@ function rollAnim(f,n,r,t,b){return new Promise(res=>{
  const frame=now=>{if(done)return;const k=Math.min(1,(now-t0)/Dur);dice.forEach(d=>drawDie(d,k,0));if(k<1)requestAnimationFrame(frame);else land()};
  requestAnimationFrame(frame)})}
 const ico=i=>(i.img&&isImg(i.img))?h('img',{src:i.img,class:'em im'}):h('div',{class:'em'},i.emoji);
+const aflOv=l=>{const ks=[...new Set((l||[]).map(a=>a.k))].filter(k=>AFX[k]);if(!ks.length)return null;const sp=(c,n)=>Array.from({length:n},(_,i)=>h('s',{class:c,style:'--i:'+i+';--n:'+n}));
+  return h('div',{class:'afo'},...ks.map(k=>h('div',{class:'afo-l afo-'+k},...(k==='poison'?sp('b',6):k==='saignement'?sp('d',5):k==='gel'?[h('s',{class:'fr'}),...sp('gl',4)]:k==='brulure'?[h('s',{class:'fl'}),...sp('em2',6)]:[h('s',{class:'vg'}),h('s',{class:'ey'}),h('s',{class:'ey r'})])))) };
+const icoA=(i,l)=>{const o=aflOv(l);if(!o)return ico(i);const ks=[...new Set((l||[]).map(a=>a.k))];return h('div',{class:'emw '+ks.map(k=>'wa-'+k).join(' ')},ico(i),o)};
+const fxAfl=i=>(i.fx||[]).filter(e=>e.t==='afl').map(e=>({k:e.k}));
+const icoS=(i,l)=>{const o=icoA(i,l);if(o.classList&&o.classList.contains('emw'))o.classList.add('soft');return o};
+const wrapA=(a,l,r)=>{const o=aflOv(l);if(!o)return a;const ks=[...new Set((l||[]).map(x=>x.k))];return h('div',{class:'emw soft avw '+(r||'')+' '+ks.map(k=>'wa-'+k).join(' ')},a,o)};
+const avA0=(c,l)=>{const a=avOf(c),o=aflOv(l);if(!o)return a;const ks=[...new Set((l||[]).map(x=>x.k))];return h('div',{class:'emw soft avw '+ks.map(k=>'wa-'+k).join(' ')},a,o)};
+const aflMini=(a,rm)=>h('button',{class:'sm afmini afl-'+(a.k||''),title:a.n+(a.dmg?' −'+a.dmg+'/tour':'')+(a.r?' · '+a.r+' tour'+(a.r>1?'s':''):'')+(rm?' (toucher pour retirer)':''),onclick:rm||null,style:rm?'':'pointer-events:none'},a.ic,a.dmg?h('small',{},'−'+a.dmg):null);
 const imgField=k=>{if(!assets)return null;const e=h('input',{type:'file',accept:'image/*'});F[k]=e;return h('div',{},h('label',{class:'mut'},'Image (optionnel)'),e)};
 const upImg=async k=>{const f=F[k]&&F[k].files&&F[k].files[0];if(!f||!assets)return '';return (await assets.upload(f)).url};
 function forgeAnim(it,heavy){return new Promise(res=>{
@@ -1291,7 +1360,7 @@ function photoCard(c,up,bon){
       img.onerror=()=>{err='Image illisible.';render()};img.src=fr.result};
     fr.readAsDataURL(file)};
   const d=h('input',{type:'number',min:0,value:c.def??0});d.onchange=()=>up({def:Math.max(0,Math.round(+d.value||0))});
-  return h('div',{class:'card row'},pho(c)?h('img',{src:c.photo,style:'width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--acc)'}):h('div',{class:'em',style:'font-size:56px;width:96px'},'🧙'),
+  return h('div',{class:'card row'},wrapA(pho(c)?h('img',{src:c.photo,style:'width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid var(--acc);display:block'}):h('div',{class:'em',style:'font-size:56px;width:96px'},'🧙'),c.afl),
     h('div',{class:'def'},h('div',{class:'mut'},'🛡️ DEF'),d,bon&&bon.def?h('div',{class:'mut',style:'margin-top:4px'},'total '+((c.def??0)+bon.def)+' ('+(bon.def>0?'+':'')+bon.def+')'):null),
     h('div',{class:'g'},h('b',{},'Photo du personnage'),f,pdfBtn(c,(S.players.find(x=>x.id===c.pid)||{}).name||'Personnage'),pho(c)?h('button',{class:'sm',onclick:()=>up({photo:''})},'Retirer'):null))}
 function bgCard(c,up){
@@ -1390,7 +1459,7 @@ function aflTurn(){return run(async()=>{
   flash='Tour suivant : afflictions appliquées ✔'})}
 function aflEnemy(cb,i){const e=cb.enemies[i],l=e.afl||[];
   const up=nl=>run(()=>db.collection('combat').doc('state').update({enemies:cb.enemies.map((x,j)=>j===i?{...x,afl:nl}:x)}));
-  return h('div',{style:'margin-top:8px'},h('div',{},l.map((a,k)=>aflTag(a,()=>up(l.filter((_,j)=>j!==k))))),aflPicker('e'+i,a=>up([...l,a])))}
+  return h('div',{style:'margin-top:8px'},h('div',{class:'row',style:'gap:4px;flex-wrap:wrap'},l.map((a,k)=>aflMini(a,()=>up(l.filter((_,j)=>j!==k))))),aflPicker('e'+i,a=>up([...l,a])))}
 function dmgRow(cb,i){
   const di=inp('dmg'+i,'Dégâts',(F['dmg'+i]&&F['dmg'+i].value)||'5','input','number');di.min=1;
   const hit=(k,sg)=>run(async()=>{const v=Math.max(1,Math.round(+di.value||0));await db.collection('hits').doc(uid()).set({cid:cb.cid,ei:i,dmg:sg*v,by:'MJ',k,ts:Date.now()})});
@@ -1445,7 +1514,7 @@ function bestTab(){
   const cb=CB(),box=h('div',{});
   if(cb.active){box.append(h('h2',{},'⚔️ Combat en cours'));
     cb.enemies.forEach((e,i)=>{const hp=hpOf(cb,i),pc=Math.max(0,Math.min(100,hp/e.hpmax*100));
-      box.append(h('div',{class:'card'},h('div',{class:'row'},ico(e),h('div',{class:'g'},h('b',{},e.name+(hp<=0?' 💀':'')),h('div',{class:'mut'},'PV '+Math.max(0,hp)+' / '+e.hpmax))),h('div',{class:'bar'},h('i',{style:'width:'+pc+'%'})),
+      box.append(h('div',{class:'card'},h('div',{class:'row'},icoA(e,e.afl),h('div',{class:'g'},h('b',{},e.name+(hp<=0?' 💀':'')),h('div',{class:'mut'},'PV '+Math.max(0,hp)+' / '+e.hpmax))),h('div',{class:'bar'},h('i',{style:'width:'+pc+'%'})),
         dmgRow(cb,i),aflEnemy(cb,i)))});
     box.append(h('button',{class:'pri',onclick:aflTurn},'⏳ Tour suivant (afflictions)'),h('button',{class:'pri',onclick:()=>run(()=>db.collection('combat').doc('state').update({active:false}))},'⏹ Arrêter le combat'))}
   else box.append(h('button',{class:'pri',onclick:()=>run(async()=>{const es=selE.map(id=>S.enemies.find(e=>e.id===id)).filter(Boolean);if(!es.length)throw new Error('Sélectionne 1 à 4 ennemis ci-dessous.');
@@ -1531,7 +1600,7 @@ function aucTab(gm,c){
   S.chars.map(ch=>({ch,pl:S.players.find(p=>p.id===ch.pid)})).filter(x=>x.pl).forEach(({ch,pl})=>{
     const b=bl.find(x=>x.pid===pl.id),key=a.aid+pl.id+(b?b.amt:''),fresh=b&&!bidSeen.has(key);if(b)bidSeen.add(key);
     const el=h('div',{class:'seat'+(b?' bid up':'')+(top&&top.pid===pl.id?' lead':'')+(fresh?' pop':'')+(gm&&aucAsk===pl.id?' sel':''),onclick:()=>{if(gm&&b){aucAsk=aucAsk===pl.id?null:pl.id;render()}}},
-      top&&top.pid===pl.id?h('div',{class:'crown'},'👑'):null,b?h('div',{class:'bub'},b.amt+' 🪙'):null,avOf(ch,pl),h('small',{},pl.name+(gm?' · '+(ch.gold||0)+'🪙':'')));
+      top&&top.pid===pl.id?h('div',{class:'crown'},'👑'):null,b?h('div',{class:'bub'},b.amt+' 🪙'):null,wrapA(avOf(ch,pl),ch.afl),h('small',{},pl.name+(gm?' · '+(ch.gold||0)+'🪙':'')));
     seats.append(el)});
   st.append(seats);box.append(st);
   const askB=aucAsk&&bl.find(x=>x.pid===aucAsk);
@@ -1614,11 +1683,15 @@ function itemsTab(){
   const box=h('div',{},h('h2',{},'Créer un objet'),h('div',{class:'ipcol'},inp('ie','🎁','🎁'),inp('in','Nom (ex : Épée runique)')),inp('id','Description / effets',null,'textarea'),sel,kindSel,inp('iab','Capacité (ex : +2 Force, vision nocturne)'),inp('idu','Durée de l’effet (texte) : ex 1 heure'),fxe.el,imgField('iim'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.in.value.trim();if(!n)throw new Error('Donne un nom à l’objet.');await db.collection('items').doc(uid()).set({name:n,emoji:F.ie.value.trim()||'🎁',desc:F.id.value.trim(),rarity:+F.ir.value,kind:F.ik.value,abil:F.iab.value.trim(),dur:F.idu.value.trim(),fx:fxe.get(),img:await upImg('iim')});flash='Objet créé ✔'})},'Ajouter au catalogue'),h('h2',{},'Catalogue ('+S.items.length+')'));
   const nF=box.children.length;box.append(clearAll('itm','items',S.items));
-  S.items.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(i=>box.append(h('div',{class:'card row'},ico(i),h('div',{class:'g'},h('b',{},i.name),' ',h('span',{class:'tag r'+i.rarity},R[i.rarity]),' ',h('span',{class:'tag'},i.kind==='equip'?'🛡️ Équipement':'🧪 Consommable'),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',title:'Mettre aux enchères',onclick:()=>{aucPick=i.id;gtab='auc';animNext=true;render()}},'💰'),h('button',{class:'sm',title:'Modifier',onclick:()=>{editIid=i.id;render()}},'✏️'),h('button',{class:'sm',onclick:()=>{gtab='send';F._item=i.id;render()}},'Envoyer'),delBtn('items',i.id))));
+  S.items.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(i=>box.append(h('div',{class:'card row'},icoS(i,fxAfl(i)),h('div',{class:'g'},h('b',{},i.name),' ',h('span',{class:'tag r'+i.rarity},R[i.rarity]),' ',h('span',{class:'tag'},i.kind==='equip'?'🛡️ Équipement':'🧪 Consommable'),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',title:'Mettre aux enchères',onclick:()=>{aucPick=i.id;gtab='auc';animNext=true;render()}},'💰'),h('button',{class:'sm',title:'Modifier',onclick:()=>{editIid=i.id;render()}},'✏️'),h('button',{class:'sm',onclick:()=>{gtab='send';F._item=i.id;render()}},'Envoyer'),delBtn('items',i.id))));
   return splitBox('itm',box,0,nF,S.items.length);
 }
+function aflQuick(){const cs=S.chars.slice();if(!cs.length)return null;
+  const who=h('select',{},h('option',{value:'*'},'Tous les joueurs'),...cs.map(c=>h('option',{value:c.id},(c.name||((S.players.find(p=>p.id===c.pid)||{}).name)||'Personnage'))));
+  return h('div',{class:'card'},h('b',{},'Infliger une affliction maintenant'),h('div',{class:'mut'},'Applique tout de suite l’affliction (animation visible chez le joueur). Retire-la ensuite sur sa fiche ci-dessous.'),who,
+    aflPicker('q',a=>run(async()=>{const t=who.value==='*'?cs:cs.filter(c=>c.id===who.value);for(const c of t)await db.collection('chars').doc(c.id).update({afl:[...(c.afl||[]),a]});flash='Affliction infligée ✔'})))}
 function playersTab(){
-  const box=h('div',{},restBtn(),h('h2',{},'Ajouter un personnage'),inp('pn','Nom du personnage'),
+  const box=h('div',{},restBtn(),aflQuick(),h('h2',{},'Ajouter un personnage'),inp('pn','Nom du personnage'),
     h('button',{class:'pri',onclick:()=>run(async()=>{const n=F.pn.value.trim();if(!n)throw new Error('Donne un nom.');const pid=uid();await db.collection('players').doc(pid).set({name:n});await db.collection('secrets').doc(pid).set({code:newCode()})})},'Ajouter'),
     h('p',{class:'mut'},'Donne à chaque joueur le code de la campagne, le mot de passe, puis le code perso de son personnage (affiché sur sa carte) : seul lui pourra le prendre.'),h('h2',{},'Personnages ('+S.players.length+')'));
   box.append(clearAll('ply','players',S.players,async()=>{for(const c of S.chars.slice())await db.collection('chars').doc(c.id).delete();for(const p of S.players.slice()){try{await db.collection('claims').doc(p.id).delete();await db.collection('secrets').doc(p.id).delete()}catch(e){}}}));
@@ -1698,7 +1771,7 @@ function playerView(){
     const used=c.used||{},eq=c.equipped||{},list=invOf(c,mine).filter(i=>!(i.kind==='equip'&&eq[i.k]));
     const dec=i=>({used:{...used,[i.k]:(used[i.k]||0)+1}});
     const jet=i=>h('button',{class:'sm',onclick:()=>{if(armed!=='j'+i.k){armed='j'+i.k;render();return}armed=null;up(dec(i))}},armed==='j'+i.k?'Confirmer ?':'🗑 Jeter');
-    const cardI=(i,btns)=>h('div',{class:'card row'+(i.rarity===3?' leg':'')},ico(i),h('div',{class:'g'},h('b',{},i.name+' ×'+i.qty),' ',h('span',{class:'tag r'+(i.rarity||0)},R[i.rarity||0]),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),btns);
+    const cardI=(i,btns)=>h('div',{class:'card row'+(i.rarity===3?' leg':'')},icoS(i,fxAfl(i)),h('div',{class:'g'},h('b',{},i.name+' ×'+i.qty),' ',h('span',{class:'tag r'+(i.rarity||0)},R[i.rarity||0]),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ '+i.abil+(i.dur?' · '+i.dur:'')):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),btns);
     const co=list.filter(i=>i.kind!=='equip'),eqp=list.filter(i=>i.kind==='equip');
     box.append(h('h2',{},'🧪 Consommables'));if(!co.length)box.append(h('p',{class:'mut'},'Aucun consommable.'));
     co.forEach(i=>box.append(cardI(i,[h('button',{class:'sm',onclick:()=>useItem(c,i,up)},'✨ Utiliser'),jet(i)])));
@@ -1707,13 +1780,13 @@ function playerView(){
   }else if(ptab==='equip'){
     const eq=c.equipped||{},l=invOf(c,mine).filter(i=>i.kind==='equip'&&eq[i.k]);
     box.append(h('h2',{},'🛡️ Équipement porté'));if(!l.length)box.append(h('p',{class:'mut'},'Rien d’équipé. Équipe un objet depuis ton inventaire.'));
-    l.forEach(i=>box.append(h('div',{class:'card row'},ico(i),h('div',{class:'g'},h('b',{},i.name),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ Capacité (long terme) : '+i.abil):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',onclick:()=>up({equipped:{...eq,[i.k]:false}})},'Retirer'))));
+    l.forEach(i=>box.append(h('div',{class:'card row'},icoS(i,fxAfl(i)),h('div',{class:'g'},h('b',{},i.name),h('div',{class:'mut'},i.desc),i.abil?h('div',{},'✨ Capacité (long terme) : '+i.abil):null,fxText(i.fx)?h('div',{},fxText(i.fx)):null),h('button',{class:'sm',onclick:()=>up({equipped:{...eq,[i.k]:false}})},'Retirer'))));
   }else if(ptab==='foe'){
     const cb=CB();box.append(h('h2',{},'⚔️ Combat'));
     if(!cb.active)box.append(h('p',{class:'mut'},'Aucun combat en cours.'));
     else{const alive=cb.enemies.some((e,k)=>hpOf(cb,k)>0);
       if(!alive)box.append(h('div',{class:'card'},'🏆 Victoire ! Tous les ennemis sont vaincus.'));
-      cb.enemies.forEach((e,k)=>{if((e.afl||[]).length)box.append(h('div',{class:'card'},h('b',{},e.name+' : '),e.afl.map(a=>aflTag(a))))});
+      cb.enemies.forEach((e,k)=>{if((e.afl||[]).length)box.append(h('div',{class:'card'},h('div',{class:'row'},icoA(e,e.afl),h('b',{class:'g'},e.name),h('div',{class:'row',style:'gap:4px'},e.afl.map(a=>aflMini(a))))))});
       box.append(foeWheel(cb),cb.enemies.length>1?h('p',{class:'mut',style:'text-align:center'},'Glisse ou utilise les flèches pour faire tourner la roue.'):null)}
   }else if(ptab==='best'){
     const l=S.enemies.filter(e=>e.seen);box.append(h('h2',{},'📖 Bestiaire'));if(!l.length)box.append(h('p',{class:'mut'},'Tu n’as encore rencontré aucun ennemi.'));
