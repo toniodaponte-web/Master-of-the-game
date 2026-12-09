@@ -653,7 +653,26 @@ details.afd .cnt{font-weight:400;opacity:.7;font-size:12px}
 /* Stockage : si le navigateur le bloque (aperçu isolé, navigation privée), on bascule en mémoire plutôt que de planter */
 const memStore=()=>{const d={};return{getItem:k=>k in d?d[k]:null,setItem:(k,v)=>{d[k]=String(v)},removeItem:k=>{delete d[k]},key:i=>Object.keys(d)[i]||null,get length(){return Object.keys(d).length}}};
 const stor=n=>{try{const s=window[n];s.setItem('__t','1');s.removeItem('__t');return{s,ok:true}}catch(e){return{s:memStore(),ok:false}}};
-const _l=stor('localStorage'),_s=stor('sessionStorage'),LS=_l.s,SS=_s.s,STORAGE_OK=_l.ok;
+const _l=stor('localStorage'),_s=stor('sessionStorage'),SS=_s.s;let LS=_l.s,STORAGE_OK=_l.ok;
+/* Stockage principal : IndexedDB (des centaines de Mo) avec cache mémoire synchrone. Les anciennes données de localStorage (5 Mo max) sont migrées puis supprimées. */
+const KV=(()=>{let db=null,tm=null,bc=null,rdy=null;const map=new Map(),q=new Map(),out={error:'',on:false};
+  const open=()=>new Promise((res,rej)=>{const r=indexedDB.open('grimoire-mj',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'))});
+  const flush=()=>new Promise(res=>{tm=null;if(!db||!q.size)return res(true);const items=[...q];q.clear();
+    const fail=e=>{out.error='Le navigateur refuse d’enregistrer (stockage plein ?). Exporte ta sauvegarde par email puis libère de la place.';items.forEach(([k,v])=>{if(!q.has(k))q.set(k,v)});res(false)};
+    try{const tx=db.transaction('kv','readwrite'),st=tx.objectStore('kv');items.forEach(([k,v])=>v===null?st.delete(k):st.put(v,k));tx.oncomplete=()=>{out.error='';try{bc&&bc.postMessage(items.map(x=>x[0]))}catch(e){}res(true)};tx.onerror=tx.onabort=()=>fail(tx.error)}catch(e){fail(e)}});
+  const sched=()=>{if(!tm)tm=setTimeout(flush,120)};
+  const api={getItem:k=>map.has(k)?map.get(k):null,setItem:(k,v)=>{v=String(v);map.set(k,v);q.set(k,v);sched()},removeItem:k=>{map.delete(k);q.set(k,null);sched()},key:i=>{let n=0;for(const k of map.keys()){if(n++===i)return k}return null},get length(){return map.size}};
+  out.ready=()=>rdy||(rdy=(async()=>{try{if(!window.indexedDB)return;db=await open();
+      await new Promise((res,rej)=>{const tx=db.transaction('kv'),r=tx.objectStore('kv').openCursor();r.onsuccess=()=>{const c=r.result;if(c){map.set(c.key,c.value);c.continue()}};tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+      const mv=[];if(_l.ok){const o=_l.s;for(let i=0;i<o.length;i++){const k=o.key(i);if(k&&(k.startsWith('gdb:')||k.startsWith('g_'))){mv.push(k);if(!map.has(k)){const v=o.getItem(k);map.set(k,v);q.set(k,v)}}}}
+      if(q.size){const okw=await flush();if(!okw)throw new Error('migration')}
+      mv.forEach(k=>{try{_l.s.removeItem(k)}catch(e){}});
+      LS=api;STORAGE_OK=true;out.on=true;
+      try{bc=new BroadcastChannel('grimoire-kv');bc.onmessage=async e=>{const ks=e.data||[];for(const k of ks){const v=await new Promise(r=>{try{const g=db.transaction('kv').objectStore('kv').get(k);g.onsuccess=()=>r(g.result);g.onerror=()=>r(undefined)}catch(x){r(undefined)}});if(v===undefined)map.delete(k);else map.set(k,v);try{dispatchEvent(new StorageEvent('storage',{key:k}))}catch(x){}}}}catch(e){}
+      try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+      addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flush()});
+    }catch(e){db=null;map.clear();q.clear()}})());
+  return out})();
 const HAS_SUBTLE=!!(window.crypto&&crypto.subtle);
 /* SHA-256 / HMAC / PBKDF2 en JavaScript pur : utilisé seulement si crypto.subtle est indisponible (page ouverte hors HTTPS) */
 const SHA=(()=>{const K=[],H0=[];(()=>{let n=2,c=0;while(c<64){let p=true;for(let i=2;i*i<=n;i++)if(n%i===0){p=false;break}if(p){if(c<8)H0[c]=(Math.pow(n,.5)%1)*4294967296|0;K[c]=(Math.pow(n,1/3)%1)*4294967296|0;c++}n++}})();
@@ -882,7 +901,7 @@ const Local=(()=>{
   const rd=(k,d)=>{try{return JSON.parse(LS.getItem(k)||'null')||d}catch(e){return d}},wr=(k,v)=>{try{LS.setItem(k,typeof v==='string'?v:JSON.stringify(v))}catch(e){}};
   const load=p=>{if(Net.mode==='client')return {};try{return JSON.parse(LS.getItem(P+p)||'{}')}catch(e){return {}}};
   const get=p=>mem[p]||(mem[p]=load(p));
-  const save=p=>{if(Net.mode==='client')return;try{LS.setItem(P+p,JSON.stringify(mem[p]))}catch(e){delete mem[p];throw new Error('Stockage du navigateur plein : supprime des images ou exporte ta sauvegarde.')}};
+  const save=p=>{if(Net.mode==='client')return;try{LS.setItem(P+p,JSON.stringify(mem[p]))}catch(e){delete mem[p];throw new Error('Stockage du navigateur plein : supprime des images ou exporte ta sauvegarde par email.')}};
   const fire=p=>(subs[p]||[]).forEach(f=>f());
   const sub=(p,f)=>{(subs[p]=subs[p]||[]).push(f);setTimeout(f,0);return()=>{subs[p]=subs[p].filter(x=>x!==f)}};
   const snapCol=p=>{const o=get(p),docs=Object.keys(o).map(id=>({id,exists:true,data:()=>CL(o[id])}));return{docs,size:docs.length,empty:!docs.length}};
@@ -1107,10 +1126,11 @@ function doRender(){
   pending=false;applyTheme();try{aflScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v36')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v37')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
+  if(KV.error)app.append(h('p',{class:'err'},KV.error));
   if(flash)app.append(h('p',{class:'card'},flash));
   app.append(isAdmin()&&!preview?gmView():playerView());app.append(helpBtn(isAdmin()&&!preview?gtab:ptab));
   if(editPid&&isAdmin()){const m=editModal();if(m)app.append(m)}
@@ -1934,6 +1954,7 @@ function playerView(){
 }
 
 (async()=>{
+  await KV.ready();
   try{const pf=await pickProfile();usr={profiles:async x=>{const n=Local.names(),o={};x.forEach(k=>{if(n[k])o[k]={name:n[k]}});return o}};canEd=!!pf.gm;myId=pf.id;db=Local.db;assets=Local.assets}catch(e){}
   render();if(!db)return;
   sub('world');sub('rolls');sub('recipes');sub('maps');sub('mappieces');sub('mapnotes');sub('enemies');sub('combat');sub('msgs');
