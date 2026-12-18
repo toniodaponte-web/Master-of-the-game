@@ -1039,8 +1039,8 @@ const Local=(()=>{
         pr.on('disconnected',()=>{Net.up=false;rr();try{pr.reconnect()}catch(e){}});
         pr.on('error',e=>{if(e.type==='unavailable-id'){if(fresh){try{pr.destroy()}catch(x){}return ko(Object.assign(new Error('Code déjà pris'),{type:'unavailable-id'}))}
             if(tries++<5){Net.status='Campagne encore occupée, nouvelle tentative…';setTimeout(()=>{try{pr.destroy()}catch(x){}open()},3000)}else ko(new Error('Cette campagne est déjà ouverte ailleurs (autre onglet ou appareil).'))}
-          else{Net.status='Erreur réseau : '+e.type;rr();ko(new Error('Serveur de mise en relation injoignable ('+e.type+').'))}});};
-      open();setTimeout(()=>ko(new Error('Le serveur de mise en relation ne répond pas.')),15000)})};
+          else{Net.status='Serveur injoignable ('+e.type+'), nouvelle tentative…';rr();if(!settled&&net++<4){setTimeout(()=>{try{pr.destroy()}catch(x){}if(!settled)open()},2500*net)}else ko(new Error('Le serveur de mise en relation PeerJS (gratuit) est injoignable pour le moment ('+e.type+'). Ta campagne n’est pas perdue : réessaie dans quelques minutes, ou vérifie ta connexion / ton blocage de pubs ou VPN.'))}});};
+      let net=0;open();setTimeout(()=>ko(new Error('Le serveur de mise en relation ne répond pas. Ta campagne n’est pas perdue : réessaie dans quelques minutes.')),45000)})};
   /* ---- joueur ---- */
   const joinRoom=async(code,uid,name,pw,keyPair)=>{Net.mode='client';Net.code=code;Net.up=false;Net.left=false;Net.keyPair=null;Object.keys(mem).forEach(k=>delete mem[k]);
     if(!await waitPeer())throw new Error('Impossible de charger PeerJS : une connexion internet est nécessaire.');
@@ -1193,7 +1193,7 @@ function doRender(){
   pending=false;ipHide();applyTheme();try{aflScan()}catch(e){}try{tfScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v40')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v41')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
