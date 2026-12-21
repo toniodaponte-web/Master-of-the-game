@@ -870,6 +870,29 @@ body.bkmode .layout>.main.bk::before{transform:translateZ(8px)}
 body.bkmode .anim .pgR{transform-origin:left center}
 .btag{display:none!important}
 }
+
+/* ===== v48 : pages plus grandes, onglets carrés des deux côtés ===== */
+@media (min-width:900px){
+body.bkmode #app{max-width:min(1560px,98vw)!important;padding-left:10px!important;padding-right:10px!important}
+body.bkmode .layout{padding:30px 0 60px!important}
+body.bkmode .navhd,body.bkmode .bcomp,body.bkmode .bstrap,body.bkmode .btag{display:none!important}
+body.bkmode .nav{width:98px!important;padding:0 0 0 16px!important;margin:0!important;gap:9px!important;align-self:flex-start}
+body.bkmode .navR{padding:0 16px 0 0!important;margin-left:-14px!important}
+body.bkmode .layout>.main.bk{margin-left:-14px!important;margin-right:0!important}
+body.bkmode .nav button{width:82px!important;height:76px!important;min-height:76px!important;border-radius:6px 0 0 6px!important;flex-direction:column!important;justify-content:center!important;align-items:center!important;gap:5px!important;padding:6px 3px!important}
+body.bkmode .navR button{border-radius:0 6px 6px 0!important;box-shadow:2px 3px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.55)!important}
+body.bkmode .nav button .lab{flex-direction:column!important;gap:5px!important;align-items:center!important;width:100%!important}
+body.bkmode .nav button .ic svg.i{width:26px!important;height:26px!important}
+body.bkmode .nav button small{font:700 9.5px/1.1 Georgia,serif!important;letter-spacing:.04em!important;text-align:center!important;max-width:74px!important;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.bkmode .nav button.on{transform:translateX(-10px)!important}
+body.bkmode .navR button.on{transform:translateX(10px)!important}
+.spread{min-height:820px}
+.pgL{padding:34px 56px 58px 40px!important}.pgR{padding:34px 40px 58px 56px!important}
+.pgL::before,.pgL::after{left:14px!important;right:36px!important}.pgR::before,.pgR::after{left:36px!important;right:14px!important}
+.spread.one .pgL::before,.spread.one .pgL::after{left:14px!important;right:14px!important}
+.pgt{font-size:42px}.pgt.long{font-size:28px}
+.pg{font-size:16px}
+}
 @media print{body .layout,body .layout>.main{box-shadow:none;background:#fff}}
 @media print{.topbar,.nav{display:none}}
 
@@ -1359,7 +1382,7 @@ function doRender(){
   pending=false;ipHide();applyTheme();try{aflScan()}catch(e){}try{tfScan()}catch(e){}
   const app=$('#app');app.replaceChildren();app.classList.toggle('anim',animNext);animNext=false;
   if(!db){app.append(h('h1',{},emblem(46),'Grimoire du MJ'),h('p',{class:'mut'},'Stockage local indisponible dans ce navigateur (navigation privée ?).'));return}
-  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v47')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
+  app.append(h('div',{class:'row',style:'justify-content:space-between;gap:6px'},h('span',{class:'bx'},isAdmin()?'Maître du jeu':'Aventurier'),h('span',{class:'mut'},'v48')),h('h1',{},emblem(34),W().name||'Grimoire du MJ'));
   app.append(toolbar());
   if(isAdmin())app.append(h('div',{class:'row'},h('span',{class:'mut g'},preview?'Aperçu joueur':'👑 Maître du Jeu'),h('button',{class:'sm',onclick:()=>{preview=!preview;flash='';animNext=true;render()}},preview?'← Retour MJ':'👁 Voir comme joueur')));
   if(err)app.append(h('p',{class:'err'},err));
@@ -1425,13 +1448,13 @@ function bookify(){
        else if(dr-dl>110&&vis(gr).length>cols){vis(gr).slice(0,cols).forEach(c=>gl.append(c))}
        else break}}}
   const tabs=[...lay.querySelectorAll('.nav button')],ix=Math.max(0,tabs.indexOf(on));
+  {const nv=lay.querySelector(':scope>.nav'),bt=[...nv.querySelectorAll('button')],nr=h('nav',{class:'nav navR'});bt.slice(Math.ceil(bt.length/2)).forEach(b=>nr.append(b));lay.append(nr)}
   pgL.append(h('div',{class:'pgno'},'— '+(ix*2+2)+' —'));pgR.append(h('div',{class:'pgno'},'— '+(ix*2+3)+' —'));
   if(!items.slice(k).length)pgR.classList.add('empty');
   const lastL=[...pgL.children].filter(x=>!x.classList.contains('pgno')).pop(),usedL=lastL?lastL.getBoundingClientRect().bottom-pgL.getBoundingClientRect().top:0;
   if(usedL<spread.offsetHeight-300){pgL.classList.add('dec');pgL.insertAdjacentHTML('beforeend',BKFLOWER+BKFEATHER)}
   if(pgR.classList.contains('empty')||pgR.scrollHeight<spread.offsetHeight*.45){pgR.classList.add('dec2')}
-  if(!lay.querySelector(':scope>.bcomp')){lay.append(h('div',{class:'bcomp'}),h('div',{class:'bstrap'}));lay.querySelector('.bcomp').innerHTML='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="37" fill="#b98a3a" stroke="#6c4a16" stroke-width="3"/><circle cx="40" cy="40" r="29" fill="#e2c476" stroke="#8a6420" stroke-width="2"/><g fill="#7d5a1c"><path d="M40 12l5 25-5 3-5-3z"/><path d="M40 68l-5-25 5-3 5 3z" fill="#a67c2c"/><path d="M12 40l25-5 3 5-3 5z" fill="#a67c2c"/><path d="M68 40l-25 5-3-5 3-5z"/></g><circle cx="40" cy="40" r="4" fill="#4b3410"/></svg>'}
-}
+  }
 document.addEventListener('focusout',()=>setTimeout(()=>{if(pending)render()},60));
 const SUBS={};
 const segBar=(items,cur,set)=>h('div',{class:'seg'},items.map(([k,l])=>h('button',{class:cur===k?'on':'',onclick:()=>{set(k);flash='';render()}},l)));
