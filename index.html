@@ -4973,6 +4973,12 @@ const Local = (() => {
         });
     });
   const commit = async (path, id, kind, data) => {
+    /* un objet ne se supprime pas : il est rangé, et reste valable chez les joueurs qui l'ont */
+    if (path === 'items' && kind === 'delete') {
+      if (!get(path)[id]) return;
+      kind = 'update';
+      data = { arch: Date.now() };
+    }
     if (path === 'tradeop' && Net.mode !== 'client') return doTrade(null, id, data);
     const o = get(path),
       old = o[id],
@@ -5207,6 +5213,7 @@ const Local = (() => {
     const items = get('items'),
       ups = {},
       news = [],
+      keep = [] /* objets reçus par le MJ */,
       st = p => ups[p] || (ups[p] = (c => ({ used: { ...(c.used || {}) }, made: { ...(c.made || {}) }, equipped: { ...(c.equipped || {}) }, gold: +c.gold || 0 }))(chars[uidOf(p)]));
     const move = (l, gold, from, to) => {
       const src = from === 'mj' ? [] : bag(from);
@@ -5219,7 +5226,10 @@ const Local = (() => {
           c.used[x.k] = (c.used[x.k] || 0) + x.q;
           if (it.qty <= x.q) delete c.equipped[x.k];
         }
-        if (to === 'mj') continue;
+        if (to === 'mj') {
+          keep.push(it);
+          continue;
+        }
         if (items[x.k]) st(to).made[x.k] = (st(to).made[x.k] || 0) + x.q;
         else {
           /* objet retiré du catalogue : il voyage avec sa propre description */
@@ -5245,6 +5255,12 @@ const Local = (() => {
         const gid = rnd(8);
         made.push(gid);
         await commit('gifts', gid, 'set', g);
+      }
+      for (const { id: _i, k, qty: _q, pid: _p, pname: _n, iid: _d, msg: _m, ts: _t, ...x } of keep) {
+        const has = get('items')[k];
+        if (has) {
+          if (has.arch) await commit('items', k, 'update', { arch: 0 });
+        } else await commit('items', /^[\w-]{1,120}$/.test(k) && !(k in {}) ? k : rnd(8), 'set', { kind: 'conso', rarity: 0, desc: '', abil: '', fx: [], img: '', ...x });
       }
     } catch (e) {
       for (const g of made) if (get('gifts')[g]) await commit('gifts', g, 'delete').catch(() => {});
@@ -6430,7 +6446,7 @@ function menuRow() {
       f,
     );
   }
-  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v58'));
+  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v59'));
   return row;
 }
 const helpKey = () => (isAdmin() && !preview ? gtab : ptab);
@@ -6617,7 +6633,10 @@ const sub = (n, cb) =>
   db.collection(n).onSnapshot(
     s => {
       S[n] = s.docs.map(d => ({ id: d.id, ...d.data() }));
-      if (n === 'items') S.items.forEach(autoFx);
+      if (n === 'items') {
+        S.items.forEach(autoFx);
+        vaultSync();
+      }
       cb && cb();
       snapRender();
     },
@@ -7070,7 +7089,7 @@ const segBar = (items, cur, set) =>
       ),
     ),
   );
-function splitBox(key, box, a, b, nList, force) {
+function splitBox(key, box, a, b, nList, force, extra) {
   const ch = [...box.children],
     form = ch.slice(a, b),
     list = ch.slice(b);
@@ -7080,11 +7099,12 @@ function splitBox(key, box, a, b, nList, force) {
     [
       ['list', 'Liste (' + nList + ')'],
       ['new', 'Créer'],
+      ...(extra ? [extra] : []),
     ],
     m,
     k => (SUBS[key] = k),
   );
-  (m === 'list' ? form : list).forEach(n => (n.style.display = 'none'));
+  (m === 'list' ? form : m === 'new' ? list : ch.slice(a)).forEach(n => (n.style.display = 'none'));
   box.insertBefore(seg, ch[a] || null);
   return box;
 }
@@ -7218,7 +7238,7 @@ function homeHub(tabs, set, gm, c) {
   const cnt = k =>
     gm
       ? {
-          items: S.items.length,
+          items: cat().length,
           players: S.players.length,
           best: S.enemies.length,
           recipes: S.recipes.length,
@@ -7308,7 +7328,7 @@ const HELP = {
   tf: 'Crée une transformation (bonus, aura animée) puis donne-la à un joueur. Tu l’actives quand tu veux.',
   home: 'Voici toutes les pages disponibles. Suis l’étape proposée en haut pour avancer pas à pas.',
   world: 'Donne un nom et une description à ton univers : tes joueurs les verront.',
-  items: 'Crée des objets (onglet « Créer ») puis retrouve-les dans « Liste ». Tu peux les offrir ou les mettre aux enchères.',
+  items: 'Crée des objets (onglet « Créer ») puis retrouve-les dans « Liste ». Les offrir, les échanger ou les vendre ne les retire jamais. « Coffre » garde les objets rangés et ceux de tes autres campagnes.',
   players: 'Ajoute des personnages et donne leur code perso aux joueurs. Ils peuvent ensuite le changer.',
   send: 'Choisis un objet et un joueur, puis envoie.',
   best: 'Crée des ennemis, lance un combat et applique des afflictions.',
@@ -8150,7 +8170,7 @@ function recipesTab() {
     'select',
     {},
     h('option', { value: '__new__' }, '✨ Nouvel objet (créé ici)'),
-    S.items.map(i => h('option', { value: i.id }, 'Existant : ' + i.emoji + ' ' + i.name)),
+    cat().map(i => h('option', { value: i.id }, 'Existant : ' + i.emoji + ' ' + i.name)),
   );
   const ks = h(
     'select',
@@ -8188,7 +8208,7 @@ function recipesTab() {
     nb.style.display = 'none';
   }
   const rq = inp('rq', 'Quantité fabriquée', er ? er.rq : '1', 'input', 'number');
-  const opt = [h('option', { value: '' }, '— aucun —'), S.items.map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name))];
+  const opt = [h('option', { value: '' }, '— aucun —'), cat().map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name))];
   const slots = ingSel.map((x, i) => {
     const it = S.items.find(z => z.id === x.iid),
       q = h('input', { type: 'number', min: 1, value: x.q, style: 'width:80px;margin:0' });
@@ -8232,8 +8252,8 @@ function recipesTab() {
           'div',
           { class: 'card' },
           h('b', {}, 'Choisis un objet de ton catalogue'),
-          S.items.length
-            ? S.items.map(it =>
+          cat().length
+            ? cat().map(it =>
                 h(
                   'button',
                   {
@@ -10268,7 +10288,159 @@ const bagOf = p => {
       )
     : [];
 };
-const catalog = () => S.items.map(i => ({ ...i, k: i.id, qty: 99 })).sort((a, b) => a.name.localeCompare(b.name));
+/* ===== Coffre du MJ : tous ses objets, toutes campagnes confondues, gardés dans ce navigateur =====
+   Une clé par objet (g_vault:<id>). Rien n'en est jamais effacé par le site. */
+const VK = 'g_vault:';
+const cat = () => S.items.filter(i => !i.arch);
+const vaultKeys = () => {
+  const o = [];
+  for (let i = 0; i < LS.length; i++) {
+    const k = LS.key(i);
+    if (k && k.startsWith(VK)) o.push(k);
+  }
+  return o;
+};
+const vaultRead = k => {
+  try {
+    const x = JSON.parse(LS.getItem(k));
+    return x && x.name ? { ...x, id: k.slice(VK.length) } : null;
+  } catch (e) {
+    return null;
+  }
+};
+/* objet tel qu'enregistré : sans les effets déduits du texte ni l'état « rangé » */
+const rawItem = ({ id, autoFx: a, arch, ...i }) => ({ ...i, fx: (i.fx || []).filter(e => !(a || []).includes(e)) });
+const vPrev = new Map();
+let vSeed = false;
+function vaultSync() {
+  if (!isAdmin()) return;
+  try {
+    if (!vSeed) {
+      /* première fois : on ramasse les objets de toutes les campagnes de cet appareil */
+      vSeed = true;
+      const ks = [];
+      for (let i = 0; i < LS.length; i++) {
+        const k = LS.key(i);
+        if (k && /^gdb:[^:]+:items$/.test(k)) ks.push(k);
+      }
+      for (const k of ks) {
+        const o = JSON.parse(LS.getItem(k) || '{}');
+        for (const id in o)
+          if (o[id] && o[id].name && !LS.getItem(VK + id)) {
+            const { arch, ...x } = o[id];
+            LS.setItem(VK + id, JSON.stringify(x));
+          }
+      }
+    }
+    for (const i of S.items) {
+      const j = JSON.stringify(rawItem(i)),
+        p = vPrev.get(i.id);
+      /* une vieille campagne qu'on rouvre n'écrase pas une version plus récente */
+      if (p === undefined ? !LS.getItem(VK + i.id) : p !== j) LS.setItem(VK + i.id, j);
+      vPrev.set(i.id, j);
+    }
+  } catch (e) {
+    console.error(e);
+  }
+}
+/* objets supprimés autrefois mais encore chez un joueur : on les recrée dans le coffre */
+async function itemRescue() {
+  for (const g of S.gifts) {
+    if (!g.iid || !g.name || S.items.some(i => i.id === g.iid)) continue;
+    const d = db.collection('items').doc(g.iid);
+    if ((await d.get()).exists) continue;
+    const old = vaultRead(VK + g.iid);
+    await d.set({
+      ...(old ? rawItem(old) : { name: g.name, emoji: g.emoji || '🎁', desc: g.desc || '', rarity: g.rarity || 0, kind: g.kind || 'conso', abil: g.abil || '', dur: g.dur || '', fx: g.fx || [], img: g.img || '' }),
+      arch: Date.now(),
+    });
+  }
+}
+const vaultList = () => {
+  const have = new Set(S.items.map(i => i.id));
+  return [
+    ...S.items.filter(i => i.arch),
+    ...vaultKeys()
+      .filter(k => !have.has(k.slice(VK.length)))
+      .map(vaultRead)
+      .filter(Boolean)
+      .map(i => ({ ...i, ext: true })),
+  ].sort((a, b) => a.name.localeCompare(b.name));
+};
+let vQ = '';
+function vaultBox(l) {
+  const back = i =>
+    run(async () => {
+      if (i.ext) {
+        const { ext, ...x } = i;
+        await db.collection('items').doc(i.id).set(rawItem(x));
+      } else await db.collection('items').doc(i.id).update({ arch: 0 });
+      flash = i.name + ' est de retour dans le catalogue ✔';
+    });
+  const pf = h('input', { type: 'file', accept: '.json,application/json', style: 'display:none' });
+  pf.onchange = () =>
+    run(async () => {
+      const f = pf.files[0];
+      if (!f) return;
+      let j;
+      try {
+        j = JSON.parse(await f.text());
+      } catch (e) {
+        throw new Error('Ce fichier est illisible.');
+      }
+      /* accepte aussi une sauvegarde de campagne : on n'en prend que les objets */
+      const o = j && (j.coffre || (j.data && j.data.items));
+      if (!o || typeof o !== 'object') throw new Error('Ce fichier ne contient pas d’objets.');
+      let n = 0;
+      for (const id in o)
+        if (/^[\w-]{1,120}$/.test(id) && o[id] && typeof o[id].name === 'string' && !LS.getItem(VK + id)) {
+          LS.setItem(VK + id, JSON.stringify(rawItem(o[id])));
+          n++;
+        }
+      flash = n ? n + (n > 1 ? ' objets ajoutés' : ' objet ajouté') + ' au coffre ✔' : 'Tous ces objets sont déjà dans ton coffre.';
+    });
+  const q = _nz(vQ),
+    shown = q ? l.filter(i => _nz(i.name).includes(q)) : l;
+  return [
+    h('h2', {}, 'Coffre'),
+    h('p', { class: 'mut' }, 'Tes objets rangés et ceux de tes autres campagnes. Rien n’est jamais effacé d’ici.'),
+    l.length > 12 ? h('div', { class: 'nodraft' }, h('input', { placeholder: 'Chercher un objet…', value: vQ, onchange: e => ((vQ = e.target.value), render()) })) : null,
+    l.length ? null : h('p', { class: 'mut' }, 'Tous tes objets sont déjà dans le catalogue de cette campagne.'),
+    itemGrid(shown, i => itemTile(i, { badge: i.ext ? 'Autre campagne' : 'Rangé', acts: () => [pbtn('Remettre au catalogue', () => back(i), { pri: 1 })] })),
+    h(
+      'div',
+      { class: 'card' },
+      h('b', {}, 'Copie de sécurité'),
+      h('p', { class: 'mut' }, 'Le coffre vit dans ce navigateur. Garde une copie de tous tes objets au cas où tu changes d’appareil ou effaces ses données.'),
+      pf,
+      h(
+        'div',
+        { class: 'row trb' },
+        h(
+          'button',
+          {
+            class: 'pri',
+            onclick: () => {
+              const o = {};
+              for (const k of vaultKeys()) o[k.slice(VK.length)] = JSON.parse(LS.getItem(k));
+              const a = h('a', {
+                href: URL.createObjectURL(new Blob([JSON.stringify({ grimoire: 2, coffre: o })], { type: 'application/json' })),
+                download: 'coffre-objets-' + new Date().toISOString().slice(0, 10) + '.json',
+              });
+              document.body.append(a);
+              a.click();
+              a.remove();
+              setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+            },
+          },
+          'Télécharger mes objets',
+        ),
+        h('button', { onclick: () => pf.click() }, 'Importer'),
+      ),
+    ),
+  ].filter(Boolean);
+}
+const catalog = () => cat().map(i => ({ ...i, k: i.id, qty: 99 })).sort((a, b) => a.name.localeCompare(b.name));
 const trWait = me => S.trades.filter(t => t.st === 'open' && t.turn === me);
 const trSend = (id, d) => db.collection('tradeop').doc(id).set(d);
 /* vu depuis « me » : ce que je reçois, ce que je donne */
@@ -11060,7 +11232,7 @@ function aucTab(gm, c) {
       'select',
       {},
       h('option', { value: '' }, '— Choisir un objet du catalogue —'),
-      S.items
+      cat()
         .slice()
         .sort((x, y) => x.name.localeCompare(y.name))
         .map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name)),
@@ -11373,6 +11545,7 @@ function eqSync(ms = 60) {
     eqT = 0;
     eqReady = true;
     try {
+      await itemRescue();
       for (const c of S.chars) {
         const want = eqFx(c, 'hpmax').reduce((s, e) => s + (+e.v || 0), 0) + eqTf(c).reduce((s, t) => s + (+t.hp || 0), 0),
           had = c.eqhp || { w: 0, a: 0 };
@@ -13280,13 +13453,12 @@ function itemsTab() {
       },
       'Ajouter au catalogue',
     ),
-    h('h2', {}, 'Catalogue (' + S.items.length + ')'),
+    h('h2', {}, 'Catalogue (' + cat().length + ')'),
   );
   const nF = box.children.length;
-  box.append(clearAll('itm', 'items', S.items));
   box.append(
     itemGrid(
-      S.items.slice().sort((a, b) => a.name.localeCompare(b.name)),
+      cat().sort((a, b) => a.name.localeCompare(b.name)),
       i =>
         itemTile(i, {
           acts: () => [
@@ -13310,12 +13482,20 @@ function itemsTab() {
               render();
             }),
             dupBtn(i),
-            pbtn('🗑 Supprimer', () => run(() => db.collection('items').doc(i.id).delete()), { conf: 1 }),
+            pbtn('Ranger au coffre', () =>
+              run(async () => {
+                await db.collection('items').doc(i.id).delete();
+                flash = i.name + ' est rangé dans ton coffre.';
+              }),
+            ),
           ],
         }),
     ),
   );
-  return splitBox('itm', box, 0, nF, S.items.length);
+  const vl = vaultList(),
+    out = splitBox('itm', box, 0, nF, cat().length, null, ['vault', 'Coffre (' + vl.length + ')']);
+  if (SUBS.itm === 'vault') out.append(...vaultBox(vl));
+  return out;
 }
 function aflQuick() {
   const cs = S.chars.slice();
@@ -13565,11 +13745,11 @@ function playersTab() {
   return box;
 }
 function sendTab() {
-  if (!S.items.length || !S.players.length) return h('p', { class: 'mut' }, 'Crée d’abord au moins un objet et un personnage.');
+  if (!cat().length || !S.players.length) return h('p', { class: 'mut' }, 'Crée d’abord au moins un objet et un personnage.');
   const si = h(
     'select',
     {},
-    S.items.map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name)),
+    cat().map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name)),
   );
   if (F._item) si.value = F._item;
   const sp = h(
@@ -14097,7 +14277,7 @@ function playerView() {
   } catch (e) {}
   sub('items');
   sub('players');
-  sub('roles');
+  sub('roles', vaultSync);
   sub('gmnotes');
   sub('tfs');
   sub('npcs');
