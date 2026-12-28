@@ -3586,7 +3586,19 @@ body.printing{background:#fbf4e6!important}
 .dlg.dlg h2{font:400 26px/1.2 var(--head);color:var(--text);letter-spacing:0;text-transform:none;border:0;padding:0}
 /* ===== MJ dans la peau d'un joueur ===== */
 .asbar{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 auto;max-width:1500px;scrollbar-width:none}.asbar button{flex:none;width:auto;margin:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;white-space:nowrap}.asbar button.pri{padding:6px 14px}.asbar .av{width:30px!important;height:30px!important;margin:0;flex:none;font-size:20px}.asbar .av svg.i{width:26px;height:26px;margin:0}.asbar button.on{background:var(--encre);color:#fbf4e6;border-color:#fbf4e6}
-.asb{min-height:34px!important;vertical-align:middle}
+button.asb{all:unset;cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:40px;vertical-align:middle;text-decoration:underline;text-decoration-color:var(--edge2);text-underline-offset:4px}button.asb:focus-visible{outline:2px solid var(--encre);outline-offset:3px;border-radius:6px}
+.pcg{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;margin:10px 0 20px}
+button.pct{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%;height:auto;margin:0;padding:14px 8px 12px;white-space:normal;text-align:center;border-radius:16px}.pct .av{width:72px!important;height:72px!important;border-radius:50%;object-fit:cover;margin:0 0 6px;font-size:40px;display:flex;align-items:center;justify-content:center}.pct .av svg.i{width:62px;height:62px;margin:0;color:var(--encre)}.pct b{font:400 18px/1.2 var(--head);overflow-wrap:anywhere}.pct small{font-size:12px;font-weight:500;color:var(--soft)}
+/* fenêtre du joueur */
+#gmback{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;filter:blur(5px) brightness(.45);transform:scale(1.02)}
+body.asw{cursor:pointer}body.asw #app{cursor:auto;max-width:min(1400px,calc(100vw - 24px))!important;margin:12px auto 32px!important;padding:0 10px 14px!important;background:linear-gradient(#1b3a33,#122b26);border-radius:24px;box-shadow:0 0 0 1px rgba(251,244,230,.22),0 30px 90px rgba(0,0,0,.6);animation:none}
+@media (min-width:900px){body.asw #app{max-width:min(1400px,calc(100vw - 72px))!important;margin:28px auto 48px!important;padding:0 18px 20px!important}}
+body.asw #app.anim .winb~*{animation:winin .3s cubic-bezier(.2,.9,.3,1)}@keyframes winin{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.winb{position:sticky;top:0;z-index:40;margin:0 -10px;padding:10px 10px 4px 16px;background:#1b3a33;border-radius:24px 24px 0 0;color:#fbf4e6}@media (min-width:900px){.winb{margin:0 -18px;padding:12px 18px 4px 24px}}
+.wint{display:flex;align-items:center;gap:12px}.wint .av{width:44px!important;height:44px!important;margin:0;flex:none}.wint .av svg.i{width:38px;height:38px;margin:0;color:#fbf4e6}.wint b{display:block;font:400 23px/1.15 var(--head);overflow:hidden;text-overflow:ellipsis}.wint small{opacity:.75;font-size:13px}.wint .g{flex:1;min-width:0}
+button.winx{all:unset;cursor:pointer;flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(251,244,230,.14);color:#fbf4e6}button.winx:hover{background:rgba(251,244,230,.26)}button.winx:focus-visible{outline:2px solid #fbf4e6}.winx svg.i{width:20px;height:20px;margin:0}
+body.asw .asbar{padding:6px 4px;margin:0}
+@media (prefers-reduced-motion:reduce){body.asw #app .winb~*{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -6513,7 +6525,7 @@ function menuRow() {
       f,
     );
   }
-  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v61'));
+  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v62'));
   return row;
 }
 const helpKey = () => (isAdmin() && !preview ? gtab : ptab);
@@ -6656,7 +6668,24 @@ const isAdmin = () => canEd || roleOf(myId) === 'admin';
 /* personnage que le MJ a ouvert (vue joueur) */
 let asPid = null;
 const myChar = () => (asPid && preview && isAdmin() ? S.chars.find(c => c.pid === asPid) : S.chars.find(c => c.id === myId));
+let gmY = 0;
+/* image figée et floutée de la page du MJ, derrière la fenêtre */
+function gmBackdrop() {
+  if ($('#gmback')) return;
+  gmY = scrollY;
+  const a = $('#app'),
+    cs = getComputedStyle(a),
+    c = a.cloneNode(true);
+  c.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+  c.querySelectorAll('.bnav,.hmenu,.asbar,dialog,.mbox').forEach(e => e.remove());
+  c.removeAttribute('id');
+  c.className = '';
+  c.style.cssText = `width:${a.offsetWidth}px;padding:${cs.padding};margin:${-gmY}px auto 0;box-sizing:border-box`;
+  const b = h('div', { id: 'gmback', 'aria-hidden': 'true', inert: '' }, c);
+  a.before(b);
+}
 async function playAs(pid, tab) {
+  if (!asPid) gmBackdrop();
   await run(async () => {
     /* personnage jamais pris : on lui ouvre une fiche, que le joueur récupérera telle quelle */
     if (!S.chars.some(c => c.pid === pid))
@@ -6671,14 +6700,66 @@ async function playAs(pid, tab) {
   });
 }
 const gmBack = () => {
+  const win = !!asPid;
   preview = false;
   asPid = null;
   TR = TR0();
   flash = '';
-  animNext = true;
+  animNext = !win;
+  if ($('#gmback')) $('#gmback').remove();
   render();
-  scrollTo(0, 0);
+  /* on revient là où on en était dans la liste */
+  requestAnimationFrame(() => requestAnimationFrame(() => scrollTo(0, win ? gmY : 0)));
 };
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && asPid && preview && !ip.el && !document.querySelector('dialog[open]') && !WB.fs) gmBack();
+});
+document.addEventListener('click', e => {
+  if (asPid && preview && (e.target === document.body || e.target === document.documentElement)) gmBack();
+});
+/* barre de titre de la fenêtre */
+function winBar() {
+  const p = S.players.find(x => x.id === asPid) || { name: '?' };
+  return [
+    h(
+    'div',
+    { class: 'winb' },
+    h(
+      'div',
+      { class: 'wint' },
+      avOf(S.chars.find(c => c.pid === asPid) || {}, p),
+      h('div', { class: 'g' }, h('b', {}, p.name), h('small', {}, 'Interface du joueur')),
+      h('button', { class: 'winx', title: 'Fermer', 'aria-label': 'Fermer', onclick: gmBack }, '✕'),
+    )),
+    S.players.length > 1
+      ? h(
+          'div',
+          { class: 'asbar', role: 'group', 'aria-label': 'Changer de personnage' },
+          S.players
+            .filter(x => x.id !== asPid)
+            .map(x => h('button', { onclick: () => playAs(x.id) }, avOf(S.chars.find(c => c.pid === x.id) || {}, x), x.name)),
+        )
+      : null,
+  ].filter(Boolean);
+}
+/* portraits à toucher, en haut de l'onglet Joueurs */
+function charGrid() {
+  if (!S.players.length) return null;
+  return h(
+    'div',
+    { class: 'pcg' },
+    S.players.map(p => {
+      const c = S.chars.find(x => x.pid === p.id);
+      return h(
+        'button',
+        { type: 'button', class: 'pct', title: 'Ouvrir ' + p.name, onclick: () => playAs(p.id) },
+        avOf(c || {}, p),
+        h('b', {}, p.name),
+        h('small', {}, c ? (c.cls ? c.cls + ' · ' : '') + 'PV ' + (c.hp ?? '?') + '/' + (c.hpmax ?? '?') : 'Non pris'),
+      );
+    }),
+  );
+}
 /* barre du MJ : passer d'un joueur à l'autre */
 function asBar() {
   const cur = (myChar() || {}).pid;
@@ -6969,15 +7050,17 @@ function doRender() {
     );
     return;
   }
-  const gm = isAdmin() && !preview;
+  const gm = isAdmin() && !preview,
+    win = isAdmin() && preview && !!asPid;
+  document.body.classList.toggle('asw', win);
   app.replaceChildren(
-    headBar(),
-    menuOpen ? menuRow() : null,
-    helpOpen ? helpBox(helpKey()) : null,
+    ...(win ? winBar() : [headBar()]),
+    menuOpen && !win ? menuRow() : null,
+    helpOpen && !win ? helpBox(helpKey()) : null,
     err ? h('p', { class: 'err', role: 'alert' }, err) : null,
     KV.error ? h('p', { class: 'err', role: 'alert' }, KV.error) : null,
     flash ? h('p', { class: 'flash', role: 'status' }, flash) : null,
-    isAdmin() && preview ? asBar() : null,
+    isAdmin() && preview && !win ? asBar() : null,
     gm ? gmView() : playerView(),
   );
   if (editPid && isAdmin()) {
@@ -13669,6 +13752,7 @@ function playersTab() {
   const box = h(
     'div',
     {},
+    ...(S.players.length ? [h('p', { class: 'mut' }, 'Touche un personnage pour ouvrir son interface.'), charGrid()] : []),
     restBtn(),
     aflQuick(),
     h('h2', {}, 'Ajouter un personnage'),
@@ -13693,7 +13777,7 @@ function playersTab() {
       { class: 'mut' },
       'Donne à chaque joueur le code de la campagne, le mot de passe, puis le code perso de son personnage (affiché sur sa carte) : seul lui pourra le prendre.',
     ),
-    h('h2', {}, 'Personnages (' + S.players.length + ')'),
+    h('h2', {}, 'Gérer les personnages (' + S.players.length + ')'),
   );
   box.append(
     clearAll('ply', 'players', S.players, async () => {
@@ -13724,9 +13808,7 @@ function playersTab() {
                   style: 'width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:8px',
                 })
               : null,
-            h('b', {}, '🧙 ' + p.name),
-            ' ',
-            h('button', { class: 'sm asb', onclick: () => playAs(p.id) }, 'Ouvrir'),
+            h('button', { type: 'button', class: 'asb', title: 'Ouvrir ' + p.name, onclick: () => playAs(p.id) }, '🧙 ' + p.name),
             ' ',
             h(
               'button',
