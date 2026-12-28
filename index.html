@@ -3584,6 +3584,9 @@ body.printing{background:#fbf4e6!important}
 /* ===== Quitter ===== */
 .dlg h2{margin:0 0 14px}.qopt{display:flex!important;align-items:center;gap:14px;width:100%;text-align:left;padding:14px;margin:0 0 10px;height:auto;white-space:normal}.qopt svg.i{width:40px;height:40px;margin:0;flex:none;color:var(--encre)}.qopt b,.qopt small{display:block}.qopt small{font-weight:400;line-height:1.4;color:var(--soft);margin-top:2px}
 .dlg.dlg h2{font:400 26px/1.2 var(--head);color:var(--text);letter-spacing:0;text-transform:none;border:0;padding:0}
+/* ===== MJ dans la peau d'un joueur ===== */
+.asbar{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 auto;max-width:1500px;scrollbar-width:none}.asbar button{flex:none;width:auto;margin:0;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 14px 6px 8px;white-space:nowrap}.asbar button.pri{padding:6px 14px}.asbar .av{width:30px!important;height:30px!important;margin:0;flex:none;font-size:20px}.asbar .av svg.i{width:26px;height:26px;margin:0}.asbar button.on{background:var(--encre);color:#fbf4e6;border-color:#fbf4e6}
+.asb{min-height:34px!important;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -4985,6 +4988,7 @@ const Local = (() => {
       data = { arch: Date.now() };
     }
     if (path === 'tradeop' && Net.mode !== 'client') return doTrade(null, id, data);
+    if (path === 'setcode' && Net.mode !== 'client') return doSetCode(null, id, (data || {}).code);
     if (path === 'leaveop' && Net.mode !== 'client') return doLeave(myId);
     const o = get(path),
       old = o[id],
@@ -5124,7 +5128,7 @@ const Local = (() => {
   };
   const doSetCode = async (uid, pid, code) => {
     const cl = get('claims')[pid];
-    if (!cl || cl.uid !== uid) throw new Error('Ce personnage n’est pas le tien.');
+    if (uid !== null && role(uid) !== 'admin' && (!cl || cl.uid !== uid)) throw new Error('Ce personnage n’est pas le tien.');
     code = String(code || '')
       .trim()
       .toUpperCase()
@@ -5139,7 +5143,7 @@ const Local = (() => {
     const chars = get('chars'),
       own = (chars[uid === null ? myId : uid] || {}).pid,
       adm = uid === null || role(uid) === 'admin',
-      me = adm && (d.me === 'mj' || !own) ? 'mj' : own;
+      me = adm ? (d.me && d.me !== 'mj' && Object.values(chars).some(c => c.pid === d.me) ? d.me : d.me === 'mj' || !own ? 'mj' : own) : own;
     if (!me) throw new Error('Prends d’abord un personnage.');
     const uidOf = p => Object.keys(chars).find(u => chars[u].pid === p),
       bag = p => {
@@ -6509,7 +6513,7 @@ function menuRow() {
       f,
     );
   }
-  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v60'));
+  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v61'));
   return row;
 }
 const helpKey = () => (isAdmin() && !preview ? gtab : ptab);
@@ -6544,7 +6548,8 @@ function headBar() {
             title: preview ? 'Retour MJ' : 'Voir comme joueur',
             'aria-pressed': String(preview),
             onclick: () => {
-              preview = !preview;
+              if (preview) return gmBack();
+              preview = true;
               flash = '';
               animNext = true;
               render();
@@ -6648,7 +6653,44 @@ const W = () => S.world.find(d => d.id === 'main') || {},
   TH = () => S.world.find(d => d.id === 'theme') || {};
 const roleOf = i => (S.roles.find(r => r.id === i) || {}).role;
 const isAdmin = () => canEd || roleOf(myId) === 'admin';
-const myChar = () => S.chars.find(c => c.id === myId);
+/* personnage que le MJ a ouvert (vue joueur) */
+let asPid = null;
+const myChar = () => (asPid && preview && isAdmin() ? S.chars.find(c => c.pid === asPid) : S.chars.find(c => c.id === myId));
+async function playAs(pid, tab) {
+  await run(async () => {
+    /* personnage jamais pris : on lui ouvre une fiche, que le joueur récupérera telle quelle */
+    if (!S.chars.some(c => c.pid === pid))
+      await db.collection('chars').doc('libre_' + pid).set({ pid, hp: 10, hpmax: 10, gold: 0, stats: {}, used: {} });
+    if (!preview) ptab = tab || 'sheet';
+    preview = true;
+    asPid = pid;
+    TR = TR0();
+    flash = '';
+    animNext = true;
+    scrollTo(0, 0);
+  });
+}
+const gmBack = () => {
+  preview = false;
+  asPid = null;
+  TR = TR0();
+  flash = '';
+  animNext = true;
+  render();
+  scrollTo(0, 0);
+};
+/* barre du MJ : passer d'un joueur à l'autre */
+function asBar() {
+  const cur = (myChar() || {}).pid;
+  return h(
+    'div',
+    { class: 'asbar', role: 'group', 'aria-label': 'Personnages' },
+    h('button', { class: 'pri', onclick: gmBack }, 'Retour MJ'),
+    S.players.map(p =>
+      h('button', { class: p.id === cur ? 'on' : '', 'aria-pressed': String(p.id === cur), onclick: () => playAs(p.id) }, avOf(S.chars.find(c => c.pid === p.id) || {}, p), p.name),
+    ),
+  );
+}
 function h(t, p, ...k) {
   const e = document.createElement(t);
   for (const a in p || {}) {
@@ -6795,7 +6837,7 @@ let rq = 0,
   animNext = true,
   pressing = false,
   lastView = '';
-const viewKey = () => (isAdmin() && !preview ? 'g:' + gtab : 'p:' + ptab);
+const viewKey = () => (isAdmin() && !preview ? 'g:' + gtab : 'p:' + ptab + (asPid ? '@' + asPid : ''));
 function render() {
   eqSync();
   if (rq || !booted) return;
@@ -6935,6 +6977,7 @@ function doRender() {
     err ? h('p', { class: 'err', role: 'alert' }, err) : null,
     KV.error ? h('p', { class: 'err', role: 'alert' }, KV.error) : null,
     flash ? h('p', { class: 'flash', role: 'status' }, flash) : null,
+    isAdmin() && preview ? asBar() : null,
     gm ? gmView() : playerView(),
   );
   if (editPid && isAdmin()) {
@@ -8213,7 +8256,7 @@ function craftTab(c, mine, up) {
                 (r.ing || []).forEach(x => (used[x.iid] = (used[x.iid] || 0) + x.q));
                 made[r.rid] = (made[r.rid] || 0) + r.rq;
                 await forgeAnim(res, r.kind === 'lourd');
-                await db.collection('chars').doc(myId).update({ used, made });
+                await db.collection('chars').doc(c.id).update({ used, made });
               }),
           },
           '🔨 Fabriquer',
@@ -11556,11 +11599,11 @@ function aucTab(gm, c) {
               if (v > gold) throw new Error('Tu n’as que ' + gold + ' 🪙.');
               await db
                 .collection('bids')
-                .doc(a.aid + '_' + myId)
+                .doc(a.aid + '_' + c.id)
                 .set({
                   aid: a.aid,
                   pid: c.pid,
-                  uid: myId,
+                  uid: c.id,
                   name: (S.players.find(p => p.id === c.pid) || {}).name || '?',
                   amt: v,
                   ts: Date.now(),
@@ -13683,6 +13726,8 @@ function playersTab() {
               : null,
             h('b', {}, '🧙 ' + p.name),
             ' ',
+            h('button', { class: 'sm asb', onclick: () => playAs(p.id) }, 'Ouvrir'),
+            ' ',
             h(
               'button',
               {
@@ -13947,6 +13992,7 @@ function playerView() {
   const c = myChar(),
     me = c && S.players.find(p => p.id === c.pid);
   if (!myId) return h('p', { class: 'mut' }, 'Identification impossible : ouvre le lien en étant connecté.');
+  if (!me && isAdmin()) return h('p', { class: 'mut' }, S.players.length ? 'Choisis un personnage ci-dessus pour ouvrir ses pages.' : 'Crée d’abord un personnage dans l’onglet Joueurs.');
   if (!me) {
     if (W().desc) box.append(h('p', { class: 'mut' }, W().desc));
     box.append(h('h2', {}, 'Qui es-tu ?'));
@@ -14033,7 +14079,7 @@ function playerView() {
       ),
     );
   if (['home', 'inv'].includes(ptab)) box.append(...[tradeNotice(me.id)].filter(Boolean));
-  const up = o => run(() => db.collection('chars').doc(myId).update(o));
+  const up = o => run(() => db.collection('chars').doc(c.id).update(o));
   if (ptab === 'home') box.append(homeHub(NAV, k => (ptab = k), false, c));
   else if (ptab === 'sheet') {
     const bon = bonuses(c, mine);
