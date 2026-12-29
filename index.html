@@ -3599,6 +3599,12 @@ body.asw #app.anim .winb~*{animation:winin .3s cubic-bezier(.2,.9,.3,1)}@keyfram
 button.winx{all:unset;cursor:pointer;flex:none;width:46px;height:46px;display:flex;align-items:center;justify-content:center;border-radius:14px;background:rgba(251,244,230,.14);color:#fbf4e6}button.winx:hover{background:rgba(251,244,230,.26)}button.winx:focus-visible{outline:2px solid #fbf4e6}.winx svg.i{width:20px;height:20px;margin:0}
 body.asw .asbar{padding:6px 4px;margin:0}
 @media (prefers-reduced-motion:reduce){body.asw #app .winb~*{animation:none!important}}
+/* ===== Import ===== */
+.imp{width:min(560px,calc(100vw - 28px));max-height:88vh;overflow-y:auto}.imp h3{font:400 19px/1.3 var(--head);margin:18px 0 8px;color:var(--text)}.imp textarea{min-height:96px;font-size:16px}
+.impk{border-top:1px solid var(--edge2);padding:10px 0}.impk summary,.impw summary{cursor:pointer;min-height:32px;display:list-item}.impl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.impl .tag{margin:0}.impw{background:#fbeed2;color:#5a3d0c;border-radius:12px;padding:10px 14px;margin:10px 0}.impw p{margin:6px 0;font-size:14px;color:inherit}.impd{display:block;margin:12px 0;font-weight:600}.impd select{margin-top:6px}
+.imp .dlgb{flex-wrap:wrap}
+.dlg .mut{color:var(--soft)!important}.imp .dlgb{position:sticky;bottom:-22px;background:#fff;margin:12px -4px -22px;padding:12px 4px 22px;z-index:2}
+.row.ings{display:flex;flex-wrap:nowrap;gap:8px;margin:8px 0;align-items:center}.ings>.g{flex:1;min-width:0;margin:0;overflow-wrap:anywhere}.ings>input{width:58px!important;flex:none;margin:0;padding-left:8px;padding-right:4px;text-align:center}.ings>.sm{flex:none;margin:0;min-width:42px;padding:0 8px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body><div id="app">Chargement…</div>
@@ -6359,6 +6365,7 @@ function menuRow() {
     ),
   );
   if (Net.mode === 'host' && !Net.up && Net.status) row.append(h('span', { class: 'mut' }, Net.status));
+  if (isAdmin()) row.append(h('button', { class: 'sm', onclick: importDlg }, '📜 Importer des données'));
   if (!canEd && Net.mode === 'client' && isAdmin())
     row.append(
       h(
@@ -6521,11 +6528,11 @@ function menuRow() {
         },
         '✉️ Envoyer par e-mail',
       ),
-      h('button', { class: 'sm', onclick: () => f.click() }, '📂 Importer'),
+      h('button', { class: 'sm', onclick: () => f.click() }, '📂 Restaurer'),
       f,
     );
   }
-  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v62'));
+  row.append(h('a', { class: 'cred', href: 'https://game-icons.net', target: '_blank', rel: 'noopener' }, 'Gravures d’après game-icons.net (Lorc, Delapouite…), CC BY 3.0'), h('span', { class: 'ver' }, 'v64'));
   return row;
 }
 const helpKey = () => (isAdmin() && !preview ? gtab : ptab);
@@ -8351,6 +8358,68 @@ function craftTab(c, mine, up) {
   rl.forEach(r => box.append(card(r, null)));
   return box;
 }
+/* objet neuf à partir de son seul nom : icône et type devinés */
+const IT_EQ = /epee|dague|poignard|sabre|katana|lance|arc\b|arbalete|hache|marteau|masse\b|baton|sceptre|armure|bouclier|casque|heaume|botte|gant|anneau|bague|amulette|collier|cape|couronne/;
+const newItem = name => {
+  const t = _nz(name),
+    eq = IT_EQ.test(t) && !/potion|parchemin|fragment|eclat|morceau/.test(t);
+  return { name, emoji: impIco(name, eq ? '🛡️' : '🎁'), desc: '', rarity: 0, kind: eq ? 'equip' : 'conso', abil: '', dur: '', fx: [], img: '' };
+};
+const itemNamed = n => S.items.filter(i => _k(i.name) === _k(n)).sort((a, b) => (a.arch ? 1 : 0) - (b.arch ? 1 : 0))[0];
+/* renvoie l'objet qui porte ce nom, en le créant (ou en le sortant du coffre) si besoin */
+async function ensureItem(name) {
+  const it = itemNamed(name);
+  if (it) {
+    if (it.arch) await db.collection('items').doc(it.id).update({ arch: 0 });
+    return it.id;
+  }
+  const id = uid();
+  await db.collection('items').doc(id).set(newItem(name));
+  return id;
+}
+/* choix d'un ingrédient : chercher dans le catalogue, ou écrire un nom nouveau */
+function ingPicker() {
+  const s = ingSel[pickSlot],
+    list = h('div'),
+    f = h('input', { placeholder: 'Nom de l’ingrédient…', maxlength: '120', value: s.n || '', 'aria-label': 'Nom de l’ingrédient' });
+  const pick = o => {
+    Object.assign(s, { iid: '', n: '' }, o);
+    pickSlot = null;
+    f.blur();
+    render();
+  };
+  const make = n => (itemNamed(n) && !itemNamed(n).arch ? pick({ iid: itemNamed(n).id }) : pick({ n }));
+  const draw = () => {
+    const n = f.value.trim(),
+      q = _nz(n),
+      l = cat()
+        .filter(i => !q || _nz(i.name).includes(q))
+        .sort((a, b) => a.name.localeCompare(b.name)),
+      same = l.some(i => _k(i.name) === _k(n));
+    list.replaceChildren(
+      ...[
+        n && !same ? h('button', { type: 'button', class: 'pri', onclick: () => make(n) }, 'Créer « ' + n + ' »') : null,
+        ...l.slice(0, 60).map(it =>
+          h(
+            'button',
+            { type: 'button', class: 'row', style: 'width:100%;text-align:left;margin-top:8px', onclick: () => pick({ iid: it.id }) },
+            ico(it),
+            h('div', { class: 'g' }, h('b', {}, it.name), h('div', { class: 'mut' }, R[it.rarity || 0])),
+          ),
+        ),
+        l.length > 60 ? h('p', { class: 'mut' }, 'Écris une partie du nom pour voir les autres.') : null,
+      ].filter(Boolean),
+    );
+  };
+  f.oninput = draw;
+  f.onkeydown = e => {
+    if (e.key !== 'Enter' || !f.value.trim()) return;
+    e.preventDefault();
+    make(f.value.trim());
+  };
+  draw();
+  return h('div', { class: 'card nodraft' }, h('b', {}, 'Choisis un objet, ou écris un nom nouveau'), f, list);
+}
 let ingSel = [{ iid: '', q: 1 }],
   pickSlot = null;
 function recipesTab() {
@@ -8400,13 +8469,13 @@ function recipesTab() {
   const opt = [h('option', { value: '' }, '— aucun —'), cat().map(i => h('option', { value: i.id }, i.emoji + ' ' + i.name))];
   const slots = ingSel.map((x, i) => {
     const it = S.items.find(z => z.id === x.iid),
-      q = h('input', { type: 'number', min: 1, value: x.q, style: 'width:80px;margin:0' });
+      q = h('input', { type: 'number', min: 1, value: x.q, 'aria-label': 'Quantité' });
     q.oninput = () => {
       x.q = Math.max(1, +q.value || 1);
     };
     return h(
       'div',
-      { class: 'row', style: 'margin:6px 0' },
+      { class: 'row ings' },
       h(
         'button',
         {
@@ -8417,7 +8486,7 @@ function recipesTab() {
             render();
           },
         },
-        it ? it.emoji + ' ' + it.name : '➕ Choisir un ingrédient',
+        ...(x.n ? [x.n + ' ', h('span', { class: 'tag' }, 'sera créé')] : [it ? it.emoji + ' ' + it.name : '➕ Choisir un ingrédient']),
       ),
       q,
       h(
@@ -8437,52 +8506,12 @@ function recipesTab() {
   });
   const picker =
     pickSlot != null && ingSel[pickSlot]
-      ? h(
-          'div',
-          { class: 'card' },
-          h('b', {}, 'Choisis un objet de ton catalogue'),
-          cat().length
-            ? cat().map(it =>
-                h(
-                  'button',
-                  {
-                    class: 'row',
-                    style: 'width:100%;text-align:left;margin-top:8px',
-                    onclick: () => {
-                      ingSel[pickSlot].iid = it.id;
-                      pickSlot = null;
-                      render();
-                    },
-                  },
-                  ico(it),
-                  h('div', { class: 'g' }, h('b', {}, it.name), h('div', { class: 'mut' }, R[it.rarity || 0])),
-                ),
-              )
-            : h('p', { class: 'mut' }, 'Aucun objet : crée-en dans l’onglet Objets.'),
-        )
+      ? ingPicker()
       : null;
   const box = h(
     'div',
     {},
     h('h2', {}, er ? '✏️ Modifier la recette' : 'Nouvelle recette'),
-    S.items.length
-      ? null
-      : h(
-          'div',
-          { class: 'card' },
-          'Les ingrédients se choisissent parmi tes objets. ',
-          h(
-            'button',
-            {
-              class: 'sm',
-              onclick: () => {
-                gtab = 'items';
-                render();
-              },
-            },
-            'Aller à l’onglet Objets',
-          ),
-        ),
     h('label', { class: 'mut' }, 'Objet fabriqué'),
     rs,
     nb,
@@ -8512,29 +8541,42 @@ function recipesTab() {
         class: 'pri',
         onclick: () =>
           run(async () => {
-            const l = ingSel.filter(x => x.iid).map(x => ({ iid: x.iid, q: Math.max(1, x.q || 1) }));
-            if (!l.length) throw new Error('Ajoute au moins un ingrédient (crée-les dans l’onglet Objets).');
+            const sel = ingSel.filter(x => x.iid || x.n);
+            if (!sel.length) throw new Error('Ajoute au moins un ingrédient.');
+            if (rs.value === '__new__' && !F.rn.value.trim()) throw new Error('Donne un nom à l’objet fabriqué.');
+            const l = [],
+              neuf = [...new Map(sel.filter(x => !x.iid && !itemNamed(x.n)).map(x => [_k(x.n), x.n])).values()];
+            for (const x of sel) {
+              const iid = x.iid || (await ensureItem(x.n)),
+                q = Math.max(1, x.q || 1),
+                d = l.find(y => y.iid === iid);
+              if (d) d.q += q;
+              else l.push({ iid, q });
+            }
             let rid = rs.value;
             if (rid === '__new__') {
               const n = F.rn.value.trim();
-              if (!n) throw new Error('Donne un nom à l’objet fabriqué.');
-              rid = uid();
-              await db
+              const old = itemNamed(n);
+              if (old && !F.rdsc.value.trim()) rid = await ensureItem(n); /* il existe déjà : on ne le double pas */
+              else {
+                rid = uid();
+                await db
                 .collection('items')
                 .doc(rid)
                 .set({
-                  name: n,
+                  ...newItem(n),
                   emoji: F.re.value.trim() || '🛠️',
                   desc: F.rdsc.value.trim(),
                   rarity: +F.rr.value,
                   img: await upImg('rim'),
                 });
+              }
             }
             await db
               .collection('recipes')
               .doc(editR || uid())
               .set({ rid, rq: Math.max(1, +rq.value || 1), kind: ks.value, for: vs.value, ing: l });
-            flash = editR ? 'Recette modifiée ✔' : 'Recette ajoutée ✔';
+            flash = (editR ? 'Recette modifiée ✔' : 'Recette ajoutée ✔') + (neuf.length ? ' Créé dans ton catalogue : ' + neuf.join(', ') + '.' : '');
             editR = null;
             ingSel = [{ iid: '', q: 1 }];
             pickSlot = null;
@@ -10534,6 +10576,14 @@ function vaultSync() {
 }
 /* objets supprimés autrefois mais encore chez un joueur : on les recrée dans le coffre */
 async function itemRescue() {
+  for (const r of S.recipes)
+    for (const id of [r.rid, ...(r.ing || []).map(x => x.iid)]) {
+      if (!id || S.items.some(i => i.id === id) || S.gifts.some(g => g.iid === id && g.name)) continue;
+      const d = db.collection('items').doc(id);
+      if ((await d.get()).exists) continue;
+      const old = vaultRead(VK + id);
+      await d.set(old ? rawItem(old) : newItem(id === r.rid ? 'Objet fabriqué à renommer' : 'Ingrédient à renommer'));
+    }
   for (const g of S.gifts) {
     if (!g.iid || !g.name || S.items.some(i => i.id === g.iid)) continue;
     const d = db.collection('items').doc(g.iid);
@@ -12807,6 +12857,700 @@ function notesTab() {
   });
   return box;
 }
+/* ===== Import de données : objets, personnages, PNJ, ennemis, recettes, transformations, univers =====
+   Fichiers JSON ou CSV, texte collé, images jointes. On lit, on montre un aperçu, puis on crée. */
+const _k = t => _nz(t).replace(/[^a-z0-9]/g, '');
+const IMP = {
+  tfs: ['Transformations', ['transformation', 'transformations', 'forme', 'formes', 'tfs']],
+  items: ['Objets', ['objet', 'objets', 'item', 'items', 'consommable', 'consommables', 'potion', 'potions', 'composant', 'composants', 'ingredient', 'ingredients', 'catalogue', 'coffre', 'equipement', 'equipements', 'arme', 'armes', 'armure', 'armures', 'equipment', 'weapons']],
+  enemies: ['Ennemis', ['ennemi', 'ennemis', 'monstre', 'monstres', 'bestiaire', 'creature', 'creatures', 'enemy', 'enemies', 'monsters', 'boss']],
+  npcs: ['PNJ', ['pnj', 'pnjs', 'npc', 'npcs', 'personnagesnonjoueurs']],
+  chars: ['Personnages', ['personnage', 'personnages', 'perso', 'persos', 'joueur', 'joueurs', 'heros', 'pj', 'pjs', 'character', 'characters', 'player', 'players']],
+  recipes: ['Recettes', ['recette', 'recettes', 'recipe', 'recipes', 'craft', 'crafts', 'crafting', 'fabrication']],
+  world: ['Univers', ['univers', 'monde', 'campagne', 'world', 'campaign']],
+};
+const IMP_ORDER = ['world', 'tfs', 'items', 'enemies', 'npcs', 'chars', 'recipes'];
+const impKind = t => {
+  const k = _k(t);
+  return Object.keys(IMP).find(x => IMP[x][1].includes(k)) || null;
+};
+const IMP_EQ = /^(equip|arme|armure|weapon|armor|bouclier|casque|bijou|anneau|amulette|accessoire|vetement)/;
+/* icône devinée quand le fichier n'en donne pas */
+const IMP_ICO = [
+  [/potion|elixir|philtre|fiole/, '🧪'],
+  [/dague|poignard|couteau/, '🗡️'],
+  [/epee|lame|sabre|katana/, '⚔️'],
+  [/arc\b|arbalete/, '🏹'],
+  [/hache/, '🪓'],
+  [/marteau|masse/, '🔨'],
+  [/baton|baguette|sceptre/, '🪄'],
+  [/bouclier|armure|plastron|cotte|cuirasse/, '🛡️'],
+  [/casque|heaume/, '🪖'],
+  [/botte|sandale|chaussure/, '🥾'],
+  [/couronne|diademe/, '👑'],
+  [/anneau|bague|amulette|collier|pendentif/, '💍'],
+  [/gemme|cristal|diamant|rubis|saphir|joyau/, '💎'],
+  [/cle\b|clef/, '🔑'],
+  [/parchemin/, '📜'],
+  [/livre|grimoire|tome/, '📖'],
+  [/orbe|boule de cristal/, '🔮'],
+  [/plume/, '🪶'],
+  [/os\b|ossement/, '🦴'],
+  [/torche/, '🔦'],
+  [/pain/, '🍞'],
+  [/pomme|fruit/, '🍎'],
+  [/viande|jambon/, '🍖'],
+  [/herbe|feuille|racine|plante|bois/, '🌿'],
+  [/carte/, '🗺️'],
+];
+const impIco = (n, d) => {
+  const t = _nz(n);
+  return (IMP_ICO.find(x => x[0].test(t)) || [0, d])[1];
+};
+/* lecture souple d'une fiche : accents, majuscules et anglais acceptés */
+const impGet = o => {
+  const m = {};
+  for (const k in o) m[_k(k)] = o[k];
+  return (...ks) => {
+    for (const k of ks) if (m[k] !== undefined && m[k] !== null && m[k] !== '') return m[k];
+    return undefined;
+  };
+};
+const impNum = v => {
+  if (typeof v === 'number') return Number.isFinite(v) ? Math.round(v) : undefined;
+  const m = /[+-]?\d+(?:[.,]\d+)?/.exec(String(v ?? '').replace(/[−–]/g, '-').replace(/(\d)[\s\u00a0\u202f](?=\d{3}\b)/g, '$1'));
+  return m ? Math.round(parseFloat(m[0].replace(',', '.'))) : undefined;
+};
+const impStr = (v, n) => (v === undefined ? undefined : (Array.isArray(v) ? v.join('\n') : typeof v === 'object' ? JSON.stringify(v) : String(v)).trim().slice(0, n));
+const impBool = v => v === true || v === 1 || /^(1|x|oui|vrai|true|yes|porte|equipe)$/.test(_nz(v).trim());
+/* « Fer x3 », « 3x Fer », { nom, quantite }, ou { Fer: 3 } → [{ n, q, on }] */
+const impList = v => {
+  if (v === undefined) return undefined;
+  if (typeof v === 'string') v = v.split(/[,;|\n]/);
+  if (!Array.isArray(v)) v = impGet(v)('nom', 'name', 'objet') ? [v] : Object.keys(v).map(k => ({ nom: k, quantite: v[k] }));
+  return v
+    .map(x => {
+      if (x && typeof x === 'object') {
+        const g = impGet(x);
+        return { n: impStr(g('nom', 'name', 'objet', 'item'), 120) || '', q: Math.max(1, Math.min(9999, impNum(g('quantite', 'qte', 'qty', 'quantity', 'nombre')) || 1)), on: impBool(g('equipe', 'porte', 'equipped')) };
+      }
+      let s = String(x ?? '').trim(),
+        on = false,
+        q = 1,
+        m;
+      s = s.replace(/\s*\((équipée?|equipee?|portée?|portee?)\)\s*/i, () => ((on = true), ' ')).trim();
+      if ((m = /^(.+?)\s*[x×*]\s*(\d{1,4})$/i.exec(s))) (s = m[1]), (q = +m[2]);
+      else if ((m = /^(\d{1,4})\s*[x×*]?\s+(.+)$/i.exec(s))) (s = m[2]), (q = +m[1]);
+      return { n: s.trim().slice(0, 120), q: Math.max(1, q), on };
+    })
+    .filter(x => x.n);
+};
+const IMP_ST = { force: 'FOR', for: 'FOR', str: 'FOR', strength: 'FOR', dex: 'DEX', dexterite: 'DEX', dexterity: 'DEX', con: 'CON', constitution: 'CON', int: 'INT', intelligence: 'INT', sag: 'SAG', sagesse: 'SAG', wis: 'SAG', wisdom: 'SAG', cha: 'CHA', charisme: 'CHA', charisma: 'CHA' };
+/* caractéristiques, dans « stats » ou directement dans la fiche ; def et PV max pour les transformations */
+const impStats = (o, sub, more) => {
+  const r = {};
+  const eat = x => {
+    if (typeof x === 'string') {
+      fxParse(x.replace(/([a-zà-ÿ]\s*:?\s*)(\d)/gi, '$1+$2'), '', 'equip').forEach(e => (e.t === 'stat' ? (r[e.s] = e.v) : more && e.t === 'def' ? (r.def = e.v) : more && e.t === 'hpmax' ? (r.hpmax = e.v) : 0));
+      return;
+    }
+    for (const k in x || {}) {
+      const n = _k(k),
+        s = IMP_ST[n] || (more && ['def', 'defense', 'ca'].includes(n) ? 'def' : more && ['pvmax', 'hpmax', 'pv', 'hp'].includes(n) ? 'hpmax' : null),
+        v = s && impNum(x[k]);
+      if (s && v !== undefined) r[s] = Math.max(-99, Math.min(more && s === 'hpmax' ? 9999 : 99, v));
+    }
+  };
+  eat(o);
+  if (sub !== undefined) eat(sub);
+  return Object.keys(r).length ? r : undefined;
+};
+const IMP_FX = { soin: 'heal', soins: 'heal', heal: 'heal', pv: 'heal', degats: 'dmg', degat: 'dmg', dmg: 'dmg', damage: 'dmg', def: 'def', defense: 'def', ca: 'def', armure: 'def', stat: 'stat', stats: 'stat', caracteristique: 'stat', recharge: 'charge', charge: 'charge', devie: 'hd', desdevie: 'hd', dv: 'hd', hd: 'hd', affliction: 'afl', afl: 'afl', transformation: 'tf', forme: 'tf', tf: 'tf', pvmax: 'hpmax', hpmax: 'hpmax', regeneration: 'regen', regen: 'regen', capacite: 'cap', capaciteactive: 'cap', cap: 'cap' };
+const impFx = (v, kind, warn, name) => {
+  if (v === undefined) return undefined;
+  const out = [];
+  for (const x of Array.isArray(v) ? v : typeof v === 'string' ? v.split(/[;|\n]/) : [v]) {
+    if (x && typeof x === 'object') {
+      const g = impGet(x);
+      let t = _k(g('type', 't', 'effet') || ''),
+        s = IMP_ST[_k(g('stat', 's', 'caracteristique') || '')];
+      if (IMP_ST[t]) (s = IMP_ST[t]), (t = 'stat');
+      t = IMP_FX[t] || (s ? 'stat' : null);
+      const val = impNum(g('valeur', 'v', 'value', 'bonus', 'montant', 'degats', 'utilisations')) ?? 0,
+        nm = impStr(g('nom', 'name', 'n', 'transformation', 'affliction', 'k'), 120) || '';
+      const e = { t, v: ['def', 'stat', 'hpmax'].includes(t) ? val : Math.abs(val) };
+      if (t === 'stat') e.s = s;
+      if (t === 'afl') {
+        const a = AFL.find(q => q[0] === _k(nm) || _k(q[1]) === _k(nm));
+        e.k = a ? a[0] : 'custom';
+        e.n = a ? a[1] : nm || 'Affliction';
+      }
+      if (t === 'cap') e.n = nm;
+      if (t === 'tf') (e.v = 1), (e.want = nm);
+      if (!t || (t === 'stat' && !s) || (['cap', 'tf'].includes(t) && !nm) || (!e.v && !['afl', 'cap', 'tf'].includes(t))) warn(name + ' : un effet n’a pas été compris, il est ignoré.');
+      else out.push(e);
+    } else if (String(x ?? '').trim()) {
+      const m = /^\s*(?:transformation|forme)\s*:\s*(.+)$/i.exec(x),
+        p = m ? [{ t: 'tf', v: 1, want: m[1].trim() }] : fxParse(String(x), '', kind);
+      if (p.length) out.push(...p);
+      else warn(name + ' : effet « ' + String(x).trim().slice(0, 40) + ' » non compris, ignoré.');
+    }
+  }
+  return out;
+};
+/* tableau (Excel, Google Sheets) : séparateur deviné, guillemets et retours à la ligne gérés */
+const impCsv = t => {
+  const head = t.split(/\r?\n/)[0],
+    sep = ['\t', ';', ','].sort((a, b) => head.split(b).length - head.split(a).length)[0],
+    rows = [[]];
+  let c = '',
+    q = false;
+  for (let i = 0; i < t.length; i++) {
+    const x = t[i];
+    if (q) {
+      if (x === '"' && t[i + 1] === '"') (c += '"'), i++;
+      else if (x === '"') q = false;
+      else c += x;
+    } else if (x === '"' && !c) q = true;
+    else if (x === sep) rows[rows.length - 1].push(c), (c = '');
+    else if (x === '\n') rows[rows.length - 1].push(c), (c = ''), rows.push([]);
+    else if (x !== '\r') c += x;
+  }
+  rows[rows.length - 1].push(c);
+  const hd = rows.shift().map(x => x.trim());
+  if (hd.length < 2 || !hd.some(x => ['nom', 'name'].includes(_k(x)))) throw new Error('Je ne reconnais pas ce fichier. Il faut du JSON, ou un tableau CSV avec une colonne « nom ».');
+  return rows.filter(r => r.some(x => x.trim())).map(r => Object.fromEntries(hd.map((k, i) => [k, (r[i] || '').trim()]).filter(x => x[0])));
+};
+const impParse = (t, file) => {
+  t = String(t).replace(/^\uFEFF/, '').trim();
+  const fence = /```(?:json|csv)?\s*([\s\S]*?)```/i.exec(t);
+  if (fence) t = fence[1].trim();
+  if (!t) throw new Error('Il n’y a rien à lire.');
+  const i = t.search(/[[{]/);
+  const csv = /\.(csv|tsv)$/i.test(file || '') || i < 0 || (!/^[[{]/.test(t) && /^[^\n]*\b(nom|name)\b[^\n]*[;,\t]|^[^\n]*[;,\t][^\n]*\b(nom|name)\b/i.test(t));
+  if (csv) return impCsv(t);
+  const s = t.slice(i, Math.max(t.lastIndexOf('}'), t.lastIndexOf(']')) + 1);
+  for (const f of [x => x, x => x.replace(/,(\s*[}\]])/g, '$1'), x => x.replace(/[“”]/g, '"').replace(/,(\s*[}\]])/g, '$1')])
+    try {
+      return JSON.parse(f(s));
+    } catch (e) {}
+  throw new Error('Ce fichier JSON contient une erreur d’écriture (guillemet, virgule ou accolade).');
+};
+/* données lues → liste de fiches prêtes à créer */
+function impPlan(raw, plan) {
+  const warn = t => plan.warn.length < 60 && plan.warn.push(t);
+  const guess = g => (g('ingredients', 'composants') ? 'recipes' : g('inventaire', 'classe', 'class', 'stats', 'caracteristiques', 'race') ? 'chars' : g('attitude', 'secret', 'role', 'lieu') ? 'npcs' : g('aura') ? 'tfs' : g('pv', 'hp') && !g('rarete', 'effets', 'rarity') ? 'enemies' : 'items');
+  const one = (o, kind, hint) => {
+    if (typeof o === 'string') o = { nom: o };
+    if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+    const g = impGet(o),
+      tp = impStr(g('type', 'categorie', 'category', 'genre'), 60) || '';
+    kind = kind || impKind(tp) || guess(g);
+    if (kind === 'world') {
+      const d = {};
+      const n = impStr(g('nom', 'name', 'titre'), 120),
+        t = impStr(g('description', 'desc', 'lore', 'ambiance'), 20000);
+      if (n) d.name = n;
+      if (t) d.desc = t;
+      if (n || t) plan.world.push({ name: n || 'Description de l’univers', d });
+      return;
+    }
+    const name = impStr(g('nom', 'name', 'titre', 'resultat', 'result', 'objet'), 120);
+    if (!name) return warn('Une fiche (' + IMP[kind][0].toLowerCase() + ') n’a pas de nom : ignorée.');
+    if (plan[kind].some(x => _k(x.name) === _k(name))) return warn(name + ' est présent deux fois : je garde la première fiche.');
+    if (IMP_ORDER.reduce((s, k) => s + plan[k].length, 0) >= 1000) throw new Error('Trop de fiches d’un coup : 1000 maximum. Coupe ton fichier en plusieurs.');
+    const d = {},
+      set = (k, v) => v !== undefined && (d[k] = v),
+      lim = (v, a, b) => (v === undefined ? v : Math.max(a, Math.min(b, v)));
+    const e = { name, d };
+    if (kind !== 'recipes' && kind !== 'chars') {
+      d.name = name;
+      set('emoji', impStr(g('emoji', 'icone', 'icon'), 8));
+      set('desc', impStr(g('description', 'desc'), 5000));
+    }
+    e.img = impStr(g('image', 'img', 'photo', 'portrait', 'picture'), 3e7);
+    if (kind === 'items') {
+      const kt = _k(g('categorie', 'utilisation', 'kind', 'genre') || (impKind(tp) === 'items' || !impKind(tp) ? tp : '')) || _k(hint || ''),
+        fx0 = JSON.stringify(g('effets', 'effet', 'effects', 'fx', 'bonus') || '');
+      d.kind = IMP_EQ.test(kt) || (!/^(conso|potion|ingredient|composant)/.test(kt) && /pv ?max|regen|capacit|transformation/i.test(fx0)) || (!/^(conso|potion|ingredient|composant)/.test(kt) && /epee|dague|arc\b|hache|marteau|armure|bouclier|casque|heaume|botte|gant|anneau|bague|amulette|collier|cape|couronne|baton|sceptre/.test(_nz(name)) && !/potion|parchemin/.test(_nz(name))) ? 'equip' : 'conso';
+      if (/^conso/.test(kt)) d.kind = 'conso';
+      const r = g('rarete', 'rarity');
+      if (r !== undefined) {
+        const n = _k(r),
+          x = /^(legend|mythi|artefact)/.test(n) ? 3 : /^(epi|tresrare|veryrare)/.test(n) ? 2 : /^(rare|peucommun|uncommon)/.test(n) ? 1 : /^commun|^common/.test(n) ? 0 : impNum(r);
+        d.rarity = lim(x ?? 0, 0, 3);
+      }
+      set('abil', impStr(g('capacite', 'pouvoir', 'ability', 'abil'), 2000));
+      set('dur', impStr(g('duree', 'duration', 'dur'), 200));
+      set('fx', impFx(g('effets', 'effet', 'effects', 'fx', 'bonus'), d.kind, warn, name));
+      const tf = impStr(g('transformation'), 120);
+      if (tf) d.fx = [...(d.fx || []), { t: 'tf', v: 1, want: tf }];
+    } else if (kind === 'enemies') {
+      set('hp', lim(impNum(g('pv', 'hp', 'pointsdevie', 'pvmax', 'vie')), 1, 99999));
+    } else if (kind === 'npcs') {
+      set('role', impStr(g('role', 'metier', 'fonction', 'job'), 200));
+      const a = _k(g('attitude', 'att') || '').replace(/^(amical|ami|gentil|friendly).*/, 'allie').replace(/^(ennemi|mechant).*/, 'hostile');
+      if (a) {
+        const f = Object.keys(ATT).find(k => k === a || _k(ATT[k][0]) === a || _k(ATT[k][0]).startsWith(a.slice(0, 5)) || a.startsWith(k));
+        if (f) d.att = f;
+        else warn(name + ' : attitude inconnue, je mets « neutre ».');
+      }
+      set('loc', impStr(g('lieu', 'location', 'loc'), 300));
+      set('pers', impStr(g('caractere', 'personnalite', 'personality', 'pers'), 5000));
+      e.secret = impStr(g('secret', 'secrets', 'secretdumj'), 5000);
+      const v = g('visible', 'revele', 'vis');
+      if (v !== undefined) d.vis = impBool(v) ? '*' : [];
+    } else if (kind === 'tfs') {
+      const a = _k(g('aura') || '');
+      if (a) {
+        const f = Object.keys(AUR).find(k => k === a || _k(AUR[k][0]) === a);
+        if (f) d.aura = f;
+        else warn(name + ' : aura inconnue (flamme, foudre, nature, ombre, sacre ou givre).');
+      }
+      const { hpmax, ...mod } = impStats({}, g('bonus', 'stats', 'modificateurs', 'mod'), true) || {};
+      if (Object.keys(mod).length) d.mod = mod;
+      set('hp', hpmax ?? impNum(g('pvmax', 'hpmax')));
+      set('abil', impStr(g('capacite', 'pouvoir', 'ability', 'abil'), 2000));
+      set('dur', impStr(g('duree', 'duration', 'dur'), 200));
+      const p = g('joueurpeutactiver', 'activableparlejoueur', 'libre', 'ply');
+      if (p !== undefined) d.ply = impBool(p);
+    } else if (kind === 'recipes') {
+      e.ing = impList(g('ingredients', 'composants', 'materiaux')) || [];
+      if (!e.ing.length) return warn('Recette ' + name + ' : aucun ingrédient, ignorée.');
+      const s = impStr(g('resultat', 'result', 'objet'), 120);
+      e.res = s ? impList([s])[0].n : name;
+      e.rq = lim(impNum(g('quantite', 'qte', 'qty')) || (s ? impList([s])[0].q : 1), 1, 999);
+      e.kind = /lourd|heavy|long/.test(_nz(g('craft', 'poids', 'difficulte', 'genre', 'kind') || (impKind(tp) ? '' : tp))) ? 'lourd' : 'leger';
+      e.pour = impStr(g('pour', 'joueur', 'reservee', 'for'), 120);
+    } else if (kind === 'chars') {
+      set('cls', [impStr(g('race'), 80), impStr(g('classe', 'class', 'cls', 'metier'), 120)].filter(Boolean).join(' ') || undefined);
+      const mx = lim(impNum(g('pvmax', 'hpmax', 'pointsdeviemax')), 1, 99999),
+        pv = lim(impNum(g('pv', 'hp', 'pointsdevie')), 0, 99999);
+      if (mx !== undefined || pv !== undefined) (d.hpmax = Math.max(1, mx ?? pv)), (d.hp = Math.min(pv ?? mx, d.hpmax));
+      set('def', lim(impNum(g('def', 'defense', 'ca', 'classedarmure', 'armorclass')), 0, 999));
+      set('gold', lim(impNum(g('or', 'gold', 'po', 'argent')), 0, 1e7));
+      set('stats', impStats(o, g('stats', 'caracteristiques', 'attributs')));
+      set('hdmax', lim(impNum(g('desdevie', 'devie', 'dv', 'hdmax')), 0, 99));
+      if (d.hdmax !== undefined) d.hd = d.hdmax;
+      set('slm', lim(impNum(g('emplacements', 'emplacementsdesorts', 'slm')), 0, 99));
+      set('capP', impStr(g('capacitepassive', 'passif', 'capp'), 3000));
+      const ac = g('capacites', 'capacitesactives', 'actions', 'pouvoirs');
+      if (ac !== undefined)
+        d.acts = (Array.isArray(ac) ? ac : String(ac).split(/[;|\n]/))
+          .slice(0, 30)
+          .map(a => {
+            if (!a || typeof a !== 'object') return { n: String(a ?? '').trim().slice(0, 300), max: 1, left: 1 };
+            const q = impGet(a),
+              u = lim(impNum(q('utilisations', 'max', 'uses')) ?? 1, 0, 99),
+              x = impStr(q('description', 'desc'), 400);
+            return { n: (impStr(q('nom', 'name', 'n'), 200) || 'Capacité') + (x ? ' — ' + x : ''), max: u, left: u };
+          })
+          .filter(a => a.n);
+      set('story', impStr(g('histoire', 'story', 'background', 'historique'), 20000));
+      set('notes', impStr(g('notes'), 20000));
+      e.code = _nz(impStr(g('motdepasse', 'code', 'mdp', 'password'), 60) || '')
+        .toUpperCase()
+        .replace(/[^A-Z0-9]/g, '')
+        .slice(0, 24);
+      if (e.code && e.code.length < 4) (e.code = ''), warn(name + ' : mot de passe trop court, j’en crée un autre.');
+      e.inv = impList(g('inventaire', 'objets', 'items', 'inventory', 'sac')) || [];
+      (impList(g('equipement', 'equipe', 'equipment')) || []).forEach(x => {
+        const y = e.inv.find(z => _k(z.n) === _k(x.n));
+        if (y) y.on = true;
+        else e.inv.push({ ...x, on: true });
+      });
+      e.tf = (impList(g('transformations', 'transformation')) || []).map(x => x.n);
+    }
+    plan[kind].push(e);
+  };
+  if (Array.isArray(raw)) return raw.forEach(o => one(o));
+  if (!raw || typeof raw !== 'object') throw new Error('Je ne reconnais pas ce fichier.');
+  if (raw.grimoire && raw.data) throw new Error('C’est une sauvegarde complète de campagne. Pour la remettre, utilise « Restaurer » dans le Menu.');
+  const secs = Object.keys(raw).filter(k => impKind(k) && raw[k] && typeof raw[k] === 'object');
+  if (!secs.length) {
+    if (impGet(raw)('nom', 'name')) return one(raw);
+    if (impGet(raw)('type') && impKind(impGet(raw)('type'))) return one(raw);
+    throw new Error('Je ne trouve ni objets, ni personnages, ni PNJ, ni ennemis, ni recettes, ni transformations dans ce fichier.');
+  }
+  for (const k in raw) {
+    if (!secs.includes(k)) {
+      if (typeof raw[k] === 'object') warn('Partie « ' + k.slice(0, 40) + ' » inconnue : ignorée.');
+      continue;
+    }
+    const kind = impKind(k),
+      v = raw[k];
+    if (Array.isArray(v)) v.forEach(o => one(o, kind, k));
+    else if (kind === 'world' || impGet(v)('nom', 'name')) one(v, kind, k);
+    else Object.keys(v).forEach(n => one(v[n] && typeof v[n] === 'object' ? { ...(v[n].nom || v[n].name ? {} : { nom: n }), ...v[n] } : { nom: n, description: v[n] }, kind, k));
+  }
+}
+const impOld = (kind, name) => {
+  const k = _k(name);
+  if (kind === 'world') return null;
+  if (kind === 'chars') return S.players.find(x => _k(x.name) === k);
+  if (kind === 'recipes') return S.recipes.find(r => _k((S.items.find(i => i.id === r.rid) || {}).name) === k);
+  return S[kind].find(x => _k(x.name) === k);
+};
+const impBlob = u => {
+  const m = /^data:(image\/(?:png|jpe?g|webp|gif));base64,([A-Za-z0-9+/=\s]+)$/.exec(u);
+  if (!m) return null;
+  const b = atob(m[2].replace(/\s/g, ''));
+  return new Blob([Uint8Array.from(b, c => c.charCodeAt(0))], { type: m[1] });
+};
+/* image d'objet ou de monstre : allégée, transparence gardée si le navigateur le permet */
+const impPic = file =>
+  new Promise((ok, ko) => {
+    const u = URL.createObjectURL(file),
+      im = new Image();
+    im.onerror = () => (URL.revokeObjectURL(u), ko(new Error('image illisible')));
+    im.onload = () => {
+      const k = Math.min(1, 640 / Math.max(im.width, im.height)),
+        cv = document.createElement('canvas'),
+        x = cv.getContext('2d');
+      cv.width = Math.max(1, Math.round(im.width * k));
+      cv.height = Math.max(1, Math.round(im.height * k));
+      x.drawImage(im, 0, 0, cv.width, cv.height);
+      let r = cv.toDataURL('image/webp', 0.8);
+      if (!r.startsWith('data:image/webp')) {
+        x.globalCompositeOperation = 'destination-over';
+        x.fillStyle = '#fbf4e6';
+        x.fillRect(0, 0, cv.width, cv.height);
+        r = cv.toDataURL('image/jpeg', 0.82);
+      }
+      URL.revokeObjectURL(u);
+      ok(r);
+    };
+    im.src = u;
+  });
+/* création, dans l'ordre des dépendances. mode : skip (garder l'existant), update, dup */
+async function impRun(plan, mode, tick) {
+  const n = { add: 0, upd: 0, skip: 0 },
+    codes = [],
+    warn = plan.warn,
+    C = c => db.collection(c),
+    made = { items: new Map(), tfs: new Map() };
+  const total = IMP_ORDER.reduce((s, k) => s + plan[k].length, 0);
+  let done = 0;
+  const pic = async (e, square) => {
+    let f = null;
+    if (e.img) {
+      f = e.img.startsWith('data:') ? impBlob(e.img) : plan.pics.get(_k(e.img.split(/[\\/]/).pop().replace(/\.\w+$/, '')));
+      if (!f) warn.push(e.name + (/^https?:/.test(e.img) ? ' : les images en ligne ne sont pas prises. Choisis aussi le fichier image.' : ' : image « ' + e.img.slice(0, 40) + ' » introuvable parmi les fichiers choisis.'));
+    }
+    f = f || plan.pics.get(_k(e.name));
+    if (!f) return undefined;
+    try {
+      return await (square ? squarePic(f) : impPic(f));
+    } catch (x) {
+      warn.push(e.name + ' : image illisible.');
+    }
+  };
+  const find = (kind, name) => made[kind].get(_k(name)) || S[kind].find(x => _k(x.name) === _k(name));
+  /* objet cité mais absent : on le crée simplement */
+  const need = async name => {
+    const it = find('items', name);
+    if (it) {
+      if (it.arch) await C('items').doc(it.id).update({ arch: 0 });
+      return it;
+    }
+    const id = uid(),
+      d = newItem(name);
+    await C('items').doc(id).set(d);
+    made.items.set(_k(name), { id, ...d });
+    warn.push('Objet « ' + name + ' » cité mais pas décrit : créé vide, à compléter.');
+    n.add++;
+    return { id, ...d };
+  };
+  const giveTf = names =>
+    names
+      .map(t => {
+        const m = find('tfs', t);
+        if (!m) warn.push('Transformation « ' + t + ' » introuvable.');
+        return m;
+      })
+      .filter(Boolean);
+  const DEF = {
+    items: e => ({ emoji: impIco(e.name, e.d.kind === 'equip' ? '🛡️' : '🎁'), desc: '', rarity: 0, abil: '', dur: '', fx: [], img: '' }),
+    enemies: () => ({ emoji: '👹', hp: 10, desc: '', img: '', seen: false }),
+    npcs: () => ({ emoji: '🧙', role: '', att: 'neutre', loc: '', desc: '', pers: '', vis: [], ts: Date.now() }),
+    tfs: () => ({ emoji: '🦋', img: '', aura: 'flamme', desc: '', abil: '', dur: '', mod: {}, hp: 0, ply: false, ts: Date.now() }),
+  };
+  for (const kind of IMP_ORDER)
+    for (const e of plan[kind]) {
+      tick(++done, total, e.name);
+      if (done % 8 === 0) await new Promise(r => setTimeout(r, 0));
+      const old = mode === 'dup' ? null : impOld(kind, e.name);
+      if (old && mode === 'skip') {
+        if (old.arch) await C('items').doc(old.id).update({ arch: 0 });
+        n.skip++;
+        continue;
+      }
+      if (kind === 'world') {
+        const w = W();
+        await C('world').doc('main').set({ name: w.name || '', desc: w.desc || '', ...e.d });
+        n.upd++;
+        continue;
+      }
+      if (kind === 'recipes') {
+        const res = await need(e.res),
+          ing = [];
+        for (const x of e.ing) ing.push({ iid: (await need(x.n)).id, q: x.q });
+        let who = '*';
+        if (e.pour && !/^(tous|toutes|tout le monde|\*|all)$/i.test(e.pour)) {
+          const p = S.players.find(x => _k(x.name) === _k(e.pour));
+          if (p) who = p.id;
+          else warn.push('Recette ' + e.name + ' : joueur « ' + e.pour + ' » inconnu, je la donne à tous.');
+        }
+        await C('recipes').doc(old ? old.id : uid()).set({ rid: res.id, rq: e.rq, kind: e.kind, for: who, ing });
+        n[old ? 'upd' : 'add']++;
+        continue;
+      }
+      if (kind === 'chars') {
+        const pid = old ? old.id : uid(),
+          c = S.chars.find(x => x.pid === pid),
+          d = { ...e.d };
+        const ph = await pic(e, true);
+        if (ph) d.photo = ph;
+        if (!old) await C('players').doc(pid).set({ name: e.name });
+        if (!old || e.code) {
+          const code = e.code || newCode();
+          await C('secrets').doc(pid).set({ code });
+          codes.push([e.name, code]);
+        }
+        const has = new Set(((c && c.tf) || []).map(t => t.mid)),
+          tf = giveTf(e.tf)
+            .filter(m => !has.has(m.id))
+            .map(m => ({ id: uid(), mid: m.id, ...tfSnap(m), ply: !!m.ply, on: false }));
+        if (tf.length) d.tf = [...((c && c.tf) || []), ...tf];
+        const bag = c ? invOf(c, S.gifts.filter(g => g.pid === pid)) : [],
+          eq = { ...((c && c.equipped) || {}) };
+        for (const x of e.inv) {
+          const it = await need(x.n),
+            hv = (bag.find(b => b.k === it.id) || { qty: 0 }).qty;
+          if (x.q > hv)
+            await C('gifts')
+              .doc(uid())
+              .set({ pid, pname: e.name, iid: it.id, name: it.name, emoji: it.emoji || '🎁', desc: it.desc || '', rarity: it.rarity || 0, qty: x.q - hv, msg: 'Import', ts: Date.now() });
+          if (x.on && it.kind === 'equip') eq[it.id] = true;
+        }
+        if (Object.keys(eq).length) d.equipped = eq;
+        if (d.stats && c) d.stats = { ...(c.stats || {}), ...d.stats };
+        if (c) await C('chars').doc(c.id).update(d);
+        else await C('chars').doc('libre_' + pid).set({ pid, hp: 10, hpmax: 10, gold: 0, stats: {}, used: {}, ...d });
+        n[old ? 'upd' : 'add']++;
+        continue;
+      }
+      const d = { ...e.d },
+        im = await pic(e, kind === 'tfs' || kind === 'npcs');
+      if (im) d.img = im;
+      if (d.fx)
+        d.fx = d.fx
+          .map(({ want, ...f }) => {
+            if (f.t !== 'tf') return f;
+            const m = giveTf([want])[0];
+            return m ? { ...f, tid: m.id, tf: tfSnap(m) } : null;
+          })
+          .filter(Boolean);
+      const id = old ? old.id : uid(),
+        full = old ? null : { ...DEF[kind](e), ...d };
+      if (old) {
+        if (old.arch) d.arch = 0;
+        await C(kind).doc(id).update(d);
+        if (kind === 'tfs') await tfSpread(id, { ...old, ...d });
+      } else await C(kind).doc(id).set(full);
+      if (kind === 'npcs' && (e.secret !== undefined || !old)) await C('npcsec').doc(id).set({ secret: e.secret || '' });
+      if (made[kind]) made[kind].set(_k(e.name), { ...(old || {}), ...(full || d), id });
+      n[old ? 'upd' : 'add']++;
+    }
+  return { n, codes };
+}
+const IMP_MODEL = {
+  univers: { nom: 'Terres de Brume', description: 'Un royaume noyé dans le brouillard.' },
+  objets: [
+    { nom: 'Épée runique', type: 'équipement', emoji: '⚔️', rarete: 'rare', description: 'Une lame gravée de runes.', capacite: 'Brille près des morts-vivants', effets: [{ type: 'stat', stat: 'FOR', valeur: 2 }, { type: 'pv max', valeur: 5 }] },
+    { nom: 'Pelisse du loup', type: 'équipement', rarete: 'légendaire', description: 'Elle respire encore.', effets: [{ type: 'transformation', nom: 'Loup-garou' }, { type: 'capacité', nom: 'Hurlement', utilisations: 2 }] },
+    { nom: 'Potion de soin', type: 'consommable', rarete: 'commun', description: 'Un liquide rouge et tiède.', effets: [{ type: 'soin', valeur: 10 }] },
+    { nom: 'Herbe rouge', type: 'consommable', description: 'Pousse au pied des ruines.' },
+  ],
+  transformations: [{ nom: 'Loup-garou', emoji: '🐺', aura: 'ombre', description: 'Le poil perce la peau.', bonus: { FOR: 4, INT: -2, DEF: 1, 'PV max': 10 }, capacite: 'Griffes 2d6', duree: '1 minute', joueur_peut_activer: true }],
+  personnages: [
+    {
+      nom: 'Thorin',
+      race: 'Nain',
+      classe: 'guerrier',
+      pv: 22,
+      pv_max: 22,
+      def: 14,
+      or: 35,
+      stats: { FOR: 16, DEX: 10, CON: 15, INT: 8, SAG: 12, CHA: 9 },
+      mot_de_passe: 'NAIN42',
+      capacite_passive: 'Vision dans le noir',
+      capacites: [{ nom: 'Coup de bouclier', description: 'Repousse la cible', utilisations: 2 }],
+      histoire: 'Fils des forges de Bourg-Gris.',
+      inventaire: [{ nom: 'Épée runique', equipe: true }, 'Potion de soin x3'],
+    },
+  ],
+  pnj: [{ nom: 'Maître Aldric', role: 'forgeron du village', attitude: 'allié', lieu: 'Bourg-Gris', description: 'Barbe brûlée, tablier de cuir.', caractere: 'Bourru mais juste', secret: 'Il a forgé la couronne maudite.', visible: false }],
+  ennemis: [{ nom: 'Gobelin', emoji: '👹', pv: 12, description: 'Petit, vert, méchant.' }],
+  recettes: [{ resultat: 'Potion de soin', quantite: 1, craft: 'léger', ingredients: ['Herbe rouge x2'], pour: 'tous' }],
+};
+const IMP_CSV = '\uFEFFtype;nom;description;rareté;effets;pv;role;ingredients\r\néquipement;Bouclier du nain;Lourd et cabossé;rare;+2 DEF;;;\r\nconsommable;Potion de force;Goût de fer;commun;+2 Force;;;\r\nennemi;Squelette;Des os et une épée rouillée;;;15;;\r\npnj;Dame Ysolde;Voilée de gris;;;;prêtresse;\r\nrecette;Bouclier du nain;;;;;;Fer x3, Bois x2\r\n';
+const impAsk = () =>
+  'Tu prépares un fichier pour mon site de jeu de rôle. Réponds uniquement avec un bloc JSON valide, en français, qui suit exactement la forme de cet exemple. Toutes les parties et tous les champs sont facultatifs, sauf « nom ».\n\n' +
+  'Valeurs possibles :\n- type d’objet : équipement ou consommable\n- rarete : commun, rare, épique, légendaire\n- effets : soin, dégâts, def, stat (avec stat : FOR, DEX, CON, INT, SAG ou CHA), pv max, régénération, recharge, dés de vie, capacité, affliction (nom : ' +
+  AFL.filter(a => a[0] !== 'custom').map(a => a[1].toLowerCase()).join(', ') +
+  '), transformation (nom d’une transformation du fichier)\n- aura : ' +
+  Object.keys(AUR).join(', ') +
+  '\n- attitude : ' +
+  Object.keys(ATT).map(k => ATT[k][0].toLowerCase()).join(', ') +
+  '\n- craft : léger ou lourd\n- emoji : un seul par fiche\n\nExemple :\n```json\n' +
+  JSON.stringify(IMP_MODEL, null, 1) +
+  '\n```\n\nVoici ce que je veux que tu crées : ';
+const impSave = (txt, name, type) => {
+  const a = h('a', { href: URL.createObjectURL(new Blob([txt], { type })), download: name });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+};
+function importDlg() {
+  const d = h('dialog', { class: 'dlg imp', 'aria-label': 'Importer des données' }),
+    say = h('p', { class: 'err', role: 'alert', hidden: '' }),
+    show = (...k) => d.replaceChildren(h('h2', {}, 'Importer des données'), say, ...k.filter(Boolean)),
+    bad = t => {
+      say.textContent = t || '';
+      say.hidden = !t;
+    },
+    quit = l => h('button', { type: 'button', onclick: () => d.close() }, l);
+  let busy = false;
+  const txt = h('textarea', { placeholder: 'Ou colle ici le texte (JSON ou tableau)…', 'aria-label': 'Texte à importer' });
+  const read = async files => {
+    bad('');
+    try {
+      const plan = { warn: [], pics: new Map() };
+      IMP_ORDER.forEach(k => (plan[k] = []));
+      const L = [...files],
+        isPic = f => /^image\//.test(f.type) || /\.(png|jpe?g|webp|gif)$/i.test(f.name);
+      L.filter(isPic).forEach(f => plan.pics.set(_k(f.name.replace(/\.\w+$/, '')), f));
+      const data = L.filter(f => !isPic(f));
+      if (!data.length && !txt.value.trim()) throw new Error(L.length ? 'Choisis aussi le fichier de données (.json ou .csv) avec les images.' : 'Choisis un fichier ou colle du texte.');
+      for (const f of data) {
+        if (/\.(xlsx?|ods|numbers|docx?|pdf|zip)$/i.test(f.name)) throw new Error(f.name + ' : enregistre-le d’abord en CSV, ou utilise un fichier JSON.');
+        if (f.size > 3e7) throw new Error(f.name + ' est trop lourd (30 Mo maximum).');
+        const b = await f.arrayBuffer();
+        let t;
+        try {
+          t = new TextDecoder('utf-8', { fatal: true }).decode(b);
+        } catch (e) {
+          t = new TextDecoder('windows-1252').decode(b); /* CSV enregistré par Excel */
+        }
+        try {
+          impPlan(impParse(t, f.name), plan);
+        } catch (e) {
+          throw new Error(data.length > 1 ? f.name + ' : ' + e.message : e.message);
+        }
+      }
+      if (!data.length) impPlan(impParse(txt.value), plan);
+      if (!IMP_ORDER.some(k => plan[k].length)) throw new Error('Je n’ai trouvé aucune fiche utilisable. ' + (plan.warn[0] || ''));
+      preview(plan);
+    } catch (e) {
+      bad(e.message);
+    }
+  };
+  const warnBox = l => (l.length ? h('details', { class: 'impw', ...(l.length < 4 ? { open: '' } : {}) }, h('summary', {}, l.length + (l.length > 1 ? ' remarques' : ' remarque')), l.map(t => h('p', {}, t))) : null);
+  const start = () => {
+    const f = h('input', { type: 'file', multiple: '', accept: '.json,.csv,.tsv,.txt,application/json,text/csv,text/plain,image/*', style: 'display:none' });
+    f.onchange = () => {
+      const l = [...f.files];
+      f.value = '';
+      if (l.length) read(l);
+    };
+    const copy = h('button', { type: 'button', onclick: async () => (copy.textContent = (await copyText(impAsk())) ? 'Consigne copiée ✔' : 'Copie impossible') }, 'Copier la consigne pour une IA');
+    show(
+      h('p', { class: 'mut' }, 'Crée d’un coup des objets, personnages, PNJ, ennemis, recettes et transformations. Tu verras un aperçu avant de valider.'),
+      f,
+      h('button', { type: 'button', class: 'pri', onclick: () => f.click() }, 'Choisir des fichiers'),
+      h('p', { class: 'mut' }, 'Fichiers JSON ou CSV (Excel, Google Sheets). Ajoute aussi les images : une image qui porte le nom de la fiche lui est donnée automatiquement.'),
+      txt,
+      h('button', { type: 'button', onclick: () => read([]) }, 'Lire le texte collé'),
+      h('h3', {}, 'Préparer un fichier'),
+      h(
+        'div',
+        { class: 'row trb' },
+        h('button', { type: 'button', onclick: () => impSave(JSON.stringify(IMP_MODEL, null, 2), 'modele-grimoire.json', 'application/json') }, 'Modèle JSON'),
+        h('button', { type: 'button', onclick: () => impSave(IMP_CSV, 'modele-grimoire.csv', 'text/csv') }, 'Modèle tableau (CSV)'),
+        copy,
+      ),
+      h('div', { class: 'dlgb' }, quit('Fermer')),
+    );
+  };
+  const preview = plan => {
+    const ks = IMP_ORDER.filter(k => plan[k].length),
+      tot = ks.reduce((s, k) => s + plan[k].length, 0),
+      dup = ks.reduce((s, k) => s + plan[k].filter(e => impOld(k, e.name)).length, 0);
+    const mode = h('select', { 'aria-label': 'Fiches déjà présentes' }, h('option', { value: 'skip' }, 'Garder les miennes'), h('option', { value: 'update' }, 'Les mettre à jour'), h('option', { value: 'dup' }, 'Créer des doubles'));
+    const go = h(
+      'button',
+      {
+        type: 'button',
+        class: 'pri',
+        onclick: async () => {
+          busy = true;
+          const bar = h('p', { role: 'status' }, 'Création en cours…');
+          show(bar);
+          try {
+            const r = await impRun(plan, mode.value, (i, n, t) => (bar.textContent = 'Création ' + i + ' / ' + n + ' : ' + t));
+            busy = false;
+            result(plan, r);
+          } catch (e) {
+            busy = false;
+            show(h('p', {}, 'L’import s’est arrêté en route. Ce qui était déjà créé est gardé. Tu peux relancer le même fichier avec « Garder les miennes » : il reprendra le reste.'), h('div', { class: 'dlgb' }, quit('Fermer')));
+            bad(e.message);
+          }
+          render();
+        },
+      },
+      'Créer ' + tot + (tot > 1 ? ' fiches' : ' fiche'),
+    );
+    show(
+      h(
+            'div',
+            {},
+            ks.map(k =>
+              h(
+                'details',
+                { class: 'impk', ...(tot < 13 ? { open: '' } : {}) },
+                h('summary', {}, h('b', {}, IMP[k][0]), ' (' + plan[k].length + ')'),
+                h(
+                  'div',
+                  { class: 'impl' },
+                  plan[k].slice(0, 200).map(e => h('span', { class: 'tag' }, (e.d && e.d.emoji ? e.d.emoji + ' ' : '') + e.name + (impOld(k, e.name) ? ' (existe déjà)' : ''))),
+                  plan[k].length > 200 ? h('span', { class: 'mut' }, 'et ' + (plan[k].length - 200) + ' autres') : null,
+                ),
+              ),
+            ),
+          ),
+      plan.pics.size ? h('p', { class: 'mut' }, plan.pics.size + (plan.pics.size > 1 ? ' images jointes' : ' image jointe')) : null,
+      warnBox(plan.warn),
+      dup ? h('label', { class: 'impd' }, dup + (dup > 1 ? ' fiches portent un nom déjà utilisé :' : ' fiche porte un nom déjà utilisé :'), mode) : null,
+      h('div', { class: 'dlgb' }, h('button', { type: 'button', onclick: start }, 'Retour'), go),
+    );
+  };
+  const result = (plan, r) => {
+    const t = (x, a, b) => (x ? x + ' ' + (x > 1 ? b : a) : null);
+    show(
+      h('p', {}, h('b', {}, [t(r.n.add, 'fiche créée', 'fiches créées'), t(r.n.upd, 'mise à jour', 'mises à jour'), t(r.n.skip, 'gardée telle quelle', 'gardées telles quelles')].filter(Boolean).join(', ') + '.')),
+      r.codes.length ? h('div', { class: 'card' }, h('b', {}, 'Mots de passe des personnages'), r.codes.map(c => h('div', {}, c[0] + ' : ' + c[1])), h('div', { class: 'mut' }, 'Tu les retrouves dans l’onglet Joueurs.')) : null,
+      warnBox(plan.warn),
+      h('div', { class: 'dlgb' }, h('button', { type: 'button', onclick: () => ((txt.value = ''), start()) }, 'Importer autre chose'), quit('Terminé')),
+    );
+  };
+  d.addEventListener('cancel', e => busy && e.preventDefault());
+  d.onclose = () => d.remove();
+  start();
+  document.body.append(d);
+  d.showModal();
+}
 function worldTab() {
   return h(
     'div',
@@ -12825,6 +13569,13 @@ function worldTab() {
           }),
       },
       'Enregistrer',
+    ),
+    h(
+      'div',
+      { class: 'card' },
+      h('b', {}, 'Importer des données'),
+      h('p', { class: 'mut' }, 'Crée d’un coup des objets, personnages, PNJ, ennemis, recettes et transformations à partir d’un fichier.'),
+      h('button', { onclick: importDlg }, 'Importer un fichier'),
     ),
   );
 }
